@@ -1,10 +1,11 @@
 # Optimal Men's Health (group talk)
 
-25 slides on testosterone, the Baseline (two visits), how treatment is kept safe, prices and why Optimal.
-Opens on a 66-second film, then the slides. PDF: [`mens-health-talk.pdf`](mens-health-talk.pdf).
+A 19-slide talk (the signs, the Baseline's two visits, who you'll see, why Optimal, the prices, the close, questions)
+and a 7-page appendix for the questions that come up (safety, side effects, children, an unexpected result).
+Opens on a 66-second film with music. Speaker notes open in a presenter window (N). PDF: [`mens-health-talk.pdf`](mens-health-talk.pdf).
 
-**Draft.** The answers taken from the clinic's TRT protocol (slides 5, 6 and 15–19) and the "on hold" route on
-slide 14 still need the nurse practitioners' sign-off. The page is `noindex`, but anyone with the link can open it.
+**Draft.** The answers taken from the clinic's TRT protocol (pages 4, 5 and 22–26) and the "on hold" route on
+page 21 still need the nurse practitioners' sign-off. The page is `noindex`, but anyone with the link can open it.
 
 ## Don't edit this folder
 
