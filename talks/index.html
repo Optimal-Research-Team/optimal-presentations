@@ -159,6 +159,7 @@
   .pv-open { color: var(--forest-700); background: var(--cream-50); }
   .pv-open:hover { background: #fff; transform: translateY(-1px); }
   .pv-pdf { color: var(--cream-50); border: 1px solid rgba(255,252,247,.34); }
+  .pv-script[hidden] { display: none; }
   .pv-pdf:hover { background: rgba(255,252,247,.08); border-color: rgba(255,252,247,.6); transform: translateY(-1px); }
   .pv-open:focus-visible, .pv-pdf:focus-visible { outline: none; box-shadow: 0 0 0 4px rgba(221,231,210,.4); }
   .pv-open svg, .pv-pdf svg { width: 18px; height: 18px; flex: none; }
@@ -276,6 +277,7 @@
         <div class="pv-actions">
           <a class="pv-open" id="pv-open" href="iron-deficiency/">Open talk <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
           <a class="pv-pdf" id="pv-pdf" href="iron-deficiency/iron-deficiency-in-women.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>Download PDF</a>
+          <a class="pv-pdf pv-script" id="pv-script" href="#" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16M4 10h16M4 15h10M4 20h7"/></svg>Speaker script</a>
         </div>
       </div>
     </aside>
@@ -293,7 +295,7 @@
 (() => {
   const TALKS = {
     1: { group: 'Women’s health', thumb: 'iron-deficiency', pdf: 'iron-deficiency/iron-deficiency-in-women.pdf', facts: [['Format', 'Group talk'], ['Length', '26 slides']] },
-    2: { group: 'Men’s health', thumb: 'mens-health', video: 'mens-health/assets/setup/setup-loop.mp4', pdf: 'mens-health/mens-health-talk.pdf', facts: [['Format', 'Group talk'], ['Length', '19 slides + appendix'], ['Status', 'Draft: NP review pending']] },
+    2: { group: 'Men’s health', thumb: 'mens-health', video: 'mens-health/assets/setup/setup-loop.mp4', script: 'mens-health/notes.html', pdf: 'mens-health/mens-health-talk.pdf', facts: [['Format', 'Group talk'], ['Length', '19 slides + appendix'], ['Status', 'Draft: NP review pending']] },
   };
 
   document.getElementById('today').textContent = 'Barrie, ON · ' +
@@ -305,6 +307,7 @@
     a: document.getElementById('pv-a'), b: document.getElementById('pv-b'), v: document.getElementById('pv-v'),
     ctx: document.getElementById('pv-ctx'), name: document.getElementById('pv-name'),
     facts: document.getElementById('pv-facts'), open: document.getElementById('pv-open'), pdf: document.getElementById('pv-pdf'),
+    script: document.getElementById('pv-script'),
   };
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -333,6 +336,9 @@
     pv.facts.innerHTML = d.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
     pv.open.href = row.getAttribute('href');
     pv.pdf.href = d.pdf;
+    // A talk with speaker notes links its script (TALKS[k].script); the others hide the link.
+    pv.script.hidden = !d.script;
+    if (d.script) pv.script.href = d.script;
   };
 
   // Fade the page, then hand off to the talk.
