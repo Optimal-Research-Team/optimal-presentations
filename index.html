@@ -149,6 +149,14 @@
   .pv-media { position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #14250F; box-shadow: 0 0 0 1px rgba(255,252,247,.18), 0 22px 44px -14px rgba(0,0,0,.75); }
   .pv-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.02); transition: opacity .38s var(--ease), transform .7s var(--ease); }
   .pv-media img.on { opacity: 1; transform: none; }
+  /* A deck may give its card a short silent loop (DECKS[k].video); its still shows underneath until it plays. */
+  .pv-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .5s var(--ease); }
+  .pv-media video.on { opacity: 1; }
+  .pv-script { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 20px; border-radius: 999px; font-size: 15px; font-weight: 600; color: var(--cream-50); text-decoration: none; border: 1px solid rgba(255,252,247,.34); }
+  .pv-script:hover { background: rgba(255,252,247,.08); border-color: rgba(255,252,247,.6); }
+  .pv-script[hidden], .pv-hint[hidden] { display: none; }
+  .pv-open, .pv-script { white-space: nowrap; }
+  .pv-script svg { width: 17px; height: 17px; }
   .pv-body { padding: clamp(18px, 1.8vw, 26px) 4px 2px; }
   .pv-ctx { font-size: 12px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: rgba(255,252,247,.6); }
   .pv-name { margin: 10px 0 0; font-family: Castoro, serif; font-weight: 400; font-size: clamp(30px, 2.6vw, 40px); line-height: 1.04; letter-spacing: -.025em; color: var(--cream-50); }
@@ -322,10 +330,22 @@
           </a></li>
         </ul>
       </section>
+
+      <section class="group" aria-labelledby="g-men">
+        <h2 id="g-men" class="rv" style="--i:15">Men&rsquo;s Health</h2>
+        <ul class="rows">
+          <li class="rv" style="--i:16"><a class="row" data-key="9" href="mens-health/">
+            <span class="num">09</span>
+            <img class="mthumb" src="assets/thumbs/mens-health.webp" alt="" loading="lazy" decoding="async">
+            <span class="txt"><span class="name">Men&rsquo;s Health <em>Baseline</em></span><span class="meta">Baseline visit intro · draft, NP review pending</span></span>
+            <svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+          </a></li>
+        </ul>
+      </section>
     </div>
 
     <aside class="preview rv" style="--i:5" aria-label="Selected presentation">
-      <div class="pv-media"><img id="pv-a" class="on" src="assets/thumbs/menopause-foundation.webp" alt="" width="960" height="540"><img id="pv-b" alt="" width="960" height="540"></div>
+      <div class="pv-media"><img id="pv-a" class="on" src="assets/thumbs/menopause-foundation.webp" alt="" width="960" height="540"><img id="pv-b" alt="" width="960" height="540"><video id="pv-v" muted loop playsinline preload="none" aria-hidden="true"></video></div>
       <div class="pv-body">
         <div class="pv-ctx" id="pv-ctx">Menopause &amp; Perimenopause Care</div>
         <h2 class="pv-name" id="pv-name">Menopause <em>Foundation</em></h2>
@@ -336,6 +356,7 @@
         </dl>
         <div class="pv-actions">
           <a class="pv-open" id="pv-open" href="menopause-foundation/">Open presentation <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
+          <a class="pv-script" id="pv-script" href="#" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16M4 10h16M4 15h10M4 20h7"/></svg>Speaker script</a>
           <span class="pv-hint">or press <kbd>Enter</kbd></span>
         </div>
       </div>
@@ -345,7 +366,7 @@
 
 <footer class="foot rv" style="--i:15">
   <div class="frame">
-    <span class="keys"><kbd>↑</kbd> <kbd>↓</kbd> to choose · <kbd>Enter</kbd> to open · <kbd>1</kbd>–<kbd>8</kbd> to jump · browser Back returns here</span>
+    <span class="keys"><kbd>↑</kbd> <kbd>↓</kbd> to choose · <kbd>Enter</kbd> to open · <kbd>1</kbd>–<kbd>9</kbd> to jump · browser Back returns here</span>
     <span>Each deck opens on its preparation screen, where you enter the patient's name.</span>
   </div>
 </footer>
@@ -363,6 +384,8 @@
     6: { group: 'Longevity Membership · Core', thumb: 'intro-intake', facts: [['Led by', 'Admin team & NP'], ["Today's meeting", 'Up to ~60 minutes'], ['Outcome', 'Membership & intake decision']] },
     7: { group: 'Longevity Membership · Core', thumb: 'intake-only', facts: [['Led by', 'Admin team & NP'], ["Today's visit", 'Full medical intake'], ['Outcome', 'Onboarding complete']] },
     8: { group: 'Longevity & wellness services', thumb: 'hbot', facts: [['Administered by', 'Physician (MD)'], ['Program', 'A series of sessions'], ['Coverage', 'HSA-eligible']] },
+    9: { group: 'Men’s Health', thumb: 'mens-health', video: 'mens-health/assets/setup/setup-loop.mp4', script: 'mens-health/notes.html',
+         facts: [['Today', 'Bloodwork, BP, body scan'], ['Next', 'Results visit'], ['Then', 'Membership, if right for him']] },
   };
 
   document.getElementById('today').textContent = 'Barrie, ON · ' +
@@ -374,6 +397,7 @@
     a: document.getElementById('pv-a'), b: document.getElementById('pv-b'),
     ctx: document.getElementById('pv-ctx'), name: document.getElementById('pv-name'),
     facts: document.getElementById('pv-facts'), open: document.getElementById('pv-open'),
+    v: document.getElementById('pv-v'), script: document.getElementById('pv-script'),
   };
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -395,6 +419,16 @@
     pv.name.innerHTML = row.querySelector('.name').innerHTML;
     pv.facts.innerHTML = d.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
     pv.open.href = row.getAttribute('href');
+    // The loop, if the deck has one (never under reduced motion: the still stays), and its speaker script.
+    if (d.video && !reduce) {
+      if (!pv.v.getAttribute('src')?.endsWith(d.video)) { pv.v.classList.remove('on'); pv.v.src = d.video; }
+      pv.v.play().then(() => pv.v.classList.add('on')).catch(() => {});
+    } else { pv.v.classList.remove('on'); pv.v.pause(); }
+    pv.script.hidden = !d.script;
+    // With a second button, the Enter hint would wrap them both: it steps aside.
+    const hint = document.querySelector('.pv-hint');
+    if (hint) hint.hidden = !!d.script;
+    if (d.script) pv.script.href = d.script;
   };
 
   // Fade the page, then hand off to the deck.
