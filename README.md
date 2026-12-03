@@ -17,7 +17,6 @@ today's visit and that presentation opens on its own preparation screen
 | 6 | Longevity Membership — intro + possible intake | [`intro-intake/`](intro-intake/) | Admin team + NP |
 | 7 | Longevity Membership — intake only | [`intake/`](intake/) | Admin team + NP |
 | 8 | Hyperbaric oxygen therapy (HBOT) | [`hbot/`](hbot/) | Physician (MD) at the partner facility; Optimal coordinates |
-| 9 | Men's Health — Baseline visit intro (draft, NP review pending) | [`mens-health/`](mens-health/) | Care team, at the start of the Baseline visit. GENERATED in the private repo `optimal-film-lander` by `talk/tools/build_deck.py` and copied here by `talk/tools/publish_talk.sh`: edit it there, never here (see `mens-health/README.md`). Speaker script: [`mens-health/notes.html`](mens-health/notes.html) |
 
 ## Educational talks
 
@@ -36,7 +35,7 @@ Every talk's build calls `talks/tools/talk_chrome.py`. That's where the rules fo
 
 ## Using it
 
-- Open the live link and click a visit. Or hover or use the arrow keys to preview one, press Enter to open it, or press its number key (`1`–`9`).
+- Open the live link and click a visit. Or hover or use the arrow keys to preview one, press Enter to open it, or press its number key (`1`–`8`).
 - Every preparation screen has an **All presentations** link back to the launcher;
   the browser Back button also returns to it from anywhere in a deck (the decks
   rewrite the slide number with `replaceState`, so Back never steps through slides).
