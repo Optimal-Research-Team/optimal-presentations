@@ -1,0 +1,46 @@
+<style>
+/* One meadow through four seasons. The engraving develops into the photograph
+   left to right, so the year passes across the slide: spring, summer, autumn,
+   winter. Four glass tiles land in its wake. The figures are typed on the
+   preparation screen; a tile left blank says what the year included instead. */
+.s-year .dev { top: auto; height: 900px; --hp: 50% 100%;
+  -webkit-mask-image: linear-gradient(180deg, transparent 4%, #000 28%); mask-image: linear-gradient(180deg, transparent 4%, #000 28%); }
+.s-year .mist { position: absolute; left: 0; right: 0; bottom: 0; height: 190px; z-index: 1; pointer-events: none;
+  background: linear-gradient(0deg, rgba(255, 252, 247, 0.96) 0%, rgba(255, 252, 247, 0.8) 34%, rgba(255, 252, 247, 0) 100%); }
+.s-year .head { position: absolute; left: 128px; top: 104px; z-index: 3; display: flex; flex-direction: column; gap: 20px; }
+.s-year .h2 { font-size: 88px; }
+.s-year .seasons { position: absolute; left: 128px; right: 128px; top: 356px; z-index: 3; display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px;
+  font-size: 22px; font-weight: 600; color: var(--quiet); letter-spacing: -0.005em; }
+.s-year .seasons span { display: flex; align-items: center; gap: 14px; }
+.s-year .seasons span::after { content: ""; flex: 1; height: 1.5px; background: var(--line-2); transform-origin: left center; transform: scaleX(0); }
+.s-year.in-view .seasons span::after { animation: draw 1.4s var(--ease) calc(var(--d, 0s) + 0.3s) forwards; }
+.s-year .tiles { position: absolute; left: 128px; right: 128px; bottom: 136px; z-index: 3; display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px; }
+.s-year .tile { min-height: 212px; padding: 26px 34px 28px; border-radius: 30px; display: flex; flex-direction: column; justify-content: space-between; }
+.s-year .tile b { font-family: var(--serif); font-weight: 400; font-size: 60px; line-height: 1; letter-spacing: -0.035em; color: var(--forest); font-variant-numeric: lining-nums tabular-nums; }
+.s-year .tile.has-n b { font-size: 108px; line-height: 0.86; letter-spacing: -0.05em; }
+.s-year .tile span { margin-top: 14px; font-size: 25px; line-height: 1.3; color: var(--text); text-wrap: balance; }
+@media print { .s-year .seasons span::after { transform: none !important; animation: none !important; } }
+</style>
+<section class="s-year" data-hook="year" data-label="Your year at Optimal" data-speaker-notes="The year at a glance. If counts were typed on the preparation screen they show here (visits, results reviewed, body scans, messages); a blank one shows what the membership included instead. Only use counts you can see in the admin.">
+  <div class="dev" style="--dd:1s;--dt:5.6s">
+    <img class="dev-ink ink" src="assets/ink/seasons.webp" alt="">
+    <img class="dev-photo" src="assets/ink/seasons-photo.webp" alt="One meadow and creek through spring, summer, autumn and winter">
+  </div>
+  <div class="mist"></div>
+  <div class="head">
+    <div class="over rv" style="--d:.1s">Your year at Optimal</div>
+    <h2 class="h2 rv" style="--d:.2s">Twelve months, <em>looked after</em>.</h2>
+  </div>
+  <div class="seasons" aria-hidden="true">
+    <span class="rv" style="--d:1.2s">Spring</span>
+    <span class="rv" style="--d:1.75s">Summer</span>
+    <span class="rv" style="--d:2.4s">Autumn</span>
+    <span class="rv" style="--d:3.2s">Winter</span>
+  </div>
+  <ul class="tiles">
+    <li class="tile glass rv rv-glass" style="--d:1.5s" data-stat="visits" data-n-label="visits with your care team"><b>Unlimited</b><span>in-person &amp; virtual visits</span></li>
+    <li class="tile glass rv rv-glass" style="--d:2.05s" data-stat="results" data-n-label="results reviewed with you"><b>Annual</b><span>Longevity Assessment + advanced biomarkers</span></li>
+    <li class="tile glass rv rv-glass" style="--d:2.7s" data-stat="scans" data-n-label="InBody body scans"><b>Quarterly</b><span>InBody body composition</span></li>
+    <li class="tile glass rv rv-glass" style="--d:3.5s" data-stat="messages" data-n-label="messages answered by your care team"><b>Secure</b><span>messaging with your care team</span></li>
+  </ul>
+</section>

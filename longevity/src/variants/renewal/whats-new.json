@@ -1,0 +1,68 @@
+{
+  "_readme": [
+    "What's new at Optimal: the rotating cards in the renewal deck (Part 2).",
+    "tools/build.py shows an item only from its start date until the day before its retire date,",
+    "newest first, four at most. Review every quarter. Nothing goes in here that a member cannot book today.",
+    "Every fact below is the live site's own (source = the page it was taken from). Check the page before changing a card.",
+    "included: true means it is part of the Longevity membership; false means it is paid for separately.",
+    "image: a picture in ../../../assets/new/ (the live site's own pictures). focus: object-position for the crop."
+  ],
+  "items": [
+    {
+      "id": "iv-iron",
+      "start": "2026-11-02",
+      "retire": "2027-11-02",
+      "title": "IV iron infusions",
+      "what": "Nurse practitioner-led IV iron, here in the clinic, for adults with low iron confirmed by bloodwork.",
+      "included": false,
+      "cost": "Not part of membership",
+      "detail": "Starts with a $150 consultation. No referral needed.",
+      "image": "assets/new/iv-iron.webp",
+      "alt": "A woman reading in an armchair during an iron infusion",
+      "focus": "40% 50%",
+      "source": "beoptimal.ca/services/iron"
+    },
+    {
+      "id": "hbot",
+      "start": "2026-09-08",
+      "retire": "2027-09-08",
+      "title": "Hyperbaric oxygen therapy",
+      "what": "An investigational longevity offering: a physician-supervised program at our partner hyperbaric clinic, coordinated by Optimal.",
+      "included": false,
+      "cost": "Not part of membership",
+      "detail": "Paid privately. Starts with an info call.",
+      "image": "assets/new/hbot.webp",
+      "alt": "Hyperbaric chambers at the partner clinic",
+      "focus": "50% 60%",
+      "source": "beoptimal.ca/services/hyperbaric-oxygen-therapy"
+    },
+    {
+      "id": "vo2-max",
+      "start": "2026-05-15",
+      "retire": "2027-05-15",
+      "title": "VO₂ max testing",
+      "what": "A clinical, breath-by-breath test with a nurse practitioner, on the treadmill or the bike. Results are reviewed with you the same visit.",
+      "included": true,
+      "cost": "Included with membership",
+      "detail": "Ask the front desk to book yours.",
+      "image": "assets/new/vo2-max.webp",
+      "alt": "A VO₂ max test on a stationary bike, wearing the breathing mask",
+      "focus": "50% 30%",
+      "source": "beoptimal.ca/services/vo2-max-testing"
+    },
+    {
+      "id": "gait",
+      "start": "2026-05-15",
+      "retire": "2027-05-15",
+      "title": "Running gait analysis",
+      "what": "Twenty minutes on the Visbody Creator600 treadmill, and a full 3-D report of your joints, cadence and balance.",
+      "included": true,
+      "cost": "One assessment included",
+      "detail": "Ask the front desk to book yours.",
+      "image": "assets/new/gait.webp",
+      "alt": "The Visbody Creator600 gait-analysis treadmill",
+      "focus": "50% 50%",
+      "source": "beoptimal.ca/services/creator-600"
+    }
+  ]
+}

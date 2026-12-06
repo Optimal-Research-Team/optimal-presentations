@@ -1,0 +1,40 @@
+<style>
+/* What's new: the cards are written by tools/build.py from whats-new.json
+   (this folder). Only items live on the build date show: newest first, four
+   at most. Pictures are the live site's own. */
+.s-new .head { position: absolute; left: 128px; right: 128px; top: 96px; z-index: 2; display: flex; justify-content: space-between; align-items: flex-end; }
+.s-new .head > div { display: flex; flex-direction: column; gap: 18px; }
+.s-new .h2 { font-size: 84px; }
+.s-new .asof { padding-bottom: 14px; font-size: 23px; font-weight: 600; color: var(--quiet); letter-spacing: -0.005em; }
+.s-new .cards { position: absolute; left: 128px; right: 128px; top: 286px; bottom: 132px; z-index: 2; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 26px; }
+.s-new .card { display: flex; flex-direction: column; overflow: hidden; }
+.s-new .card .pic { flex: none; height: 214px; border-radius: 0; }
+.s-new .card .pic > img { object-position: var(--op, 50% 50%); }
+.s-new .card .txt { flex: 1; display: flex; flex-direction: column; padding: 24px 30px 26px; min-height: 0; }
+.s-new .card .when { font-size: 21px; font-weight: 600; color: var(--quiet); }
+.s-new .card h3 { margin-top: 8px; font-family: var(--serif); font-weight: 400; font-size: 37px; line-height: 1.08; letter-spacing: -0.028em; color: var(--ink); text-wrap: balance; }
+.s-new .card .what { margin-top: 12px; font-size: 23px; line-height: 1.4; color: var(--sub); text-wrap: pretty; }
+.s-new .card .facts { margin-top: auto; padding-top: 16px; border-top: 1.5px solid var(--line); min-height: 112px; display: flex; flex-direction: column; gap: 5px; font-size: 22px; line-height: 1.35; color: var(--sub); }
+.s-new .card .facts b { font-weight: 600; color: var(--text); }
+.s-new .card.incl .facts b { color: var(--forest); }
+.s-new .card.incl .facts b::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 12px; border-radius: 50%; background: var(--forest); box-shadow: 0 0 0 5px rgba(44, 78, 37, 0.14); vertical-align: 2px; }
+/* fewer cards: wider cards, taller pictures, roomier words */
+.s-new .cards.n-3 .card .pic { height: 250px; }
+.s-new .cards.n-3 .card .what { font-size: 25px; }
+.s-new .cards:is(.n-1, .n-2) .card .pic { height: 300px; }
+.s-new .cards:is(.n-1, .n-2) .card .what { font-size: 27px; }
+.s-new .cards:is(.n-1, .n-2) .card h3 { font-size: 44px; }
+.s-new .cards.n-1 { right: 880px; }
+</style>
+<section class="s-new" data-label="What's new" data-speaker-notes="{{NEWS_NOTES}}">
+  <div class="head">
+    <div>
+      <div class="over rv" style="--d:.1s">New at the clinic</div>
+      <h2 class="h2 rv" style="--d:.2s">What's <em>new</em> since you joined.</h2>
+    </div>
+    <div class="asof rv" style="--d:.5s">{{NEWS_ASOF}}</div>
+  </div>
+  <div class="cards n-{{NEWS_N}}">
+{{NEWS_CARDS}}
+  </div>
+</section>

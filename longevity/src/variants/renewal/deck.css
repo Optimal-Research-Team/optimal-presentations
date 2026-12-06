@@ -1,0 +1,56 @@
+/* ==========================================================================
+   Renewal deck only (appended after the kit by tools/build.py).
+   ========================================================================== */
+
+/* ---- Nature dividers: a full-bleed engraving on paper, alone for a beat,
+   then its photograph develops across it left to right, bringing the dark
+   film with it. The glass pane and the caption arrive once the photograph
+   is under them, so nothing light ever sits on white paper. ---- */
+.divider.nature .div-photo { position: absolute; inset: 0; background: var(--cream); }
+.divider.nature .div-photo > .dev-ink { mix-blend-mode: multiply; object-position: var(--hp, 50% 50%); }
+.divider.nature .div-photo > .dev-photo { position: absolute; inset: 0; }
+.divider.nature .dev-photo > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--hp, 50% 50%); }
+.divider.nature .dev-photo .veil { position: absolute; inset: 0; pointer-events: none; }
+.divider.nature .div-place { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 30px; letter-spacing: -0.015em; }
+.divider.nature.in-view .div-num text { animation-delay: 2.25s, 4.05s; }
+/* the footer is white on these: it comes up with the photograph */
+.divider.nature .foot { opacity: 0; }
+.divider.nature.in-view .foot { animation: rv-fade 1.4s var(--ease) 2.5s both; }
+@media (prefers-reduced-motion: reduce) { .divider.nature.in-view .foot { animation-duration: 0.01s !important; animation-delay: 0s !important; } }
+@media print { .divider.nature .foot { opacity: 1 !important; animation: none !important; } }
+
+/* ---- Welcome back: a longer line than "Welcome," ---- */
+.welcome-title { font-size: 132px; }
+
+/* ---- Preparation: the optional column ---- */
+.prep-card.has-extra {
+  width: 1664px; top: 104px; padding: 50px 60px 48px;
+  display: grid; grid-template-columns: minmax(0, 1fr) 700px; grid-template-rows: auto auto 1fr; column-gap: 60px; row-gap: 34px;
+}
+.prep-card.has-extra > * { grid-column: 1; }
+.prep-card.has-extra .prep-title { font-size: 70px; }
+.prep-card.has-extra .prep-actions { flex-wrap: wrap; }
+.prep-card.has-extra .prep-form { align-self: stretch; grid-template-rows: auto 1fr; }
+.prep-card.has-extra .prep-actions { align-self: end; margin-top: 0; }
+#prep-screen:has(.has-extra) .all-decks { top: 32px; }
+#prep-screen:has(.has-extra) .prep-note { bottom: 30px; }
+.prep-extra {
+  grid-column: 2 !important; grid-row: 1 / -1; padding-left: 60px; border-left: 1.5px solid var(--line);
+  display: flex; flex-direction: column; gap: 22px;
+}
+.prep-extra .px-head p { margin: 8px 0 0; font-size: 21px; line-height: 1.4; color: var(--sub); }
+.prep-extra .px-group { display: flex; flex-direction: column; gap: 9px; }
+.prep-extra .field-label i { margin-left: 10px; font-style: normal; font-weight: 400; color: var(--quiet); }
+.prep-extra .px-row { display: grid; gap: 10px; }
+.prep-extra .px-row.two { grid-template-columns: 1fr 1fr; gap: 16px; }
+.prep-extra .px-row.four { grid-template-columns: repeat(4, 1fr); }
+.prep-extra .px-row.three { grid-template-columns: 1.5fr 1fr 1fr; }
+.prep-extra input {
+  box-sizing: border-box; font: inherit; font-size: 22px; letter-spacing: -0.01em; color: var(--ink); width: 100%; min-width: 0;
+  padding: 12px 16px; border-radius: 13px; border: 0; background: var(--bone);
+  box-shadow: inset 0 0 0 1.5px var(--line); outline: none;
+}
+.prep-extra input:focus { box-shadow: inset 0 0 0 2px var(--forest); background: #fff; }
+.prep-extra input::placeholder { color: #8b9387; }
+.prep-extra .field.s { gap: 7px; }
+.prep-extra .under { font-size: 18px; color: var(--sub); }

@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Builds the four Longevity decks from one source.
+"""Builds the five Longevity decks from one source.
 
   longevity/intro-intake/index.html   Introductory Meeting & Possible Intake
   longevity/intro/index.html          Introductory Meeting (intake booked later)
   longevity/tour/index.html           Walk-in Visit
   longevity/intake/index.html         Medical Intake
+  longevity/renewal/index.html        Annual Review & Renewal (returning members)
 
 The decks are written in pieces so they can be worked on a slide at a time:
 
@@ -16,19 +17,29 @@ The decks are written in pieces so they can be worked on a slide at a time:
   src/slides/*.html  the shared slides, one per file. A file may start with
                      <style> blocks; they are lifted into the page head.
   src/variants/<v>/  slides only one deck has, or a deck's own copy of a
-                     shared slide (same file name wins)
+                     shared slide (same file name wins). A deck may also keep
+                     here: deck.css (appended to the page's styles), deck.js
+                     (appended to the runtime), prep-extra.html (extra fields
+                     on the preparation screen) and whats-new.json (dated
+                     cards; see the renewal deck).
 
 Each deck below lists its slides in order and the wording it changes. Every
 edit must match exactly once, so a reworded source slide fails the build
 instead of silently keeping the wrong words in one deck.
 
-  python3 tools/build.py                          -> all four decks
+  python3 tools/build.py                          -> all five decks
   python3 tools/build.py --deck tour              -> one deck
   python3 tools/build.py --deck tour --only 05,29 --out /tmp/x.html
                                                   -> a review page with just those slides
+  python3 tools/build.py --deck renewal --date 2027-06-01
+                                                  -> the renewal deck as it would build that day
+                                                     (which "what's new" cards are live)
 """
 import argparse
+import html
+import json
 import re
+from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -227,7 +238,94 @@ DECKS = {
             ],
         },
     ),
+
+    # ── returning members, at the annual review: the year, what's new, the renewal ──
+    "renewal": dict(
+        title="Annual Review &amp; Renewal — Optimal Clinic",
+        deck_name="Annual Review & Renewal — Optimal Clinic, Barrie",
+        doc="Optimal — Annual Review — ",
+        who="Member",
+        slides=["01-title", "05-agenda", "07-part1", "r1-your-year", "r2-then-now", "r3-next-year",
+                "26-part2", "r4-whats-new", "28-part3", "21-value", "22-plans", "23-cancellation", "30-next-steps"],
+        news="r4-whats-new",
+        covers=[
+            ("Introductory Meeting · Preparation", "Annual Review &amp; Renewal · Preparation"),
+            ("Let's set up <em>this meeting</em>.", "Let's set up <em>this review</em>."),
+            ('<span class="field-label">Patient name</span>', '<span class="field-label">Member name</span>'),
+            ('<span class="field-label">Date of meeting</span>', '<span class="field-label">Date of visit</span>'),
+            ("Enter the patient's name to personalise their welcome screen.", "Enter the member's name to personalise their welcome screen."),
+            ("<span>Welcome</span>", "<span>Welcome back</span>"),
+        ],
+        edits={
+            "05-agenda": [
+                ('data-speaker-notes="Walk the four parts. Flag the two branch points — goal alignment, and intake now or later. Payment happens at the front desk."',
+                 'data-speaker-notes="Three parts, about 20 minutes. The nurse practitioner leads the look back at the year; the care coordinator covers what\'s new and the renewal. No decision is needed today: the membership renews on its own."'),
+                ("If you decide to join — payment is handled at the front desk.",
+                 "Your membership renews on its own. There's nothing to sign today."),
+                ("~60 minutes · 4 parts", "~20 minutes · 3 parts"),
+                ("Agenda for the introductory <em>meeting</em>.", "Agenda for your annual <em>review</em>."),
+                (AGENDA_OL, agenda_rows([("Your year in review", "Nurse Practitioner"),
+                                         ("What's new at Optimal", "Care coordinator"),
+                                         ("Your renewal", "Care coordinator")])),
+            ],
+            "22-plans": [
+                ('data-speaker-notes="Annual $1,495. Families of 2+ adults: 10% off annual. Fees are HSA-eligible."',
+                 'data-speaker-notes="The renewal: $1,495 for the year, charged automatically on the renewal date (it shows here if it was typed on the preparation screen). Families of 2+ adults: 10% off annual. Fees are HSA-eligible. There is no separate renewal price."'),
+                ('style="--d:.1s">Pricing</div>', 'style="--d:.1s">Your renewal</div>'),
+                ("Membership <em>plans</em>.", "Your next <em>year</em>."),
+                ('<p class="renew">Renews once a year.</p>', '<p class="renew" data-fill="renew-line">Renews once a year.</p>'),
+            ],
+            "23-cancellation": [
+                ("During the notice period, focus is continuity for existing concerns.\"",
+                 "During the notice period, focus is continuity for existing concerns. The 60 days are counted back from the renewal date, which is why this review is best held about 90 days before it.\""),
+            ],
+            "30-next-steps": [
+                ('data-speaker-notes="Close: five onboarding steps, then invite questions. Contact details on screen."',
+                 'data-speaker-notes="Close: what happens between today and the next annual review, then invite questions. Contact details on screen."'),
+                ('style="--d:.1s">Patient onboarding</div>', 'style="--d:.1s">After today</div>'),
+                ("Next steps —<br>let's get you <em>started</em>.", "Next steps —<br>until your next <em>review</em>."),
+                (STEPS_OL, r"\g<1>" + step_rows([("Results visit", "With your NP"), ("Plan refresh", "Your next 12 months"),
+                                                 ("Body scans", "Every quarter"), ("Your renewal", "On your anniversary"),
+                                                 ("Questions?", "Message us any time")]) + r"\g<2>"),
+                ("<b>Your renewal</b><span>On your anniversary</span>", '<b>Your renewal</b><span data-fill="renew-step">On your anniversary</span>'),
+                ("We're happy to talk anything through — today or after you've thought it over.",
+                 "We're happy to talk anything through — today, or any time as a member."),
+            ],
+        },
+    ),
 }
+
+
+def news(deck, when):
+    """The "what's new" cards: items live on `when`, newest first, four at most."""
+    items = json.loads((SRC / "variants" / deck / "whats-new.json").read_text())["items"]
+    day = when.isoformat()
+    live = sorted((x for x in items if x["start"] <= day < x["retire"]), key=lambda x: x["start"], reverse=True)[:4]
+    if not live:
+        raise SystemExit(f"{deck}: no \"what's new\" item is live on {day}. Add one to whats-new.json, "
+                         f"or take the Part 2 slides out of the deck.")
+    e = lambda t: html.escape(t, quote=True)
+    cards = []
+    for i, x in enumerate(live):
+        since = date.fromisoformat(x["start"]).strftime("%B %Y")
+        cards.append(
+            f'    <article class="card paper rv rv-glass{" incl" if x["included"] else ""}" style="--d:{.45 + i * .14:.2f}s">\n'
+            f'      <div class="pic"><img class="kb" style="--kb-s:1.06;--kb-t:30s;--op:{x.get("focus", "50% 50%")}" src="{x["image"]}" alt="{e(x["alt"])}"></div>\n'
+            f'      <div class="txt">\n'
+            f'        <div class="when">New in {since}</div>\n'
+            f'        <h3>{e(x["title"])}</h3>\n'
+            f'        <p class="what">{e(x["what"])}</p>\n'
+            f'        <div class="facts"><b>{e(x["cost"])}</b><span>{e(x["detail"])}</span></div>\n'
+            f'      </div>\n'
+            f'    </article>')
+    incl = [x["title"] for x in live if x["included"]]
+    extra = [x["title"] for x in live if not x["included"]]
+    notes = "What the clinic has added, newest first. " \
+        + (f"Included with membership: {', '.join(incl)}. " if incl else "") \
+        + (f"Paid for separately: {', '.join(extra)}. " if extra else "") \
+        + f"Every card can be booked today. Cards built {when.strftime('%B %-d, %Y')} from whats-new.json; each retires on its own date."
+    return {"{{NEWS_CARDS}}": "\n".join(cards), "{{NEWS_N}}": str(len(live)),
+            "{{NEWS_ASOF}}": f"As of {when.strftime('%B %Y')}", "{{NEWS_NOTES}}": e(notes)}
 
 
 def apply(text, edits, where):
@@ -259,8 +357,9 @@ def relocate(page):
     return page
 
 
-def build(deck, only=None, out=None):
+def build(deck, only=None, out=None, when=None):
     cfg = DECKS[deck]
+    own = SRC / "variants" / deck
     keys = cfg["slides"]
     if only:
         want = [k.strip() for k in only.split(",") if k.strip()]
@@ -269,10 +368,17 @@ def build(deck, only=None, out=None):
         raise SystemExit("no slides matched")
 
     css = [(SRC / "kit.css").read_text(), (SRC / "covers.css").read_text()]
+    if (own / "deck.css").exists():
+        css.append((own / "deck.css").read_text())
     slides = []
     for key in keys:
         f = slide_file(deck, key)
         text = apply(f.read_text(), cfg["edits"].get(key, []), f"{deck}/{key}")
+        if key == cfg.get("news"):
+            for mark, value in news(deck, when or date.today()).items():
+                if text.count(mark) != 1:
+                    raise SystemExit(f"{f.name}: expected {mark} exactly once")
+                text = text.replace(mark, value)
         for style in re.findall(r"<style>(.*?)</style>", text, re.S):
             css.append(f"/* ── {f.name} ── */\n{style.strip()}\n")
         body = re.sub(r"<style>.*?</style>\s*", "", text, flags=re.S).strip()
@@ -283,13 +389,19 @@ def build(deck, only=None, out=None):
     if unused:
         raise SystemExit(f"{deck}: edits for slides it does not show: {sorted(unused)}")
 
-    covers = apply((SRC / "covers.html").read_text(), cfg["covers"], f"{deck}/covers")
+    cover_edits = list(cfg["covers"])
+    if (own / "prep-extra.html").exists():     # extra fields beside the standard ones
+        cover_edits += [('<div class="prep-card paper">', '<div class="prep-card paper has-extra">'),
+                        ('        </form>\n      </div>\n', '        </form>\n' + (own / "prep-extra.html").read_text() + '      </div>\n')]
+    covers = apply((SRC / "covers.html").read_text(), cover_edits, f"{deck}/covers")
     runtime = apply((SRC / "runtime.js").read_text(), [
         ("Runtime for the Introductory Meeting & Possible Intake deck.", f"Runtime for the {cfg['deck_name'].split(' — ')[0]} deck."),
         ("const DECK_NAME = 'Introductory Meeting & Possible Intake — Optimal Clinic, Barrie';", f"const DECK_NAME = '{cfg['deck_name']}';"),
         ("document.title = 'Optimal — Introductory Meeting — ' + (getName() || 'Patient')",
          f"document.title = '{cfg['doc']}' + (getName() || '{cfg.get('who', 'Patient')}')"),
     ], f"{deck}/runtime")
+    if (own / "deck.js").exists():
+        runtime += "\n" + (own / "deck.js").read_text()
     shell = apply((SRC / "shell.html").read_text(), [
         ("<title>Introductory Meeting &amp; Possible Intake — Optimal Clinic</title>", f"<title>{cfg['title']}</title>"),
     ], f"{deck}/shell")
@@ -307,14 +419,15 @@ def build(deck, only=None, out=None):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--deck", choices=list(DECKS), help="build one deck (default: all four)")
+    ap.add_argument("--deck", choices=list(DECKS), help="build one deck (default: all)")
     ap.add_argument("--only", help="comma-separated slide-name prefixes, e.g. 05,29")
     ap.add_argument("--out", help="write here instead of <deck>/index.html (needs --deck)")
+    ap.add_argument("--date", help="YYYY-MM-DD: build dated cards as of this day (default: today)")
     a = ap.parse_args()
     if a.out and not a.deck:
         raise SystemExit("--out needs --deck")
     for deck in ([a.deck] if a.deck else DECKS):
-        build(deck, a.only, a.out)
+        build(deck, a.only, a.out, date.fromisoformat(a.date) if a.date else None)
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 # Longevity Membership decks: the redesign
 
-The four Longevity decks, redesigned to match the new beoptimal.ca membership
+The Longevity decks, redesigned to match the new beoptimal.ca membership
 page (December 2026) and built from one source:
 
 | Deck | Path | Slides |
@@ -9,21 +9,23 @@ page (December 2026) and built from one source:
 | Introductory Meeting (intro only) | [`intro/`](intro/) | 22 |
 | Introductory Meeting & Possible Intake | [`intro-intake/`](intro-intake/) | 22 |
 | Medical Intake (intake only) | [`intake/`](intake/) | 19 |
+| Annual Review & Renewal (returning members) | [`renewal/`](renewal/) | 13 |
 
 **Live:** https://optimal-research-team.github.io/optimal-presentations/longevity/intro-intake/
-(and `/tour/`, `/intro/`, `/intake/`). All four are on the launcher since
-Dec 6, 2026. The old preview address `intro-intake-next/` forwards here, and so
+(and `/tour/`, `/intro/`, `/intake/`, `/renewal/`). All five are on the launcher
+since Dec 6, 2026. The old preview address `intro-intake-next/` forwards here, and so
 do the older decks' addresses at the repo root (`../tour/` and so on), which
 were taken offline the same day.
 
-**Each deck keeps its own words.** intro-intake is the reference; the other three
-change only what their old decks said differently: their title, agenda, Part
+**Each deck keeps its own words.** intro-intake is the reference; tour, intro
+and intake change only what their old decks said differently: their title, agenda, Part
 dividers and close (intro: pay first, intake later; tour: a care-coordinator
 visit with a clinic tour and four paths; intake: "Where you are", the medical
 intake, "How care works from here"). They share the redesign's slides
 otherwise, including the five Optimal Health system steps. Tour skips the fine
 print (cancellation, missed payment, rights); intake shows the value and price
-slides (added Dec 6) but not cancellation or missed payment.
+slides (added Dec 6) but not cancellation or missed payment. The renewal deck
+is new and has its own section below.
 
 ## What changed
 
@@ -64,6 +66,57 @@ slides (added Dec 6) but not cancellation or missed payment.
   themselves in over a slow push into the photograph; the footer's progress
   line marks where each Part begins.
 
+## Annual review & renewal (`renewal/`)
+
+For a member coming back for the yearly exam, about 90 days before the
+membership renews. About 20 minutes, three parts: the NP leads the first, the
+care coordinator the other two.
+
+| # | Slide | Notes |
+|---|---|---|
+| 1 | Title | A birch engraving develops into its photograph. |
+| 2 | Agenda | Three parts. |
+| 3 | Part 1 · Your year in review | Tree rings. |
+| 4 | Your year at Optimal | One landscape through four seasons; four tiles. |
+| 5 | Your numbers, then and now | Up to three markers, last year and this. |
+| 6 | The year ahead | Up to three goals, over a trail. |
+| 7 | Part 2 · What's new at Optimal | A fern unfurling. |
+| 8 | What's new since you joined | Up to four cards, from `whats-new.json`. |
+| 9 | Part 3 · Your renewal | First light over a lake. |
+| 10–12 | What's included, the price, the fine print | The shared slides. |
+| 13 | Next steps | Until the next review. |
+
+**Make it theirs (optional).** The preparation screen has a second column:
+years as a member, renewal date, four counts for the year, three then-and-now
+markers and three goals. Each field left blank falls back to a general line, so
+the deck works with only a name. Type only counts the admin tracks. Like the
+name, none of it is stored, sent or put in the address; it lives in the page
+until the tab closes, and prints into the chart PDF.
+
+**What's new changes; the rest doesn't.** `src/variants/renewal/whats-new.json`
+is the one list of new services. Each item has a `start` and a `retire` date,
+whether it is `included` in membership, what it costs and how to book it. A
+build shows the items live that day, newest first, four at most, and stops if
+there are none. Review the list each quarter: add what launched, check each
+`retire` date, and rebuild. Only list something a member can book today.
+
+```bash
+python3 tools/build.py --deck renewal                    # as of today
+python3 tools/build.py --deck renewal --date 2027-06-01  # preview a later date
+```
+
+The card pictures in `assets/new/` are the live site's own pictures of each
+service. A deck's variant folder may also hold `deck.css`, `deck.js` and
+`prep-extra.html`; the build adds them to that deck only.
+
+**The nature pictures** (`assets/ink/birch`, `rings`, `seasons`, `trail`,
+`fern`, `dawn`) are generated photographs, each with an engraved twin traced
+from it line for line, so the engraving can develop into the photograph in
+place. `tools/make_renewal_art.py SOURCE_DIR OUT_DIR CHECK_DIR` turns each
+photograph and its twin into the two files (see its first lines). None of them shows the clinic.
+
+Not in the deck: other members' stories, loyalty pricing and the monthly plan.
+
 ## Presenting
 
 - Arrow keys, space or a click move through the deck.
@@ -74,10 +127,10 @@ slides (added Dec 6) but not cancellation or missed payment.
 
 ## How it's built
 
-The four `*/index.html` pages are GENERATED. Edit the pieces in `src/`, then run:
+The five `*/index.html` pages are GENERATED. Edit the pieces in `src/`, then run:
 
 ```bash
-python3 tools/build.py              # all four
+python3 tools/build.py              # all five
 python3 tools/build.py --deck tour  # one
 ```
 
@@ -89,7 +142,7 @@ python3 tools/build.py --deck tour  # one
 | `src/kit.css` | The shared look: tokens, type, paper, glass, engravings, the develop effect, dividers, motion, the geese. |
 | `src/covers.html`, `src/covers.css` | Preparation screen (front desk) and the personalised welcome. |
 | `src/runtime.js` | Footer, page numbers and Part marks, slide activation (`.in-view`, crossfades, device continuity, steps marker), per-slide hooks (`data-hook`), count-ups (`data-count`, `data-count-delay`, `data-count-dur`), drawn Part numbers, the geese, the B blank screen, covers, fullscreen, PDF export. |
-| `assets/` | Shared by all four decks (the build points each page at `../assets/`). |
+| `assets/` | Shared by all five decks (the build points each page at `../assets/`). |
 | `deck-stage.js` | The shared slide engine (unchanged). |
 
 `python3 tools/build.py --deck tour --only 05,29 --out build/x.html` builds a

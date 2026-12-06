@@ -16,10 +16,14 @@ today's visit and that presentation opens on its own preparation screen
 | 5 | Longevity Membership — intro only | [`longevity/intro/`](longevity/intro/) | Admin team + NP |
 | 6 | Longevity Membership — intro + possible intake | [`longevity/intro-intake/`](longevity/intro-intake/) | Admin team + NP |
 | 7 | Longevity Membership — intake only | [`longevity/intake/`](longevity/intake/) | Admin team + NP |
-| 8 | Hyperbaric oxygen therapy (HBOT) | [`hbot/`](hbot/) | Physician (MD) at the partner facility; Optimal coordinates |
+| 8 | Longevity Membership — annual review & renewal | [`longevity/renewal/`](longevity/renewal/) | NP + care coordinator |
+| 9 | Hyperbaric oxygen therapy (HBOT) | [`hbot/`](hbot/) | Physician (MD) at the partner facility; Optimal coordinates |
 
-Since Dec 6, 2026 the four Longevity decks are built from one source in
-[`longevity/`](longevity/) (the membership-page redesign; see its README). The
+Since Dec 6, 2026 the Longevity decks are built from one source in
+[`longevity/`](longevity/) (the membership-page redesign; see its README). A
+fifth, the annual review & renewal deck for returning members, joined them the
+same day; its "What's new" slide is filled from a dated list, so rebuild it
+each quarter. The
 older `tour/`, `intro/`, `intro-intake/` and `intake/` decks were taken offline
 the same day: each folder now holds only a page that forwards to its replacement
 in `longevity/`, so old bookmarks still open. The `hbot/` and `talks/` builders
@@ -47,7 +51,7 @@ Every talk's build calls `talks/tools/talk_chrome.py`. That's where the rules fo
 
 ## Using it
 
-- Open the live link and click a visit. Or hover or use the arrow keys to preview one, press Enter to open it, or press its number key (`1`–`8`).
+- Open the live link and click a visit. Or hover or use the arrow keys to preview one, press Enter to open it, or press its number key (`1`–`9`).
 - Every preparation screen has an **All presentations** link back to the launcher;
   the browser Back button also returns to it from anywhere in a deck (the decks
   rewrite the slide number with `replaceState`, so Back never steps through slides).
@@ -67,7 +71,7 @@ script. It's built like the decks' own slides:
 - a cream canvas with Castoro display type and hairline rows on the left, one per visit, grouped by program;
 - a forest preview panel on the right that shows the selected deck's title slide and the three facts its title slide states (who leads, length, outcome), the same list-plus-panel pairing as the decks' closing slide.
 
-Hover or arrow keys choose a deck, and Enter or a click opens it. The number keys `1`–`8` jump straight to a deck. The last deck opened is remembered per device (localStorage). Below 960px the panel is dropped and each row carries its own thumbnail. Thumbnails in `assets/thumbs/` are
+Hover or arrow keys choose a deck, and Enter or a click opens it. The number keys `1`–`9` jump straight to a deck. The last deck opened is remembered per device (localStorage). Below 960px the panel is dropped and each row carries its own thumbnail. Thumbnails in `assets/thumbs/` are
 screenshots of each deck's title slide — regenerate them when a title slide
 changes.
 
