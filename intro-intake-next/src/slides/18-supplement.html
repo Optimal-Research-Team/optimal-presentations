@@ -1,40 +1,62 @@
 <style>
+/* Substitute or supplement, with each case's three benefits (they were the two
+   "Patient stories" slides): cream half for members who keep their family
+   doctor, forest half for members who don't have one. */
 .s-supp .half { position: absolute; top: 0; bottom: 0; width: 960px; overflow: hidden; }
 .s-supp .half.lt { left: 0; background: var(--cream); }
 .s-supp .half.dk { right: 0; background:
   radial-gradient(90% 70% at 0% 0%, rgba(255, 252, 247, 0.09), rgba(255, 252, 247, 0) 60%),
   linear-gradient(160deg, var(--forest) 0%, var(--forest-deep) 70%, var(--forest-night) 100%); }
-.s-supp .txt { position: absolute; left: 128px; right: 96px; top: 150px; display: flex; flex-direction: column; gap: 28px; z-index: 2; }
-.s-supp .dk .txt { right: 128px; }
-.s-supp .h2 { font-size: 100px; line-height: 1.0; }
-.s-supp .lede { max-width: 660px; }
+.s-supp .txt { position: absolute; left: 128px; right: 96px; top: 104px; bottom: 140px; display: flex; flex-direction: column; z-index: 2; }
+.s-supp .dk .txt { left: 112px; right: 128px; }
+.s-supp .h2 { margin-top: 18px; font-size: 80px; line-height: 1.02; }
+.s-supp .lede { margin-top: 22px; max-width: 690px; font-size: 28px; }
 .s-supp .dk .h2 { color: var(--cream); }
 .s-supp .dk .h2 em { color: var(--leaf); }
 .s-supp .dk .over { color: var(--leaf); }
 .s-supp .dk .lede { color: rgba(255, 252, 247, 0.9); }
-.s-supp .frame { position: absolute; left: 128px; right: 128px; top: 590px; height: 350px; border-radius: var(--r); overflow: hidden; }
-.s-supp .lt .frame { right: 128px; background: var(--paper); box-shadow: 0 0 0 1px var(--line), var(--lift-soft); }
-.s-supp .lt .frame img { position: absolute; left: 0; top: 50%; width: 100%; height: auto; transform: translateY(-46%); }
-.s-supp .dk .frame { box-shadow: 0 0 0 1px rgba(255, 252, 247, 0.12), 0 40px 70px -40px rgba(0, 0, 0, 0.7); }
-.s-supp .dk .frame > img { object-position: 50% 58%; }
+.s-supp .all { margin-top: auto; display: flex; align-items: center; gap: 18px; font-size: 22px; font-weight: 600; color: var(--forest); }
+.s-supp .all::after { content: ""; flex: 1; height: 1.5px; background: var(--line-2); }
+.s-supp .dk .all { color: var(--leaf); }
+.s-supp .dk .all::after { background: rgba(255, 252, 247, 0.2); }
+.s-supp .list { margin-top: 6px; }
+.s-supp .item { display: grid; grid-template-columns: 50px minmax(0, 1fr); gap: 26px; padding: 20px 0; border-bottom: 1.5px solid var(--line); }
+.s-supp .item:last-child { border-bottom: 0; padding-bottom: 0; }
+.s-supp .item .dot-num { width: 50px; height: 50px; font-size: 22px; }
+.s-supp .h4 { font-size: 31px; }
+.s-supp .item p { margin-top: 6px; font-size: 22px; line-height: 1.4; color: var(--sub); text-wrap: pretty; }
+.s-supp .item strong { color: var(--forest); font-weight: 700; }
+.s-supp .dk .item { border-bottom-color: rgba(255, 252, 247, 0.14); }
+.s-supp .dk .item .dot-num { background: var(--leaf); color: var(--forest-deep); }
+.s-supp .dk .item p { color: rgba(255, 252, 247, 0.8); }
 .s-supp .foot .meta { color: rgba(255, 252, 247, 0.72); }
 .s-supp .foot .pg { color: var(--cream); }
 </style>
-<section class="s-supp" data-label="Substitute or supplement" data-speaker-notes="Two kinds of members — both are fully supported.">
+<section class="s-supp" data-label="Substitute or supplement" data-speaker-notes="Two kinds of members — both are fully supported. For patients who already have a family doctor. Key reassurance: no financial penalty to their doctor because we're not OHIP-covered. For patients without a family doctor — Optimal becomes their medical home.">
   <div class="half lt">
     <div class="txt">
       <div class="over rv" style="--d:.1s">Have a family doctor?</div>
       <h2 class="h2 rv" style="--d:.2s">We can <em>supplement</em> care.</h2>
       <p class="lede rv" style="--d:.35s">Keep your family doctor — use Optimal for faster access and deeper, unhurried visits.</p>
+      <div class="all rv" style="--d:.5s">All patients receive these benefits</div>
+      <ol class="list">
+        <li class="item rv" style="--d:.62s"><span class="dot-num lit">01</span><div><h3 class="h4">Rapid appointment access</h3><p>Get seen the same-day or next-day, in-person or virtually. Coverage 5 days a week.</p></div></li>
+        <li class="item rv" style="--d:.74s"><span class="dot-num lit">02</span><div><h3 class="h4">Address specific health issues</h3><p>Many of our patients want a clinician to address specific health issues in a thorough, detail-oriented manner.</p></div></li>
+        <li class="item rv" style="--d:.86s"><span class="dot-num lit">03</span><div><h3 class="h4">No penalty to your family doctor</h3><p><strong>Important!</strong> Because this clinic is not OHIP-covered, your family doctor won't be financially penalized by you getting care here.</p></div></li>
+      </ol>
     </div>
-    <div class="frame rv rv-pic" style="--d:.5s"><img class="ink" src="assets/ink/specialist.webp" alt=""></div>
   </div>
-  <div class="half dk">
+  <div class="half dk on-dark">
     <div class="txt">
       <div class="over rv" style="--d:.45s">No family doctor?</div>
       <h2 class="h2 rv" style="--d:.55s">We can <em>substitute</em> care.</h2>
       <p class="lede rv" style="--d:.7s">Your NP becomes your long-term primary care provider.</p>
+      <div class="all rv" style="--d:.85s">All patients receive these benefits</div>
+      <ol class="list">
+        <li class="item rv" style="--d:.97s"><span class="dot-num lit">01</span><div><h3 class="h4">Annual check-ups</h3><p>Our annual check-ups are up to 2× longer than standard. We care about your health.</p></div></li>
+        <li class="item rv" style="--d:1.09s"><span class="dot-num lit">02</span><div><h3 class="h4">Preventative health</h3><p>Need age-appropriate cancer screening? We can set that up for you.</p></div></li>
+        <li class="item rv" style="--d:1.21s"><span class="dot-num lit">03</span><div><h3 class="h4">Chronic condition management</h3><p>Many health conditions require long-term care instead of fragmented walk-in visits.</p></div></li>
+      </ol>
     </div>
-    <div class="frame pic rv rv-pic" style="--d:.8s"><img class="kb" style="--kb-s:1.06;--kb-o:50% 60%;--kb-t:30s" src="assets/photo/exam.webp" alt="An exam room at Optimal Clinic in Barrie"></div>
   </div>
 </section>

@@ -1,7 +1,8 @@
 <style>
 /* The value stack, in the membership page's own words and figures (Dec 2026
    PricingSection): what the year includes, each at its value, and the total.
-   It comes right before the price, which answers it. */
+   It comes right before the price, which answers it. The total is up first
+   and counts while the rows land. */
 .s-value .horizon { --h: 520px; --hp: 50% 100%; }
 .s-value .head { position: absolute; left: 128px; top: 104px; width: 600px; z-index: 3; display: flex; flex-direction: column; gap: 22px; }
 .s-value .h2 { font-size: 88px; }
@@ -27,9 +28,9 @@
     <div class="over rv" style="--d:.1s">What's included</div>
     <h2 class="h2 rv" style="--d:.2s">One membership for <em>all your needs</em>.</h2>
   </div>
-  <div class="total forest-pane rv rv-glass" style="--d:1.5s">
+  <div class="total forest-pane rv rv-glass" style="--d:.35s">
     <div class="over">Total value</div>
-    <div class="amt num"><b data-count>~$3,995</b><span>/year</span></div>
+    <div class="amt num"><b data-count data-count-delay="650" data-count-dur="1700">~$3,995</b><span>/year</span></div>
   </div>
   <ul class="stack paper rv rv-glass" style="--d:.3s">
     <li class="row rv" style="--d:.45s"><span class="what">A dedicated team that knows you</span><span class="worth"><b>$395</b>value</span></li>

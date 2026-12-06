@@ -1,22 +1,28 @@
 <style>
-.s-sys3 .ground > img { opacity: 0.7; object-position: 50% 100%; }
-.s-sys3 .pages { position: absolute; inset: 0; }
-.s-sys3 .leaf { position: absolute; bottom: 70px; height: 700px; border-radius: 10px; overflow: hidden; background: #fff;
-  box-shadow: 0 0 0 1px rgba(28, 49, 24, 0.1), 0 40px 70px -40px rgba(20, 32, 18, 0.6), 0 12px 24px -16px rgba(20, 32, 18, 0.3); }
-.s-sys3 .leaf img { width: 100%; height: 100%; object-fit: cover; }
-.s-sys3 .leaf.back { left: 40px; width: 541px; transform: rotate(-7deg); }
-.s-sys3 .leaf.page { left: 300px; width: 541px; transform: rotate(2.5deg); bottom: 90px; }
-.s-sys3 .leaf.cover { left: 520px; width: 541px; transform: rotate(-1.5deg); bottom: 50px; }
+/* Step 3 on the same computer and phone as every step: the sample plan open
+   as a two-page spread on the computer, and read on the phone. */
+.s-sys3 .comp { left: 0; top: 54px; }
+.s-sys3 .phone { right: -40px; bottom: 6px; }
+.s-sys3 .plan-view { background: linear-gradient(180deg, #f2f1ea 0%, #e8e7df 100%); }
+.s-sys3 .spread { position: absolute; left: 34px; top: 34px; bottom: 34px; display: flex; gap: 26px; }
+.s-sys3 .leaf { height: 100%; aspect-ratio: 1000 / 1294; border-radius: 6px; overflow: hidden; background: #fff;
+  box-shadow: 0 0 0 1px rgba(28, 49, 24, 0.08), 0 20px 34px -20px rgba(20, 32, 18, 0.5); }
+.s-sys3 .leaf img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
 .s-sys3 .leaf { opacity: 0; }
-.s-sys3.in-view .leaf { animation: sys3-in 1.3s var(--ease) both; }
-.s-sys3.in-view .leaf.back { animation-delay: 0.35s; --r: -7deg; }
-.s-sys3.in-view .leaf.page { animation-delay: 0.6s; --r: 2.5deg; }
-.s-sys3.in-view .leaf.cover { animation-delay: 0.85s; --r: -1.5deg; }
-@keyframes sys3-in { from { opacity: 0; transform: translateY(120px) rotate(calc(var(--r) * 3)); } to { opacity: 1; transform: rotate(var(--r)); } }
+.s-sys3.in-view .leaf { animation: sys3-in 0.95s var(--ease) both; }
+.s-sys3.in-view .leaf.cover { animation-delay: 0.45s; }
+.s-sys3.in-view .leaf.page { animation-delay: 0.7s; }
+@keyframes sys3-in { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+/* on the phone: the page, read by scrolling */
+.s-sys3 .plan-phone { background: #f2f1ea; }
+.s-sys3 .plan-phone .roll { position: absolute; left: 12px; right: 12px; top: 46px; display: flex; flex-direction: column; gap: 10px; }
+.s-sys3 .plan-phone img { position: static; width: 100%; height: auto; border-radius: 4px; box-shadow: 0 0 0 1px rgba(28, 49, 24, 0.08); }
+.s-sys3.in-view .plan-phone .roll { animation: sys3-roll 5.5s var(--ease) 1.8s both; }
+@keyframes sys3-roll { from { transform: none; } to { transform: translateY(-150px); } }
 @media print { .s-sys3 .leaf { opacity: 1 !important; animation: none !important; } }
 </style>
 <section class="sys s-sys3" data-label="System · Personalized health plan" data-speaker-notes="Step 3: a written plan for the next twelve months, refreshed with every annual assessment. The pages are a sample plan for a fictional member.">
-  <div class="ground"><img class="ink" src="assets/ink/road.webp" alt=""></div>
+  <div class="ground"><img class="ink" src="assets/ink/meadow.webp" alt=""></div>
   <div class="col">
     <div class="over rv" style="--d:.05s">Step 3 of 5</div>
     <h2 class="h2 rv" style="--d:.15s">Personalized health <em>plan</em>.</h2>
@@ -30,10 +36,14 @@
     </ol>
   </div>
   <div class="stage">
-    <div class="pages" role="img" aria-label="A sample personalized health plan: its cover and two of its pages">
-      <div class="leaf back"><img src="assets/sys/plan-back.webp" alt=""></div>
-      <div class="leaf page"><img src="assets/sys/plan-page.webp" style="object-position:50% 0" alt=""></div>
-      <div class="leaf cover"><img src="assets/sys/plan-cover.webp" alt=""></div>
-    </div>
+    <div class="comp rv rv-glass" style="--d:.2s"><div class="scr plan-view">
+      <div class="spread" role="img" aria-label="A sample personalized health plan open on a computer: its cover and a page">
+        <div class="leaf cover"><img src="assets/sys/plan-cover.webp" alt=""></div>
+        <div class="leaf page"><img src="assets/sys/plan-page.webp" alt=""></div>
+      </div>
+    </div></div>
+    <div class="phone rv rv-glass" style="--d:.45s"><div class="scr plan-phone">
+      <div class="roll"><img src="assets/sys/plan-page.webp" alt="The same plan on a phone"><img src="assets/sys/plan-back.webp" alt=""></div>
+    </div></div>
   </div>
 </section>

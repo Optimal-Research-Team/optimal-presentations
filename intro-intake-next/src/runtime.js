@@ -9,7 +9,9 @@
   const DECK_NAME = 'Introductory Meeting & Possible Intake — Optimal Clinic, Barrie';
   const pad = (n) => String(n).padStart(2, '0');
 
-  /* ── 1. Every slide gets the same footer, numbered as printed ── */
+  /* ── 1. Every slide gets the same footer, numbered as printed, with a mark
+          on the progress line where each Part of the meeting begins ── */
+  const partAt = slides.map((x, j) => (x.hasAttribute('data-part') ? j : -1)).filter((j) => j >= 0);
   slides.forEach((s, i) => {
     if (s.hasAttribute('data-nofoot')) return;
     const f = document.createElement('div');
@@ -24,6 +26,12 @@
     const bar = f.querySelector('.track i');
     bar.style.setProperty('--p0', ((i + 1) / TOTAL).toFixed(4));
     bar.style.setProperty('--p', ((i + 2) / TOTAL).toFixed(4));
+    partAt.forEach((j) => {
+      const m = document.createElement('b');
+      m.style.left = ((j + 2) / TOTAL * 100).toFixed(3) + '%';
+      if (j <= i) m.className = 'past';
+      bar.parentNode.appendChild(m);
+    });
     s.appendChild(f);
   });
 
@@ -42,7 +50,7 @@
   }).filter(Boolean);
   const countUp = (s) => counters.filter((c) => s.contains(c.el)).forEach((c) => {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const t0 = performance.now() + 250, dur = 1400;
+    const t0 = performance.now() + (+c.el.dataset.countDelay || 250), dur = +c.el.dataset.countDur || 1400;
     const tick = (now) => {
       const p = Math.min(1, Math.max(0, (now - t0) / dur));
       const v = Math.round(c.n * (1 - Math.pow(1 - p, 3)));
@@ -85,6 +93,33 @@
   };
   document.querySelectorAll('img.geese').forEach(flock);
 
+  /* Part numbers: an outline of the same numeral, laid exactly over the text
+     (which keeps the layout), draws itself in and then fills (kit.css). */
+  const drawNums = () => document.querySelectorAll('.divider .div-num').forEach((el) => {
+    if (el.classList.contains('drawn')) return;
+    const n = el.textContent.trim();
+    const probe = document.createElement('span');
+    probe.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline';
+    el.appendChild(probe);
+    const base = probe.offsetTop;
+    probe.remove();
+    const cs = getComputedStyle(el);
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('width', el.offsetWidth);
+    svg.setAttribute('height', el.offsetHeight);
+    const t = document.createElementNS(NS, 'text');
+    t.setAttribute('x', '0');
+    t.setAttribute('y', String(base));
+    t.style.fontSize = cs.fontSize;
+    t.style.letterSpacing = cs.letterSpacing;
+    t.textContent = n;
+    svg.appendChild(t);
+    el.appendChild(svg);
+    el.classList.add('drawn');
+  });
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(drawNums);
+
   /* ── 2. Slides come alive only while they are up, and only once the
           meeting has started (nothing plays behind the cover screens) ── */
   const hooks = (window.DeckHooks = window.DeckHooks || {});
@@ -96,14 +131,48 @@
     void s.offsetWidth;   // restart every CSS animation in the slide
     s.classList.add('in-view');
   };
+  /* Step slides that share the computer and phone. */
+  const devices = (x) => !!(x && x.classList.contains('sys') && x.querySelector('.stage .comp'));
+  const stepOf = (x) => (x && x.classList.contains('sys') ? [...x.querySelectorAll('.steps li')].findIndex((li) => li.classList.contains('on')) : -1);
+  /* The steps list's marker starts where the last step slide left it. */
+  const placePip = (s, prev) => {
+    const list = s.classList.contains('sys') && s.querySelector('.steps');
+    if (!list) return;
+    const lis = [...list.querySelectorAll('li')];
+    const on = lis.findIndex((li) => li.classList.contains('on'));
+    if (on < 0) return;
+    let pip = list.querySelector('.pip');
+    if (!pip) {
+      pip = document.createElement('span');
+      pip.className = 'pip';
+      pip.setAttribute('aria-hidden', 'true');
+      list.appendChild(pip);
+      list.classList.add('has-pip');
+    }
+    const y = (i) => lis[i].offsetTop + (lis[i].offsetHeight - 12) / 2;
+    const from = prev && prev !== s ? stepOf(prev) : -1;
+    pip.style.transition = 'none';
+    pip.style.transform = 'translateY(' + y(from >= 0 ? from : on) + 'px)';
+    void pip.offsetWidth;
+    pip.style.transition = '';
+    requestAnimationFrame(() => { pip.style.transform = 'translateY(' + y(on) + 'px)'; });
+  };
   const activate = (s) => {
-    if (current && current !== s) {
-      current.classList.remove('in-view');
-      const h = hookOf(current);
-      if (h && h.leave) h.leave(current);
+    const prev = current;
+    if (prev && prev !== s) {
+      // The next slide fades in over this one (kit.css), so it keeps its
+      // finished state until it is covered, then rests.
+      setTimeout(() => {
+        if (current === prev) return;
+        prev.classList.remove('in-view', 'cont');
+        const h = hookOf(prev);
+        if (h && h.leave) h.leave(prev);
+      }, 600);
     }
     current = s;
     if (!s) return;
+    s.classList.toggle('cont', !!prev && prev !== s && devices(prev) && devices(s));
+    placePip(s, prev);
     replay(s);
     if (live) countUp(s);
     const h = hookOf(s);
@@ -250,6 +319,25 @@
   document.getElementById('prep-export').addEventListener('click', exportPDF);
   exportFab.addEventListener('click', exportPDF);
   document.querySelectorAll('[data-export-pdf]').forEach((b) => b.addEventListener('click', exportPDF));
+
+  /* B (or .) blanks the screen to paper while the conversation takes over;
+     any key, or a click, brings the slide back without moving the deck. */
+  const blank = document.createElement('div');
+  blank.id = 'blank';
+  blank.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(blank);
+  blank.addEventListener('click', () => blank.classList.remove('on'));
+  window.addEventListener('keydown', (e) => {
+    if (!started || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+    if (e.key === 'b' || e.key === 'B' || e.key === '.') {
+      e.preventDefault(); e.stopImmediatePropagation();
+      blank.classList.toggle('on');
+    } else if (blank.classList.contains('on')) {
+      e.preventDefault(); e.stopImmediatePropagation();
+      blank.classList.remove('on');
+    }
+  }, true);
 
   let fabTimer;
   window.addEventListener('mousemove', () => {

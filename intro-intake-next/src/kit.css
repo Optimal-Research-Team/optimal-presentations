@@ -206,8 +206,8 @@ deck-stage > section::after {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .16 0 0 0 0 .08 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 /* the footer's progress line: how far through the meeting we are */
-.foot .track { position: relative; flex: 1; height: 2px; margin: 0 56px; border-radius: 2px; background: var(--line); overflow: hidden; }
-.foot .track i { position: absolute; inset: 0; background: var(--forest); transform-origin: left center; transform: scaleX(var(--p, 0)); }
+.foot .track { position: relative; flex: 1; height: 2px; margin: 0 56px; border-radius: 2px; background: var(--line); }
+.foot .track i { position: absolute; inset: 0; border-radius: 2px; background: var(--forest); transform-origin: left center; transform: scaleX(var(--p, 0)); }
 .in-view .foot .track i { animation: track 1.1s var(--ease) 0.25s both; }
 @keyframes track { from { transform: scaleX(var(--p0, 0)); } to { transform: scaleX(var(--p, 0)); } }
 .on-dark .foot .track { background: rgba(255, 252, 247, 0.22); }
@@ -223,6 +223,39 @@ deck-stage > section::after {
 @keyframes sheen { 0% { opacity: 0; background-position: 130% 0; } 15% { opacity: 1; } 100% { opacity: 0; background-position: -30% 0; } }
 /* the cursor steps aside while nobody is using the mouse */
 body.idle, body.idle * { cursor: none !important; }
+
+/* a small mark on the progress line where each Part of the meeting begins */
+.foot .track b { position: absolute; top: -4px; width: 2px; height: 10px; margin-left: -1px; border-radius: 1px; background: var(--line-2); }
+.foot .track b.past { background: var(--forest); }
+.on-dark .foot .track b { background: rgba(255, 252, 247, 0.34); }
+.on-dark .foot .track b.past { background: var(--cream); }
+
+/* ---------- Between slides ---------- */
+/* The next slide fades in over the last, which holds still underneath until
+   it is covered: no flash of the canvas, no dip in between. */
+deck-stage > section { z-index: 1; transition: opacity 0s linear 0.55s, visibility 0s linear 0.55s; }
+deck-stage > section[data-deck-active] { z-index: 2; transition: opacity 0.55s var(--ease), visibility 0s; }
+/* Step slides in a row keep the same computer and phone in place, and the
+   same list of steps: only the screens and the words change. */
+.sys.cont .stage :is(.comp, .phone).rv, .sys.cont .steps.rv { animation: none !important; opacity: 1; transform: none; filter: none; }
+/* the steps list: one marker that travels from the last step to this one */
+.sys .steps { position: relative; }
+.sys .steps .pip { position: absolute; left: 4px; top: 0; width: 12px; height: 12px; border-radius: 50%; pointer-events: none;
+  background: var(--forest); box-shadow: 0 0 0 7px rgba(44, 78, 37, 0.16); transition: transform 0.8s var(--ease) 0.2s; }
+.sys .steps.has-pip li.on i { visibility: hidden; }
+
+/* ---------- Part numbers draw themselves in, then fill ---------- */
+.divider .div-num { position: relative; }
+.divider .div-num.drawn { color: transparent; }
+.divider .div-num svg { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+.divider .div-num text { font-family: var(--serif); fill: var(--leaf); fill-opacity: 0; stroke: var(--leaf); stroke-width: 1.3; stroke-dasharray: 2400; stroke-dashoffset: 2400; }
+.divider.in-view .div-num text { animation: num-draw 2.6s var(--ease) 0.9s forwards, num-fill 1.1s ease 2.7s forwards; }
+@keyframes num-draw { to { stroke-dashoffset: 0; } }
+@keyframes num-fill { to { fill-opacity: 1; stroke-opacity: 0; } }
+
+/* ---------- B (or .) blanks the screen to paper; any key brings it back ---------- */
+#blank { position: fixed; inset: 0; z-index: 2147483630; background: var(--cream); opacity: 0; pointer-events: none; transition: opacity 0.6s var(--ease); }
+#blank.on { opacity: 1; pointer-events: auto; cursor: none; }
 
 /* ---------- Motion: everything waits for its slide ---------- */
 .rv { opacity: 0; }
@@ -248,6 +281,8 @@ body.idle, body.idle * { cursor: none !important; }
 @media (prefers-reduced-motion: reduce) {
   .in-view :is(.rv, .kb, .dev > .dev-photo, .draw, .geese, .foot .track i) { animation-duration: 0.01s !important; animation-delay: 0s !important; }
   .in-view .has-sheen::after { animation: none !important; }
+  deck-stage > section, .sys .steps .pip, #blank { transition: none !important; }
+  .divider .div-num text { animation: none !important; fill-opacity: 1; stroke-opacity: 0; stroke-dashoffset: 0; }
 }
 @media print {
   deck-stage > section :is(.rv, .kb, .dev > .dev-photo, .draw, .geese) { animation: none !important; opacity: 1 !important; transform: none !important; filter: none !important; clip-path: none !important; }
@@ -257,4 +292,6 @@ body.idle, body.idle * { cursor: none !important; }
   deck-stage > section::after, .has-sheen::after { display: none !important; }
   .foot .track i { animation: none !important; }
   .no-print { display: none !important; }
+  .divider .div-num text { animation: none !important; fill-opacity: 1 !important; stroke-opacity: 0 !important; stroke-dashoffset: 0 !important; }
+  #blank { display: none !important; }
 }
