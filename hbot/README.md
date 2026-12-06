@@ -27,7 +27,7 @@ python3 hbot/tools/build_deck.py   # from the repo root
 ```
 
 The script does three things:
-- It copies the chrome (cover screens, reveal engine, PDF export, fullscreen) from `../intro/index.html`.
+- It copies the chrome (cover screens, reveal engine, PDF export, fullscreen) from `../tools/deck_chrome.tmpl` (the shared deck chrome, slides removed).
 - It writes the 15 slides plus the HBOT-only motion CSS and JS.
 - It refuses to build if any of these words reappear: Sagol, Shamir, Israel, honest, yourself.
 

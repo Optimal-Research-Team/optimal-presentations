@@ -298,6 +298,8 @@
   };
   document.getElementById('prep-form').addEventListener('submit', (e) => { e.preventDefault(); openWelcome(); });
   welcome.addEventListener('click', begin);
+  // "Edit name" returns to the preparation screen (and must not also begin).
+  document.getElementById('welcome-back').addEventListener('click', (e) => { e.stopPropagation(); backToPrep(); });
   window.addEventListener('keydown', (e) => {
     if (started || coverStage.hidden || coverStage.classList.contains('fade-out')) return;
     const up = !welcome.hidden && !welcome.classList.contains('fade-out');

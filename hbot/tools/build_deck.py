@@ -3,7 +3,7 @@
     python3 hbot/tools/build_deck.py      # from the repo root
 
 The chrome (cover screens, reveal engine, PDF export, fullscreen) is copied from
-../intro/index.html so every Optimal deck behaves the same. The slides are below.
+../tools/deck_chrome.tmpl so every Optimal deck behaves the same. The slides are below.
 
 Copy source: the beoptimal.ca HBOT page (BeOptimal/beoptimal-landing,
 src/content/hbot/page.html). It carries Chantelle's Oct 24 edits (70590e0, 28a7386):
@@ -16,7 +16,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-SRC = (ROOT / 'intro' / 'index.html').read_text()
+SRC = (ROOT / 'tools' / 'deck_chrome.tmpl').read_text()
 OUT = ROOT / 'hbot' / 'index.html'
 NAME = 'Hyperbaric Oxygen Therapy'
 VERSION = 'hbot-deck v2.0.1'

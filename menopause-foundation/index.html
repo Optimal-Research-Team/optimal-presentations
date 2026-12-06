@@ -1666,6 +1666,7 @@
 
     <!-- Welcome screen (Welcome, Name) -->
     <div id="welcome-screen" class="canopy" hidden>
+      <button type="button" id="welcome-back" class="welcome-back"><span class="arr">←</span> Edit name</button>
       <div class="welcome-inner">
         <h1 class="welcome-title"><span class="w-greet">Welcome</span><span class="w-comma">,</span><br><span class="welcome-name" id="welcome-name"></span></h1>
         <p class="welcome-date" id="welcome-date"></p>
@@ -3027,6 +3028,8 @@
     document.getElementById('prep-form').addEventListener('submit', (e) => { e.preventDefault(); openWelcome(); });
     // Click anywhere on the welcome layer (including the Begin button) to start.
     welcome.addEventListener('click', beginPresentation);
+    // "Edit name" returns to the preparation screen (must not also "begin").
+    document.getElementById('welcome-back').addEventListener('click', (e) => { e.stopPropagation(); backToPrep(); });
 
     // Welcome-screen keyboard affordance. The deck itself is already inert via
     // window.__deckLocked, so this only drives the cover screens and stops the
@@ -3125,7 +3128,8 @@
   const onScreen = (el) => !!el && el.getClientRects().length > 0;
   let t;
   window.addEventListener('mousemove', () => {
-    if (onScreen(prepLink)) { fab.classList.remove('avail'); return; }
+    // The welcome screen has its own way back ("Edit name", same corner), so this one waits.
+    if (onScreen(prepLink) || onScreen(document.getElementById('welcome-back'))) { fab.classList.remove('avail'); return; }
     fab.classList.add('avail');
     clearTimeout(t);
     t = setTimeout(() => fab.classList.remove('avail'), 2600);

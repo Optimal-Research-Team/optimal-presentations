@@ -14,7 +14,7 @@ python3 talks/iron-deficiency/tools/build_deck.py
 ```
 
 The script copies the chrome (set-up screen, reveal engine, PDF export, fullscreen) from
-`../../intro/index.html`, writes the slides, and applies `../tools/talk_chrome.py`.
+`../../tools/deck_chrome.tmpl`, writes the slides, and applies `../tools/talk_chrome.py`.
 
 **The build refuses to finish if a slide's words differ from its approved words.** Those are in
 `tools/draft_words.json`, spelling included, keyed by each slide's page in the original draft. `ORDER`

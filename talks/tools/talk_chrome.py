@@ -1,4 +1,4 @@
-"""What every educational talk shares on top of the chrome copied from ../intro/index.html.
+"""What every educational talk shares on top of the chrome copied from tools/deck_chrome.tmpl (repo root).
 
 Each talk's build script calls apply(html) after it has spliced in its slides. Generated decks
 stay self-contained: this file is only read at build time.

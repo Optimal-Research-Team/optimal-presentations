@@ -8,7 +8,7 @@ spelling included. Don't reword anything here. Raise it with the clinical lead, 
 once they've asked for it. Slides are written in draft-page order; ORDER below sets the talk's order.
 
 The chrome (set-up screen, reveal engine, PDF export, fullscreen) is copied from
-../../intro/index.html so every Optimal deck behaves the same. ../../tools/talk_chrome.py then
+../../tools/deck_chrome.tmpl so every Optimal deck behaves the same. ../../tools/talk_chrome.py then
 applies what all talks share: no foliage, no welcome slide, and the motion layer.
 """
 import html as entities
@@ -25,7 +25,7 @@ sys.path.insert(0, str(ROOT / 'talks' / 'tools'))
 import talk_chrome  # noqa: E402
 
 DECK = ROOT / 'talks' / 'iron-deficiency'
-SRC = (ROOT / 'intro' / 'index.html').read_text()
+SRC = (ROOT / 'tools' / 'deck_chrome.tmpl').read_text()
 DRAFT = json.loads((DECK / 'tools' / 'draft_words.json').read_text())['pages']
 NAME = 'Iron Deficiency in Women'
 VERSION = 'iron-deficiency-talk v2.1.0'

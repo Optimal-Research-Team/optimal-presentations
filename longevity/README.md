@@ -8,12 +8,13 @@ page (December 2026) and built from one source:
 | Walk-in Visit (tour only) | [`tour/`](tour/) | 20 |
 | Introductory Meeting (intro only) | [`intro/`](intro/) | 22 |
 | Introductory Meeting & Possible Intake | [`intro-intake/`](intro-intake/) | 22 |
-| Medical Intake (intake only) | [`intake/`](intake/) | 17 |
+| Medical Intake (intake only) | [`intake/`](intake/) | 19 |
 
 **Live:** https://optimal-research-team.github.io/optimal-presentations/longevity/intro-intake/
 (and `/tour/`, `/intro/`, `/intake/`). All four are on the launcher since
-Dec 6, 2026. The old preview address `intro-intake-next/` forwards here; the
-older decks at the repo root (`../tour/` and so on) stay online, unlinked.
+Dec 6, 2026. The old preview address `intro-intake-next/` forwards here, and so
+do the older decks' addresses at the repo root (`../tour/` and so on), which
+were taken offline the same day.
 
 **Each deck keeps its own words.** intro-intake is the reference; the other three
 change only what their old decks said differently: their title, agenda, Part
@@ -21,7 +22,8 @@ dividers and close (intro: pay first, intake later; tour: a care-coordinator
 visit with a clinic tour and four paths; intake: "Where you are", the medical
 intake, "How care works from here"). They share the redesign's slides
 otherwise, including the five Optimal Health system steps. Tour skips the fine
-print (cancellation, missed payment, rights); intake skips the price slides.
+print (cancellation, missed payment, rights); intake shows the value and price
+slides (added Dec 6) but not cancellation or missed payment.
 
 ## What changed
 

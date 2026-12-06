@@ -2,11 +2,12 @@
 /* The value stack, in the membership page's own words and figures (Dec 2026
    PricingSection): what the year includes, each at its value, and the total.
    It comes right before the price, which answers it. The total is up first
-   and counts while the rows land. */
+   and counts while the rows land. Peter, Dec 6: the total counts the two
+   optional tests too (the eleven rows add to $3,979; the page says ~$3,995). */
 .s-value .horizon { --h: 520px; --hp: 50% 100%; }
 .s-value .head { position: absolute; left: 128px; top: 104px; width: 600px; z-index: 3; display: flex; flex-direction: column; gap: 22px; }
 .s-value .h2 { font-size: 88px; }
-.s-value .total { position: absolute; left: 128px; bottom: 196px; width: 620px; z-index: 3; padding: 40px 48px 44px; }
+.s-value .total { position: absolute; left: 128px; bottom: 180px; width: 620px; z-index: 3; padding: 38px 48px 38px; }
 .s-value .total .over { color: var(--leaf); }
 .s-value .total .amt { margin-top: 16px; display: flex; align-items: baseline; font-family: var(--serif); color: var(--cream); }
 .s-value .total .amt b { font-weight: 400; font-size: 104px; line-height: 0.88; letter-spacing: -0.05em; }
@@ -18,11 +19,9 @@
 .s-value .opt { margin-left: 12px; font-size: 21px; font-weight: 600; color: var(--quiet); }
 .s-value .worth { font-size: 22px; color: var(--quiet); white-space: nowrap; }
 .s-value .worth b { margin-right: 7px; font-family: var(--serif); font-weight: 400; font-size: 32px; letter-spacing: -0.03em; color: var(--forest); }
-.s-value .row.optional { border-top: 1.5px solid var(--line-2); }
-.s-value .row.optional + .row.optional { border-top: 0; }
-.s-value .row.optional .what { color: var(--sub); }
+.s-value .total .incl { margin-top: 18px; font-size: 23px; line-height: 1.35; color: rgba(255, 252, 247, 0.8); letter-spacing: -0.005em; }
 </style>
-<section class="s-value" data-label="Membership value" data-speaker-notes="Everything the year includes, each at its value — about $3,995 a year in all. VO2 max testing and running gait analysis are optional, at their posted non-member prices. Then the price.">
+<section class="s-value" data-label="Membership value" data-speaker-notes="Everything the year includes, each at its value — about $3,995 a year in all, counting the two optional tests (VO2 max testing and running gait analysis) at their posted non-member prices. Then the price.">
   <div class="horizon fade rv rv-fade" style="--d:0s"><img class="ink" src="assets/ink/meadow.webp" alt=""></div>
   <div class="head">
     <div class="over rv" style="--d:.1s">What's included</div>
@@ -31,6 +30,7 @@
   <div class="total forest-pane rv rv-glass" style="--d:.35s">
     <div class="over">Total value</div>
     <div class="amt num"><b data-count data-count-delay="650" data-count-dur="1700">~$3,995</b><span>/year</span></div>
+    <p class="incl">Including the two optional tests.</p>
   </div>
   <ul class="stack paper rv rv-glass" style="--d:.3s">
     <li class="row rv" style="--d:.45s"><span class="what">A dedicated team that knows you</span><span class="worth"><b>$395</b>value</span></li>

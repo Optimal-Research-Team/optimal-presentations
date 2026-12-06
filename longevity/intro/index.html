@@ -376,6 +376,21 @@ deck-stage > section[data-deck-active] { z-index: 2; transition: opacity 0.55s v
 #welcome-screen .dev > .dev-photo { opacity: 1; }
 #welcome-screen.is-on .dev > .dev-photo { animation: develop 4.2s var(--ease) 1.4s both; }
 #welcome-screen .geese { left: 1090px; top: 30px; --gw: 830px; --gx: -150px; --gy: -18px; }   /* high, above the logo line: never across the name */
+/* back to the preparation screen (the "All presentations" pill waits while this is up) */
+.welcome-back {
+  position: absolute; left: 52px; top: 44px; z-index: 4; display: inline-flex; align-items: center; gap: 10px;
+  font: inherit; font-size: 21px; font-weight: 600; letter-spacing: -0.01em; cursor: pointer;
+  color: var(--forest); background: rgba(255, 252, 247, 0.6); border: 0; padding: 13px 22px 13px 18px; border-radius: 999px;
+  box-shadow: inset 0 0 0 1.5px var(--line-2);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  transition: background-color .25s var(--ease), box-shadow .25s var(--ease);
+}
+.welcome-back .arr { transition: transform .25s var(--ease); }
+.welcome-back:hover { background: var(--sage); box-shadow: inset 0 0 0 1.5px rgba(44, 78, 37, 0.4); }
+.welcome-back:hover .arr { transform: translateX(-3px); }
+.welcome-back:focus-visible { outline: 3px solid var(--forest); outline-offset: 3px; }
+#welcome-screen .welcome-back { opacity: 0; }
+#welcome-screen.is-on .welcome-back { animation: rv 1s var(--ease) 1.1s both; }
 .welcome-inner { position: absolute; left: 0; right: 0; top: 168px; text-align: center; z-index: 3; }
 .welcome-logo { height: 46px; width: auto; margin: 0 auto 54px; }
 .welcome-title { margin: 0; font-family: var(--serif); font-weight: 400; font-size: 150px; line-height: 1; letter-spacing: -0.05em; color: var(--ink); }
@@ -423,7 +438,7 @@ deck-stage > section[data-deck-active] { z-index: 2; transition: opacity 0.55s v
   #cover-canvas { transform: none !important; break-after: page; page-break-after: always; }
   #welcome-screen { display: block !important; position: relative !important; width: 1920px !important; height: 1080px !important; opacity: 1 !important; }
   #welcome-screen .welcome-inner > * { opacity: 1 !important; animation: none !important; transform: none !important; filter: none !important; }
-  #welcome-screen .welcome-begin, #welcome-screen .welcome-hint, #welcome-screen .geese { display: none !important; }
+  #welcome-screen .welcome-begin, #welcome-screen .welcome-hint, #welcome-screen .welcome-back, #welcome-screen .geese { display: none !important; }
   #welcome-screen .dev > .dev-photo { animation: none !important; -webkit-mask-image: none !important; mask-image: none !important; }
 }
 
@@ -812,11 +827,12 @@ deck-stage > section[data-deck-active] { z-index: 2; transition: opacity 0.55s v
 /* The value stack, in the membership page's own words and figures (Dec 2026
    PricingSection): what the year includes, each at its value, and the total.
    It comes right before the price, which answers it. The total is up first
-   and counts while the rows land. */
+   and counts while the rows land. Peter, Dec 6: the total counts the two
+   optional tests too (the eleven rows add to $3,979; the page says ~$3,995). */
 .s-value .horizon { --h: 520px; --hp: 50% 100%; }
 .s-value .head { position: absolute; left: 128px; top: 104px; width: 600px; z-index: 3; display: flex; flex-direction: column; gap: 22px; }
 .s-value .h2 { font-size: 88px; }
-.s-value .total { position: absolute; left: 128px; bottom: 196px; width: 620px; z-index: 3; padding: 40px 48px 44px; }
+.s-value .total { position: absolute; left: 128px; bottom: 180px; width: 620px; z-index: 3; padding: 38px 48px 38px; }
 .s-value .total .over { color: var(--leaf); }
 .s-value .total .amt { margin-top: 16px; display: flex; align-items: baseline; font-family: var(--serif); color: var(--cream); }
 .s-value .total .amt b { font-weight: 400; font-size: 104px; line-height: 0.88; letter-spacing: -0.05em; }
@@ -828,9 +844,7 @@ deck-stage > section[data-deck-active] { z-index: 2; transition: opacity 0.55s v
 .s-value .opt { margin-left: 12px; font-size: 21px; font-weight: 600; color: var(--quiet); }
 .s-value .worth { font-size: 22px; color: var(--quiet); white-space: nowrap; }
 .s-value .worth b { margin-right: 7px; font-family: var(--serif); font-weight: 400; font-size: 32px; letter-spacing: -0.03em; color: var(--forest); }
-.s-value .row.optional { border-top: 1.5px solid var(--line-2); }
-.s-value .row.optional + .row.optional { border-top: 0; }
-.s-value .row.optional .what { color: var(--sub); }
+.s-value .total .incl { margin-top: 18px; font-size: 23px; line-height: 1.35; color: rgba(255, 252, 247, 0.8); letter-spacing: -0.005em; }
 
 /* ── 22-plans.html ── */
 .s-plans .ph { position: absolute; right: 0; top: 0; bottom: 0; width: 1000px; border-radius: 0; }
@@ -1016,6 +1030,7 @@ deck-stage > section[data-deck-active] { z-index: 2; transition: opacity 0.55s v
 
     <!-- Welcome: page 01 of the printed record, personalised -->
     <div id="welcome-screen" hidden>
+      <button type="button" id="welcome-back" class="welcome-back"><span class="arr" aria-hidden="true">←</span> Edit name</button>
       <div class="dev">
         <img class="dev-ink" src="../assets/ink/meadow.webp" alt="">
         <img class="dev-photo" src="../assets/ink/meadow-photo.webp" alt="">
@@ -1537,7 +1552,7 @@ deck-stage > section[data-deck-active] { z-index: 2; transition: opacity 0.55s v
 </section>
 
 <!-- slides/21-value.html -->
-<section class="s-value" data-label="Membership value" data-speaker-notes="Everything the year includes, each at its value — about $3,995 a year in all. VO2 max testing and running gait analysis are optional, at their posted non-member prices. Then the price.">
+<section class="s-value" data-label="Membership value" data-speaker-notes="Everything the year includes, each at its value — about $3,995 a year in all, counting the two optional tests (VO2 max testing and running gait analysis) at their posted non-member prices. Then the price.">
   <div class="horizon fade rv rv-fade" style="--d:0s"><img class="ink" src="../assets/ink/meadow.webp" alt=""></div>
   <div class="head">
     <div class="over rv" style="--d:.1s">What's included</div>
@@ -1546,6 +1561,7 @@ deck-stage > section[data-deck-active] { z-index: 2; transition: opacity 0.55s v
   <div class="total forest-pane rv rv-glass" style="--d:.35s">
     <div class="over">Total value</div>
     <div class="amt num"><b data-count data-count-delay="650" data-count-dur="1700">~$3,995</b><span>/year</span></div>
+    <p class="incl">Including the two optional tests.</p>
   </div>
   <ul class="stack paper rv rv-glass" style="--d:.3s">
     <li class="row rv" style="--d:.45s"><span class="what">A dedicated team that knows you</span><span class="worth"><b>$395</b>value</span></li>
@@ -2042,6 +2058,8 @@ deck-stage > section[data-deck-active] { z-index: 2; transition: opacity 0.55s v
   };
   document.getElementById('prep-form').addEventListener('submit', (e) => { e.preventDefault(); openWelcome(); });
   welcome.addEventListener('click', begin);
+  // "Edit name" returns to the preparation screen (and must not also begin).
+  document.getElementById('welcome-back').addEventListener('click', (e) => { e.stopPropagation(); backToPrep(); });
   window.addEventListener('keydown', (e) => {
     if (started || coverStage.hidden || coverStage.classList.contains('fade-out')) return;
     const up = !welcome.hidden && !welcome.classList.contains('fade-out');
@@ -2139,7 +2157,8 @@ deck-stage > section[data-deck-active] { z-index: 2; transition: opacity 0.55s v
   const onScreen = (el) => !!el && el.getClientRects().length > 0;
   let t;
   window.addEventListener('mousemove', () => {
-    if (onScreen(prepLink)) { fab.classList.remove('avail'); return; }
+    // The welcome screen has its own way back ("Edit name", same corner), so this one waits.
+    if (onScreen(prepLink) || onScreen(document.getElementById('welcome-back'))) { fab.classList.remove('avail'); return; }
     fab.classList.add('avail');
     clearTimeout(t);
     t = setTimeout(() => fab.classList.remove('avail'), 2600);

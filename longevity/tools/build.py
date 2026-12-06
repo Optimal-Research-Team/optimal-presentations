@@ -173,7 +173,7 @@ DECKS = {
         deck_name="Medical Intake — Optimal Clinic, Barrie",
         doc="Optimal — Medical Intake — ",
         slides=["01-title", "03-this-is-optimal", "05-agenda", "06-where", "07-part1", "08-highlights", "09-team",
-                *SYSTEM, "17-wait-time", "25-rights", "26-part2", "28-part3", "30-next-steps"],
+                *SYSTEM, "17-wait-time", "21-value", "22-plans", "25-rights", "26-part2", "28-part3", "30-next-steps"],
         covers=[
             ("Introductory Meeting · Preparation", "Medical Intake · Preparation"),
             ("Let's set up <em>this meeting</em>.", "Let's set up <em>this visit</em>."),

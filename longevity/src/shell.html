@@ -60,7 +60,8 @@
   const onScreen = (el) => !!el && el.getClientRects().length > 0;
   let t;
   window.addEventListener('mousemove', () => {
-    if (onScreen(prepLink)) { fab.classList.remove('avail'); return; }
+    // The welcome screen has its own way back ("Edit name", same corner), so this one waits.
+    if (onScreen(prepLink) || onScreen(document.getElementById('welcome-back'))) { fab.classList.remove('avail'); return; }
     fab.classList.add('avail');
     clearTimeout(t);
     t = setTimeout(() => fab.classList.remove('avail'), 2600);

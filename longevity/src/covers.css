@@ -58,6 +58,21 @@
 #welcome-screen .dev > .dev-photo { opacity: 1; }
 #welcome-screen.is-on .dev > .dev-photo { animation: develop 4.2s var(--ease) 1.4s both; }
 #welcome-screen .geese { left: 1090px; top: 30px; --gw: 830px; --gx: -150px; --gy: -18px; }   /* high, above the logo line: never across the name */
+/* back to the preparation screen (the "All presentations" pill waits while this is up) */
+.welcome-back {
+  position: absolute; left: 52px; top: 44px; z-index: 4; display: inline-flex; align-items: center; gap: 10px;
+  font: inherit; font-size: 21px; font-weight: 600; letter-spacing: -0.01em; cursor: pointer;
+  color: var(--forest); background: rgba(255, 252, 247, 0.6); border: 0; padding: 13px 22px 13px 18px; border-radius: 999px;
+  box-shadow: inset 0 0 0 1.5px var(--line-2);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  transition: background-color .25s var(--ease), box-shadow .25s var(--ease);
+}
+.welcome-back .arr { transition: transform .25s var(--ease); }
+.welcome-back:hover { background: var(--sage); box-shadow: inset 0 0 0 1.5px rgba(44, 78, 37, 0.4); }
+.welcome-back:hover .arr { transform: translateX(-3px); }
+.welcome-back:focus-visible { outline: 3px solid var(--forest); outline-offset: 3px; }
+#welcome-screen .welcome-back { opacity: 0; }
+#welcome-screen.is-on .welcome-back { animation: rv 1s var(--ease) 1.1s both; }
 .welcome-inner { position: absolute; left: 0; right: 0; top: 168px; text-align: center; z-index: 3; }
 .welcome-logo { height: 46px; width: auto; margin: 0 auto 54px; }
 .welcome-title { margin: 0; font-family: var(--serif); font-weight: 400; font-size: 150px; line-height: 1; letter-spacing: -0.05em; color: var(--ink); }
@@ -105,6 +120,6 @@
   #cover-canvas { transform: none !important; break-after: page; page-break-after: always; }
   #welcome-screen { display: block !important; position: relative !important; width: 1920px !important; height: 1080px !important; opacity: 1 !important; }
   #welcome-screen .welcome-inner > * { opacity: 1 !important; animation: none !important; transform: none !important; filter: none !important; }
-  #welcome-screen .welcome-begin, #welcome-screen .welcome-hint, #welcome-screen .geese { display: none !important; }
+  #welcome-screen .welcome-begin, #welcome-screen .welcome-hint, #welcome-screen .welcome-back, #welcome-screen .geese { display: none !important; }
   #welcome-screen .dev > .dev-photo { animation: none !important; -webkit-mask-image: none !important; mask-image: none !important; }
 }
