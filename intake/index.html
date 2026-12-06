@@ -462,7 +462,6 @@
 
     <!-- Welcome: slide 01 of the deck, personalised -->
     <div id="welcome-screen" class="canopy" hidden>
-      <button type="button" id="welcome-back" class="welcome-back"><span class="arr">←</span> Edit name</button>
       <div class="welcome-inner">
         <h1 class="welcome-title"><span>Welcome</span><span class="w-comma">,</span> <span class="welcome-name" id="welcome-name"></span></h1>
         <p class="welcome-meta" id="welcome-meta"></p>
@@ -662,7 +661,7 @@
     </div>
     <div style="position:relative;height:800px;border-radius:8px;overflow:hidden">
       <img src="assets/photos/exam_room_portrait_4x5.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" loading="eager" decoding="async">
-      <div style="position:absolute;left:24px;bottom:24px;padding:12px 26px;border-radius:48px;background:rgba(0,0,0,.35);-webkit-backdrop-filter:blur(21px);backdrop-filter:blur(21px);color:#FFFCF7;font-size:24px;font-weight:600;letter-spacing:.14em;text-transform:uppercase">$300 value · included</div>
+      <div style="position:absolute;left:24px;bottom:24px;padding:12px 26px;border-radius:48px;background:rgba(0,0,0,.35);-webkit-backdrop-filter:blur(21px);backdrop-filter:blur(21px);color:#FFFCF7;font-size:24px;font-weight:600;letter-spacing:.14em;text-transform:uppercase">$895 value · included</div>
     </div>
   </div>
   <div style="position:absolute;left:120px;right:120px;bottom:50px;display:flex;justify-content:space-between;align-items:center" class="dk-footer"><div style="font-size:24px;letter-spacing:-.01em;color:#8A867D"><span style="color:#1A500F;font-weight:600">09 / 16</span>  Medical Intake — Optimal Clinic, Barrie</div><img src="assets/logos/symbol-green-nobg.png" alt="" style="height:30px;opacity:.85" loading="eager" decoding="async"></div>
@@ -1042,11 +1041,6 @@
     });
     // Click anywhere on the welcome layer (including Begin) to start.
     welcome.addEventListener('click', beginPresentation);
-    // "Edit name" returns to preparation — it must not also begin.
-    document.getElementById('welcome-back').addEventListener('click', (e) => {
-      e.stopPropagation();
-      backToPrep();
-    });
 
     // Welcome-screen keyboard affordance. The deck is inert via __deckLocked,
     // so this only drives the cover screens and stops the page from scrolling.
@@ -1097,5 +1091,45 @@
   })();
 </script>
 
+<!-- Back to the presentations launcher. The preparation screen has its own link;
+     everywhere else (welcome screen, slides) this one surfaces top left with the
+     mouse and fades when idle, like the export and fullscreen controls. -->
+<style>
+  #back-fab {
+    position: fixed; left: 22px; top: 20px; z-index: 2147483640;
+    display: inline-flex; align-items: center; gap: 9px;
+    font-family: 'Public Sans', system-ui, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: .01em; line-height: 1.2;
+    color: rgba(255,255,255,.92); text-decoration: none;
+    background: rgba(18,32,12,.66); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,.2); border-radius: 999px; padding: 10px 17px 10px 13px;
+    opacity: 0; transform: translateY(-6px); pointer-events: none;
+    transition: opacity .3s, transform .3s, background .2s;
+  }
+  #back-fab.avail { opacity: .5; transform: none; pointer-events: auto; }
+  #back-fab.avail:hover, #back-fab:focus-visible { opacity: 1; transform: none; background: rgba(18,32,12,.88); outline: none; }
+  #back-fab svg { width: 15px; height: 15px; transition: transform .2s; }
+  #back-fab:hover svg { transform: translateX(-3px); }
+  @media print { #back-fab { display: none !important; } }
+</style>
+<a id="back-fab" href="../"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 10H4M9 5l-5 5 5 5"/></svg><span>All presentations</span></a>
+<script>
+(() => {
+  const fab = document.getElementById('back-fab');
+  // Same place and words as the preparation screen's own link back.
+  const prepLink = document.querySelector('#prep-screen .all-decks, #prep .head-links a[href^="../"]');
+  if (prepLink) {
+    fab.href = prepLink.getAttribute('href');
+    fab.lastChild.textContent = prepLink.textContent.replace(/^[\s←]+/, '').trim();
+  }
+  const onScreen = (el) => !!el && el.getClientRects().length > 0;
+  let t;
+  window.addEventListener('mousemove', () => {
+    if (onScreen(prepLink)) { fab.classList.remove('avail'); return; }
+    fab.classList.add('avail');
+    clearTimeout(t);
+    t = setTimeout(() => fab.classList.remove('avail'), 2600);
+  }, { passive: true });
+})();
+</script>
 </body>
 </html>

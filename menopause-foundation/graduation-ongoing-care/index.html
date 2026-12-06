@@ -2743,5 +2743,45 @@
 
 <script type="module" src="hypo3d.js"></script>
 <script src="app.js"></script>
+<!-- Back to the presentations launcher. The preparation screen has its own link;
+     everywhere else (welcome screen, slides) this one surfaces top left with the
+     mouse and fades when idle, like the export and fullscreen controls. -->
+<style>
+  #back-fab {
+    position: fixed; left: 22px; top: 20px; z-index: 2147483640;
+    display: inline-flex; align-items: center; gap: 9px;
+    font-family: 'Public Sans', system-ui, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: .01em; line-height: 1.2;
+    color: rgba(255,255,255,.92); text-decoration: none;
+    background: rgba(18,32,12,.66); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,.2); border-radius: 999px; padding: 10px 17px 10px 13px;
+    opacity: 0; transform: translateY(-6px); pointer-events: none;
+    transition: opacity .3s, transform .3s, background .2s;
+  }
+  #back-fab.avail { opacity: .5; transform: none; pointer-events: auto; }
+  #back-fab.avail:hover, #back-fab:focus-visible { opacity: 1; transform: none; background: rgba(18,32,12,.88); outline: none; }
+  #back-fab svg { width: 15px; height: 15px; transition: transform .2s; }
+  #back-fab:hover svg { transform: translateX(-3px); }
+  @media print { #back-fab { display: none !important; } }
+</style>
+<a id="back-fab" href="../"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 10H4M9 5l-5 5 5 5"/></svg><span>All presentations</span></a>
+<script>
+(() => {
+  const fab = document.getElementById('back-fab');
+  // Same place and words as the preparation screen's own link back.
+  const prepLink = document.querySelector('#prep-screen .all-decks, #prep .head-links a[href^="../"]');
+  if (prepLink) {
+    fab.href = prepLink.getAttribute('href');
+    fab.lastChild.textContent = prepLink.textContent.replace(/^[\s←]+/, '').trim();
+  }
+  const onScreen = (el) => !!el && el.getClientRects().length > 0;
+  let t;
+  window.addEventListener('mousemove', () => {
+    if (onScreen(prepLink)) { fab.classList.remove('avail'); return; }
+    fab.classList.add('avail');
+    clearTimeout(t);
+    t = setTimeout(() => fab.classList.remove('avail'), 2600);
+  }, { passive: true });
+})();
+</script>
 </body>
 </html>

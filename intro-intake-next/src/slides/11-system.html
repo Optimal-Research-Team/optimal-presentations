@@ -35,6 +35,11 @@
 .sys .phone .scr { border-radius: 44px; }
 .sys .phone .scr::before { content: ""; position: absolute; left: 50%; top: 11px; width: 84px; height: 24px; margin-left: -42px; border-radius: 14px; background: #0b0e0a; z-index: 6; }
 
+/* the devices arrive solid: opaque within the first third of the rise, so the
+   phone never shows the computer through itself on the way in */
+.sys.in-view .stage :is(.comp, .phone).rv { animation-name: sys-device; animation-duration: 1.35s; }
+@keyframes sys-device { 0% { opacity: 0; transform: translateY(46px) scale(0.97); } 32% { opacity: 1; } 100% { opacity: 1; transform: none; } }
+
 /* ---- 11: the overview ---- */
 .s-system .head { position: absolute; left: 0; right: 0; top: 110px; text-align: center; z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 26px; }
 .s-system .h1 { font-size: 118px; }

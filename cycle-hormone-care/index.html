@@ -1977,7 +1977,6 @@
 
     <!-- Welcome screen (Welcome, Name) -->
     <div id="welcome-screen" class="canopy" hidden>
-      <button type="button" id="welcome-back" class="welcome-back"><span class="arr">←</span> Edit name</button>
       <div class="welcome-inner">
         <h1 class="welcome-title"><span class="w-greet">Welcome</span><span class="w-comma">,</span><br><span class="welcome-name" id="welcome-name"></span></h1>
         <p class="welcome-date" id="welcome-date"></p>
@@ -3365,8 +3364,6 @@
     document.getElementById('prep-form').addEventListener('submit', (e) => { e.preventDefault(); openWelcome(); });
     // Click anywhere on the welcome layer (including the Begin button) to start.
     welcome.addEventListener('click', beginPresentation);
-    // "Edit name" returns to the preparation screen (must not also "begin").
-    document.getElementById('welcome-back').addEventListener('click', (e) => { e.stopPropagation(); backToPrep(); });
 
     // Welcome-screen keyboard affordance. The deck itself is already inert via
     // window.__deckLocked, so this only drives the cover screens and stops the
@@ -3539,4 +3536,44 @@
   })();
 </script>
 
+<!-- Back to the presentations launcher. The preparation screen has its own link;
+     everywhere else (welcome screen, slides) this one surfaces top left with the
+     mouse and fades when idle, like the export and fullscreen controls. -->
+<style>
+  #back-fab {
+    position: fixed; left: 22px; top: 20px; z-index: 2147483640;
+    display: inline-flex; align-items: center; gap: 9px;
+    font-family: 'Public Sans', system-ui, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: .01em; line-height: 1.2;
+    color: rgba(255,255,255,.92); text-decoration: none;
+    background: rgba(18,32,12,.66); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,.2); border-radius: 999px; padding: 10px 17px 10px 13px;
+    opacity: 0; transform: translateY(-6px); pointer-events: none;
+    transition: opacity .3s, transform .3s, background .2s;
+  }
+  #back-fab.avail { opacity: .5; transform: none; pointer-events: auto; }
+  #back-fab.avail:hover, #back-fab:focus-visible { opacity: 1; transform: none; background: rgba(18,32,12,.88); outline: none; }
+  #back-fab svg { width: 15px; height: 15px; transition: transform .2s; }
+  #back-fab:hover svg { transform: translateX(-3px); }
+  @media print { #back-fab { display: none !important; } }
+</style>
+<a id="back-fab" href="../"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 10H4M9 5l-5 5 5 5"/></svg><span>All presentations</span></a>
+<script>
+(() => {
+  const fab = document.getElementById('back-fab');
+  // Same place and words as the preparation screen's own link back.
+  const prepLink = document.querySelector('#prep-screen .all-decks, #prep .head-links a[href^="../"]');
+  if (prepLink) {
+    fab.href = prepLink.getAttribute('href');
+    fab.lastChild.textContent = prepLink.textContent.replace(/^[\s←]+/, '').trim();
+  }
+  const onScreen = (el) => !!el && el.getClientRects().length > 0;
+  let t;
+  window.addEventListener('mousemove', () => {
+    if (onScreen(prepLink)) { fab.classList.remove('avail'); return; }
+    fab.classList.add('avail');
+    clearTimeout(t);
+    t = setTimeout(() => fab.classList.remove('avail'), 2600);
+  }, { passive: true });
+})();
+</script>
 </body></html>

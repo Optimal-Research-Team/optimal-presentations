@@ -163,7 +163,7 @@ deck-stage img { display: block; }
 @keyframes develop { from { -webkit-mask-position: 100% 0; mask-position: 100% 0; } to { -webkit-mask-position: 0 0; mask-position: 0 0; } }
 
 /* geese crossing an engraved sky */
-.geese { position: absolute; width: 300px; opacity: 0; pointer-events: none; }
+.geese { position: absolute; width: 300px; height: auto; opacity: 0; pointer-events: none; color: #26361f; overflow: visible; }
 .in-view .geese { animation: geese var(--gt, 22s) linear var(--gd, 0.8s) both; }
 @keyframes geese {
   0% { opacity: 0; transform: translate(0, 0); }
@@ -332,8 +332,8 @@ body.idle, body.idle * { cursor: none !important; }
 #welcome-screen .dev > img { object-position: 50% 100%; }
 #welcome-screen .dev > .dev-photo { opacity: 1; }
 #welcome-screen.is-on .dev > .dev-photo { animation: develop 4.2s var(--ease) 1.4s both; }
-#welcome-screen .geese { left: 1260px; top: 250px; width: 330px; }
-#welcome-screen.is-on .geese { animation: geese 26s linear 1s both; --gx: -680px; --gy: -60px; }
+#welcome-screen .geese { left: 1560px; top: 110px; width: 300px; }   /* high, right of the logo: never across the name */
+#welcome-screen.is-on .geese { animation: geese 26s linear 1s both; --gx: -420px; --gy: -50px; }
 .welcome-inner { position: absolute; left: 0; right: 0; top: 168px; text-align: center; z-index: 3; }
 .welcome-logo { height: 46px; width: auto; margin: 0 auto 54px; }
 .welcome-title { margin: 0; font-family: var(--serif); font-weight: 400; font-size: 150px; line-height: 1; letter-spacing: -0.05em; color: var(--ink); }
@@ -351,11 +351,6 @@ body.idle, body.idle * { cursor: none !important; }
 .welcome-begin:focus-visible { outline: 2px solid var(--forest); outline-offset: 4px; }
 .welcome-hint { position: absolute; left: 0; right: 0; bottom: 44px; text-align: center; z-index: 3; font-size: 18px; color: rgba(255, 252, 247, 0.92); text-shadow: 0 1px 10px rgba(0, 0, 0, 0.4); }
 .welcome-hint kbd { font: inherit; font-weight: 700; padding: 2px 9px; border-radius: 6px; background: rgba(255, 255, 255, 0.24); }
-.welcome-back {
-  position: absolute; left: 56px; top: 48px; z-index: 4; font: inherit; font-size: 19px; font-weight: 600; cursor: pointer;
-  color: var(--forest); background: transparent; border: 0; padding: 12px 18px; border-radius: 999px;
-}
-.welcome-back:hover { background: rgba(236, 240, 228, 0.8); }
 #welcome-screen .welcome-inner > * { opacity: 0; }
 #welcome-screen.is-on .welcome-inner > * { animation: rv 1.2s var(--ease) both; }
 #welcome-screen.is-on .welcome-inner > :nth-child(1) { animation-delay: 0.1s; }
@@ -386,7 +381,7 @@ body.idle, body.idle * { cursor: none !important; }
   #cover-canvas { transform: none !important; break-after: page; page-break-after: always; }
   #welcome-screen { display: block !important; position: relative !important; width: 1920px !important; height: 1080px !important; opacity: 1 !important; }
   #welcome-screen .welcome-inner > * { opacity: 1 !important; animation: none !important; transform: none !important; filter: none !important; }
-  #welcome-screen .welcome-begin, #welcome-screen .welcome-hint, #welcome-screen .welcome-back, #welcome-screen .geese { display: none !important; }
+  #welcome-screen .welcome-begin, #welcome-screen .welcome-hint, #welcome-screen .geese { display: none !important; }
   #welcome-screen .dev > .dev-photo { animation: none !important; -webkit-mask-image: none !important; mask-image: none !important; }
 }
 
@@ -605,6 +600,11 @@ body.idle, body.idle * { cursor: none !important; }
 .sys .phone .scr { border-radius: 44px; }
 .sys .phone .scr::before { content: ""; position: absolute; left: 50%; top: 11px; width: 84px; height: 24px; margin-left: -42px; border-radius: 14px; background: #0b0e0a; z-index: 6; }
 
+/* the devices arrive solid: opaque within the first third of the rise, so the
+   phone never shows the computer through itself on the way in */
+.sys.in-view .stage :is(.comp, .phone).rv { animation-name: sys-device; animation-duration: 1.35s; }
+@keyframes sys-device { 0% { opacity: 0; transform: translateY(46px) scale(0.97); } 32% { opacity: 1; } 100% { opacity: 1; transform: none; } }
+
 /* ---- 11: the overview ---- */
 .s-system .head { position: absolute; left: 0; right: 0; top: 110px; text-align: center; z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 26px; }
 .s-system .h1 { font-size: 118px; }
@@ -634,7 +634,7 @@ body.idle, body.idle * { cursor: none !important; }
 .s-sys2 .phone { right: -40px; bottom: 6px; }
 /* the live results page: drawn at 1440 x 885 and scaled into the screen */
 .s-sys2 .scr iframe { position: absolute; left: 0; top: 0; width: 1440px; height: 885px; border: 0; transform-origin: 0 0; transform: scale(0.7167);
-  pointer-events: none; opacity: 0; transition: opacity 700ms var(--ease); z-index: 2; }
+  pointer-events: none; opacity: 0; z-index: 2; }
 .s-sys2 .scr.is-live iframe { opacity: 1; }
 @media print { .s-sys2 .scr iframe { display: none !important; } }
 .s-sys2 .note { position: absolute; left: 0; bottom: -6px; font-size: 21px; color: var(--quiet); z-index: 3; }
@@ -697,17 +697,23 @@ body.idle, body.idle * { cursor: none !important; }
    message arrives. Demo-mode pictures: a sample member and a placeholder NP. */
 .s-sys5 .comp { left: 0; top: 54px; }
 .s-sys5 .phone { right: -40px; bottom: 6px; }
+/* One story, one move at a time: a new message arrives (2.2 s), it opens on
+   the computer (3.7 s) and then on the phone (4.3 s), and the screens rest. */
 .s-sys5 .scr > img.b { opacity: 0; }
-.s-sys5.in-view .comp .scr > img.b { animation: rv-fade 0.9s var(--ease) 4.6s both; }
-.s-sys5.in-view .phone .scr > img.b { animation: rv-fade 0.9s var(--ease) 5.4s both; }
-.s-sys5.in-view .comp .scr > img.a { animation: sys5-glide 4s var(--ease) 1.2s both; }
-@keyframes sys5-glide { from { object-position: 50% 0; } to { object-position: 50% 60%; } }
-.s-sys5 .toast { position: absolute; left: 380px; top: 470px; width: 600px; z-index: 6; border-radius: 22px; overflow: hidden;
-  box-shadow: 0 0 0 1px rgba(28, 49, 24, 0.1), 0 40px 60px -30px rgba(20, 32, 18, 0.55); opacity: 0; }
-.s-sys5 .toast img { width: 100%; height: auto; }
-.s-sys5.in-view .toast { animation: sys5-toast 0.9s var(--ease) 7.2s both; }
-@keyframes sys5-toast { from { opacity: 0; transform: translateY(30px) scale(0.97); } to { opacity: 1; transform: none; } }
-@media print { .s-sys5 .scr > img.b { opacity: 1 !important; } .s-sys5 .toast { opacity: 1 !important; } }
+.s-sys5.in-view .comp .scr > img.b { animation: sys5-open 1s var(--ease) 3.7s both; }
+.s-sys5.in-view .phone .scr > img.b { animation: sys5-open 1s var(--ease) 4.3s both; }
+@keyframes sys5-open { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+/* the notification, top right of the computer's screen */
+.s-sys5 .toast { position: absolute; left: 474px; top: 92px; width: 520px; z-index: 6; border-radius: 18px; overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(28, 49, 24, 0.1), 0 30px 50px -24px rgba(20, 32, 18, 0.5); opacity: 0; }
+.s-sys5 .toast img { display: block; width: 100%; height: auto; }
+.s-sys5.in-view .toast { animation: sys5-toast 2.1s var(--ease) 2.2s both; }
+@keyframes sys5-toast {
+  0% { opacity: 0; transform: translateY(-16px) scale(0.98); }
+  30%, 72% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateY(-6px) scale(0.98); }
+}
+@media print { .s-sys5 .scr > img.b { opacity: 1 !important; } .s-sys5 .toast { display: none !important; } }
 
 /* ── 17-wait-time.html ── */
 .s-wait .horizon { --h: 760px; --hp: 50% 92%; }
@@ -789,25 +795,28 @@ body.idle, body.idle * { cursor: none !important; }
 .s-story2 .h4 { font-size: 36px; }
 .s-story2 .item p { margin-top: 10px; font-size: 25px; line-height: 1.42; color: var(--sub); text-wrap: pretty; }
 
-/* ── 21-portal.html ── */
-.s-portal .horizon { --h: 600px; --hp: 50% 96%; }
-.s-portal .head { position: absolute; left: 128px; right: 128px; top: 104px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 18px; z-index: 3; }
-.s-portal .h2 { font-size: 96px; }
-.s-portal .stage { position: absolute; left: 0; right: 0; top: 284px; height: 660px; z-index: 2; }
-.s-portal .ground { position: absolute; left: 50%; bottom: -14px; width: 1400px; height: 60px; transform: translateX(-50%); background: radial-gradient(50% 50% at 50% 50%, rgba(20, 32, 18, 0.34), rgba(20, 32, 18, 0) 70%); filter: blur(6px); }
-/* the laptop */
-.s-portal .lap { position: absolute; left: 300px; bottom: 0; width: 1180px; }
-.s-portal .lid { position: relative; margin: 0 auto; width: 1000px; padding: 18px 18px 26px; border-radius: 30px 30px 6px 6px; background: linear-gradient(180deg, #1b2119 0%, #0f130e 100%); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.1), 0 0 0 1.5px #b9b8b0; }
-.s-portal .lid .scr { position: relative; overflow: hidden; border-radius: 10px; aspect-ratio: 16 / 10; background: #f3f1ea; }
-.s-portal .lid .scr img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.s-portal .lid .cam { position: absolute; left: 50%; top: 7px; width: 7px; height: 7px; margin-left: -3.5px; border-radius: 50%; background: #2d352b; }
-.s-portal .deck { position: relative; height: 22px; border-radius: 3px 3px 22px 22px / 3px 3px 16px 16px; background: linear-gradient(180deg, #eceae3 0%, #d6d4cc 45%, #a9a79f 100%); box-shadow: 0 1px 0 rgba(255, 255, 255, 0.7) inset; }
-.s-portal .deck::before { content: ""; position: absolute; left: 50%; top: 0; width: 180px; height: 9px; transform: translateX(-50%); border-radius: 0 0 10px 10px; background: linear-gradient(180deg, #bcbab2, #d2d0c8); }
-/* the phone */
-.s-portal .phone { position: absolute; left: 1336px; bottom: -6px; width: 300px; padding: 11px; border-radius: 52px; background: linear-gradient(160deg, #262d24, #0f130e); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.14), 0 0 0 1.5px #b9b8b0, 0 40px 60px -30px rgba(20, 32, 18, 0.6); }
-.s-portal .phone .scr { position: relative; overflow: hidden; border-radius: 42px; padding-top: 40px; background: #fffcf7; }
-.s-portal .phone .scr img { display: block; width: 100%; height: auto; }
-.s-portal .phone .island { position: absolute; left: 50%; top: 11px; width: 86px; height: 25px; transform: translateX(-50%); border-radius: 13px; background: #0b0e0a; }
+/* ── 21-value.html ── */
+/* The value stack, in the membership page's own words and figures (Dec 2026
+   PricingSection): what the year includes, each at its value, and the total.
+   It comes right before the price, which answers it. */
+.s-value .horizon { --h: 520px; --hp: 50% 100%; }
+.s-value .head { position: absolute; left: 128px; top: 104px; width: 600px; z-index: 3; display: flex; flex-direction: column; gap: 22px; }
+.s-value .h2 { font-size: 88px; }
+.s-value .total { position: absolute; left: 128px; bottom: 196px; width: 620px; z-index: 3; padding: 40px 48px 44px; }
+.s-value .total .over { color: var(--leaf); }
+.s-value .total .amt { margin-top: 16px; display: flex; align-items: baseline; font-family: var(--serif); color: var(--cream); }
+.s-value .total .amt b { font-weight: 400; font-size: 104px; line-height: 0.88; letter-spacing: -0.05em; }
+.s-value .total .amt span { margin-left: 12px; font-size: 42px; letter-spacing: -0.02em; color: rgba(255, 252, 247, 0.82); }
+.s-value .stack { position: absolute; left: 800px; right: 128px; top: 88px; bottom: 132px; z-index: 3; padding: 18px 56px; display: flex; flex-direction: column; justify-content: center; }
+.s-value .row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; column-gap: 44px; padding: 11px 0; border-bottom: 1.5px solid var(--line); }
+.s-value .row:last-child { border-bottom: 0; }
+.s-value .what { font-size: 25px; line-height: 1.3; color: var(--text); text-wrap: pretty; }
+.s-value .opt { margin-left: 12px; font-size: 21px; font-weight: 600; color: var(--quiet); }
+.s-value .worth { font-size: 22px; color: var(--quiet); white-space: nowrap; }
+.s-value .worth b { margin-right: 7px; font-family: var(--serif); font-weight: 400; font-size: 32px; letter-spacing: -0.03em; color: var(--forest); }
+.s-value .row.optional { border-top: 1.5px solid var(--line-2); }
+.s-value .row.optional + .row.optional { border-top: 0; }
+.s-value .row.optional .what { color: var(--sub); }
 
 /* ── 22-plans.html ── */
 .s-plans .ph { position: absolute; right: 0; top: 0; bottom: 0; width: 1000px; border-radius: 0; }
@@ -858,7 +867,7 @@ body.idle, body.idle * { cursor: none !important; }
 .s-missed .stages { position: absolute; left: 1000px; right: 128px; top: 150px; z-index: 2; display: flex; flex-direction: column; }
 .s-missed .stage { position: relative; display: grid; grid-template-columns: 76px minmax(0, 1fr); column-gap: 44px; }
 .s-missed .stage + .stage { margin-top: 64px; }
-.s-missed .stage.s3 { margin-top: 150px; }
+.s-missed .stage.s3 { margin-top: 211px; }   /* the day marks end under node 03, not past it */
 .s-missed .node { width: 76px; height: 76px; font-size: 32px; margin-top: 14px; position: relative; z-index: 2; background: var(--cream); box-shadow: 0 0 0 1.5px var(--forest); }
 .s-missed .node.lit { background: var(--forest); color: var(--cream); box-shadow: 0 0 0 8px var(--cream), 0 0 0 9.5px rgba(44, 78, 37, .22); }
 .s-missed .txt { display: flex; flex-direction: column; gap: 10px; }
@@ -999,7 +1008,6 @@ body.idle, body.idle * { cursor: none !important; }
         <img class="dev-photo" src="assets/ink/meadow-photo.webp" alt="">
       </div>
       <img class="geese ink" src="assets/ink/geese.webp" alt="">
-      <button type="button" id="welcome-back" class="welcome-back"><span class="arr">←</span> Edit name</button>
       <div class="welcome-inner">
         <img class="welcome-logo" src="assets/logos/OptimalLogo-Green.png" alt="Optimal">
         <h1 class="welcome-title"><span>Welcome</span><span class="w-comma">,</span> <span class="welcome-name" id="welcome-name"></span></h1>
@@ -1279,7 +1287,7 @@ body.idle, body.idle * { cursor: none !important; }
       <li><span class="dot-num lit">03</span><span>Diagnostic testing and screening labs</span></li>
     </ol>
   </figure>
-  <div class="sticker rv rv-stick" style="--d:1.5s"><span><b>$300</b><small>value · included</small></span></div>
+  <div class="sticker rv rv-stick" style="--d:1.5s"><span><b>$895</b><small>value · included</small></span></div>
 
   <div class="say">
     <div class="over rv" style="--d:.2s">Included with membership</div>
@@ -1326,7 +1334,7 @@ body.idle, body.idle * { cursor: none !important; }
     </ol>
   </div>
   <div class="stage">
-    <div class="comp rv rv-glass" style="--d:.2s"><div class="scr"><img class="kb" style="--kb-s:1.12;--kb-o:74% 70%;--kb-t:16s" src="assets/sys/ale-testing.webp" alt="A sample member's results page on a computer: three blood tubes and a urine cup, one draw and four samples"></div></div>
+    <div class="comp rv rv-glass" style="--d:.2s"><div class="scr"><img src="assets/sys/ale-testing.webp" alt="A sample member's results page on a computer: three blood tubes and a urine cup, one draw and four samples"></div></div>
     <div class="phone rv rv-glass" style="--d:.45s"><div class="scr"><img src="assets/sys/ale-testing-phone.webp" alt="The same results page on a phone"></div></div>
     <div class="lens rv rv-pic" style="--d:.8s">
       <div class="dev" style="--dd:2.2s;--dt:2.6s">
@@ -1362,7 +1370,7 @@ body.idle, body.idle * { cursor: none !important; }
   <script>
   /* Step 2's screen is the live sample dashboard (synthetic patient). It loads
      in the background once the page is up; on its slide it holds on the
-     terrace, then glides at an even pace down to "Six to work on". Without
+     terrace, then glides once, softly, down to "Six to work on". Without
      it (offline, still loading) the picture underneath stays. */
   (() => {
     const sec = document.currentScript.closest('section');
@@ -1378,29 +1386,33 @@ body.idle, body.idle * { cursor: none !important; }
       st.textContent = 'html{scrollbar-width:none;scroll-behavior:auto!important}html::-webkit-scrollbar{display:none}';
       d.head.appendChild(st);
       ready = true;
+      scr.classList.add('is-live');   // from here on the live page is the screen; no swap on arrival
       if (sec.hasAttribute('data-deck-active') && sec.classList.contains('in-view')) hooks.enter();
     });
     window.addEventListener('load', () => setTimeout(() => { frame.src = frame.dataset.src; }, 1200));
-    const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+    const ease = (t) => (1 - Math.cos(Math.PI * t)) / 2;   // a soft start and a soft landing
+    let visits = 0;
     const hooks = {
       enter() {
         if (!ready) return;
         cancelAnimationFrame(raf); clearTimeout(timer);
         const d = doc(), w = win();
         w.scrollTo(0, 0);
-        scr.classList.add('is-live');
+        // First visit: the device rises, the terrace tilts in and settles, then
+        // one glide. Later visits: the terrace is already up, so a shorter hold.
+        const hold = visits++ ? 2200 : 6200;   // first time, let its HDL card settle before the glide
         const target = d.getElementById('attention');
         const bar = d.querySelector('.srail');
         const to = Math.max(0, target.getBoundingClientRect().top + w.scrollY - (bar ? bar.offsetHeight : 52) - 24);
         timer = setTimeout(() => {
-          const t0 = performance.now(), dur = 5600;
+          const t0 = performance.now(), dur = 5200;
           const step = (now) => {
             const p = Math.min(1, (now - t0) / dur);
             w.scrollTo(0, to * ease(p));
             if (p < 1) raf = requestAnimationFrame(step);
           };
           raf = requestAnimationFrame(step);
-        }, 2600);
+        }, hold);
       },
       leave() {
         cancelAnimationFrame(raf); clearTimeout(timer);
@@ -1615,23 +1627,30 @@ body.idle, body.idle * { cursor: none !important; }
   </div>
 </section>
 
-<!-- 21-portal.html -->
-<section class="s-portal" data-label="Patient portal" data-speaker-notes="Portal: instant scheduling today; more features in development.">
-  <div class="horizon fade rv rv-fade" style="--d:0s"><img class="ink" src="assets/ink/trail.webp" alt=""></div>
+<!-- 21-value.html -->
+<section class="s-value" data-label="Membership value" data-speaker-notes="Everything the year includes, each at its value — about $3,995 a year in all. VO2 max testing and running gait analysis are optional, at their posted non-member prices. Then the price.">
+  <div class="horizon fade rv rv-fade" style="--d:0s"><img class="ink" src="assets/ink/meadow.webp" alt=""></div>
   <div class="head">
-    <div class="over rv" style="--d:.1s">Modern tools</div>
-    <h2 class="h2 rv" style="--d:.2s">The patient <em>portal</em>.</h2>
+    <div class="over rv" style="--d:.1s">What's included</div>
+    <h2 class="h2 rv" style="--d:.2s">One membership for <em>all your needs</em>.</h2>
   </div>
-  <div class="stage">
-    <div class="ground rv rv-fade" style="--d:.5s"></div>
-    <div class="lap rv" style="--d:.45s">
-      <div class="lid"><span class="cam"></span><div class="scr"><img src="assets/sys/portal-thread.webp" alt="The Optimal patient portal on a computer: messages between a sample member, Maya, and her Nurse Practitioner"></div></div>
-      <div class="deck"></div>
-    </div>
-    <div class="phone rv" style="--d:.75s">
-      <div class="scr"><span class="island"></span><img src="assets/sys/portal-thread-phone.webp" alt="The same conversation in the Optimal patient portal on a phone"></div>
-    </div>
+  <div class="total forest-pane rv rv-glass" style="--d:1.5s">
+    <div class="over">Total value</div>
+    <div class="amt num"><b data-count>~$3,995</b><span>/year</span></div>
   </div>
+  <ul class="stack paper rv rv-glass" style="--d:.3s">
+    <li class="row rv" style="--d:.45s"><span class="what">A dedicated team that knows you</span><span class="worth"><b>$395</b>value</span></li>
+    <li class="row rv" style="--d:.53s"><span class="what">Care coordinator patient navigation support</span><span class="worth"><b>$295</b>value</span></li>
+    <li class="row rv" style="--d:.61s"><span class="what">Unlimited in-person &amp; virtual visits</span><span class="worth"><b>$795</b>value</span></li>
+    <li class="row rv" style="--d:.69s"><span class="what">Secure messaging support from your care team via patient portal</span><span class="worth"><b>$195</b>value</span></li>
+    <li class="row rv" style="--d:.77s"><span class="what">Annual Longevity Assessment + advanced biomarkers</span><span class="worth"><b>$895</b>value</span></li>
+    <li class="row rv" style="--d:.85s"><span class="what">Annual longevity dashboard</span><span class="worth"><b>$295</b>value</span></li>
+    <li class="row rv" style="--d:.93s"><span class="what">Quarterly InBody body composition</span><span class="worth"><b>$195</b>value</span></li>
+    <li class="row rv" style="--d:1.01s"><span class="what">Personalized 12-month longevity plan</span><span class="worth"><b>$295</b>value</span></li>
+    <li class="row rv" style="--d:1.09s"><span class="what">Custom patient portal with online appointment booking &amp; additional services</span><span class="worth"><b>$195</b>value</span></li>
+    <li class="row optional rv" style="--d:1.17s"><span class="what">VO₂ max testing<span class="opt">Optional</span></span><span class="worth"><b>$275</b>value</span></li>
+    <li class="row optional rv" style="--d:1.25s"><span class="what">Running gait analysis<span class="opt">Optional</span></span><span class="worth"><b>$149</b>value</span></li>
+  </ul>
 </section>
 
 <!-- 22-plans.html -->
@@ -1866,19 +1885,52 @@ body.idle, body.idle * { cursor: none !important; }
   /* A figure marked data-count counts up to itself when its slide arrives. */
   const counters = [...document.querySelectorAll('deck-stage [data-count]')].map((el) => {
     const m = el.textContent.match(/^(\D*)(\d[\d,]*)(.*)$/);
-    return m && { el, pre: m[1], n: +m[2].replace(/,/g, ''), post: m[3], text: el.textContent };
+    return m && { el, pre: m[1], n: +m[2].replace(/,/g, ''), comma: m[2].includes(','), post: m[3], text: el.textContent };
   }).filter(Boolean);
   const countUp = (s) => counters.filter((c) => s.contains(c.el)).forEach((c) => {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const t0 = performance.now() + 250, dur = 1400;
     const tick = (now) => {
       const p = Math.min(1, Math.max(0, (now - t0) / dur));
-      c.el.textContent = p < 1 ? c.pre + Math.round(c.n * (1 - Math.pow(1 - p, 3))) + c.post : c.text;
+      const v = Math.round(c.n * (1 - Math.pow(1 - p, 3)));
+      c.el.textContent = p < 1 ? c.pre + (c.comma ? v.toLocaleString('en-CA') : v) + c.post : c.text;
       if (p < 1) requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
   });
   window.addEventListener('beforeprint', () => counters.forEach((c) => { c.el.textContent = c.text; }));
+
+  /* Geese: each flock is drawn, not pictured. A V of birds whose wings beat,
+     each a little out of step and bobbing on the air, while kit.css carries
+     the whole flock across the sky. Replaces every img.geese in place. */
+  const NS = 'http://www.w3.org/2000/svg';
+  const WINGS = [
+    'M-16 -9 Q-8 -7.5 0 1 Q8 -7.5 16 -9',    // up
+    'M-17.5 -1 Q-8 -3.5 0 1 Q8 -3.5 17.5 -1', // through
+    'M-13.5 8 Q-7 -0.5 0 1 Q7 -0.5 13.5 8',  // down
+  ];
+  const FLOCK = [[26, 70, 1], [60, 54, 0.94], [95, 40, 0.9], [131, 27, 0.86], [167, 15, 0.82], [62, 88, 0.95], [98, 103, 0.9], [135, 117, 0.85]];
+  const flock = (img) => {
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', '0 0 300 136');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('class', img.getAttribute('class'));
+    if (img.getAttribute('style')) svg.setAttribute('style', img.getAttribute('style'));
+    FLOCK.forEach(([x, y, k], i) => {
+      const beat = (0.86 + ((i * 37) % 9) * 0.04).toFixed(2);
+      const g = document.createElementNS(NS, 'g');
+      g.setAttribute('transform', `translate(${x} ${y}) scale(${k})`);
+      g.innerHTML =
+        `<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -3;0 0" dur="${(2.6 + (i % 4) * 0.3).toFixed(1)}s" begin="-${(i * 0.7).toFixed(1)}s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1"/>` +
+        `<path d="${WINGS[0]}" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">` +
+        `<animate attributeName="d" values="${WINGS[0]};${WINGS[1]};${WINGS[2]};${WINGS[1]};${WINGS[0]}" keyTimes="0;0.22;0.42;0.7;1" dur="${beat}s" begin="-${((i * 0.29) % 1).toFixed(2)}s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1"/></path>` +
+        `<ellipse cx="0" cy="1.6" rx="2.6" ry="1.7" fill="currentColor"/></g>`;
+      svg.appendChild(g);
+    });
+    img.replaceWith(svg);
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches && svg.pauseAnimations) svg.pauseAnimations();
+  };
+  document.querySelectorAll('img.geese').forEach(flock);
 
   /* ── 2. Slides come alive only while they are up, and only once the
           meeting has started (nothing plays behind the cover screens) ── */
@@ -2026,7 +2078,6 @@ body.idle, body.idle * { cursor: none !important; }
   };
   document.getElementById('prep-form').addEventListener('submit', (e) => { e.preventDefault(); openWelcome(); });
   welcome.addEventListener('click', begin);
-  document.getElementById('welcome-back').addEventListener('click', (e) => { e.stopPropagation(); backToPrep(); });
   window.addEventListener('keydown', (e) => {
     if (started || coverStage.hidden || coverStage.classList.contains('fade-out')) return;
     const up = !welcome.hidden && !welcome.classList.contains('fade-out');
@@ -2071,6 +2122,46 @@ body.idle, body.idle * { cursor: none !important; }
   }
 })();
 
+</script>
+<!-- Back to the presentations launcher. The preparation screen has its own link;
+     everywhere else (welcome screen, slides) this one surfaces top left with the
+     mouse and fades when idle, like the export and fullscreen controls. -->
+<style>
+  #back-fab {
+    position: fixed; left: 22px; top: 20px; z-index: 2147483640;
+    display: inline-flex; align-items: center; gap: 9px;
+    font-family: 'Public Sans', system-ui, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: .01em; line-height: 1.2;
+    color: rgba(255,255,255,.92); text-decoration: none;
+    background: rgba(18,32,12,.66); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,.2); border-radius: 999px; padding: 10px 17px 10px 13px;
+    opacity: 0; transform: translateY(-6px); pointer-events: none;
+    transition: opacity .3s, transform .3s, background .2s;
+  }
+  #back-fab.avail { opacity: .5; transform: none; pointer-events: auto; }
+  #back-fab.avail:hover, #back-fab:focus-visible { opacity: 1; transform: none; background: rgba(18,32,12,.88); outline: none; }
+  #back-fab svg { width: 15px; height: 15px; transition: transform .2s; }
+  #back-fab:hover svg { transform: translateX(-3px); }
+  @media print { #back-fab { display: none !important; } }
+</style>
+<a id="back-fab" href="../"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 10H4M9 5l-5 5 5 5"/></svg><span>All presentations</span></a>
+<script>
+(() => {
+  const fab = document.getElementById('back-fab');
+  // Same place and words as the preparation screen's own link back.
+  const prepLink = document.querySelector('#prep-screen .all-decks, #prep .head-links a[href^="../"]');
+  if (prepLink) {
+    fab.href = prepLink.getAttribute('href');
+    fab.lastChild.textContent = prepLink.textContent.replace(/^[\s←]+/, '').trim();
+  }
+  const onScreen = (el) => !!el && el.getClientRects().length > 0;
+  let t;
+  window.addEventListener('mousemove', () => {
+    if (onScreen(prepLink)) { fab.classList.remove('avail'); return; }
+    fab.classList.add('avail');
+    clearTimeout(t);
+    t = setTimeout(() => fab.classList.remove('avail'), 2600);
+  }, { passive: true });
+})();
 </script>
 </body>
 </html>

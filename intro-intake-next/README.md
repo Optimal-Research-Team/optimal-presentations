@@ -11,8 +11,13 @@ when it is, it replaces `intro-intake/` and the launcher keeps its link.
 ## What changed
 
 - **Same slides, same words.** Every original slide is here, in the same order,
-  with the same words. Labels that were tracked capitals are now sentence case.
-- **New: the Optimal Health system** (slides 12 to 17, after "It starts with
+  with the same words, except the old standalone portal slide (step 5 now
+  shows the portal). Labels that were tracked capitals are now sentence case.
+- **New: the value stack** (slide 21, just before the price): the membership
+  page's own list of what the year includes, each at its value, and the total
+  (~$3,995/year). "What's included" is the deck's label. The Annual Longevity
+  Exam is now a $895 value, as on the page.
+- **New: the Optimal Health system** (slides 11 to 16, after "It starts with
   the Annual Longevity Exam"): an overview and one slide per step, in the
   membership page's own words. "Step N of 5" is the deck's.
   1. Comprehensive testing: the sample results page ("One draw, four samples")

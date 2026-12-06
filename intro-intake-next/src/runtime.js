@@ -38,19 +38,52 @@
   /* A figure marked data-count counts up to itself when its slide arrives. */
   const counters = [...document.querySelectorAll('deck-stage [data-count]')].map((el) => {
     const m = el.textContent.match(/^(\D*)(\d[\d,]*)(.*)$/);
-    return m && { el, pre: m[1], n: +m[2].replace(/,/g, ''), post: m[3], text: el.textContent };
+    return m && { el, pre: m[1], n: +m[2].replace(/,/g, ''), comma: m[2].includes(','), post: m[3], text: el.textContent };
   }).filter(Boolean);
   const countUp = (s) => counters.filter((c) => s.contains(c.el)).forEach((c) => {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const t0 = performance.now() + 250, dur = 1400;
     const tick = (now) => {
       const p = Math.min(1, Math.max(0, (now - t0) / dur));
-      c.el.textContent = p < 1 ? c.pre + Math.round(c.n * (1 - Math.pow(1 - p, 3))) + c.post : c.text;
+      const v = Math.round(c.n * (1 - Math.pow(1 - p, 3)));
+      c.el.textContent = p < 1 ? c.pre + (c.comma ? v.toLocaleString('en-CA') : v) + c.post : c.text;
       if (p < 1) requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
   });
   window.addEventListener('beforeprint', () => counters.forEach((c) => { c.el.textContent = c.text; }));
+
+  /* Geese: each flock is drawn, not pictured. A V of birds whose wings beat,
+     each a little out of step and bobbing on the air, while kit.css carries
+     the whole flock across the sky. Replaces every img.geese in place. */
+  const NS = 'http://www.w3.org/2000/svg';
+  const WINGS = [
+    'M-16 -9 Q-8 -7.5 0 1 Q8 -7.5 16 -9',    // up
+    'M-17.5 -1 Q-8 -3.5 0 1 Q8 -3.5 17.5 -1', // through
+    'M-13.5 8 Q-7 -0.5 0 1 Q7 -0.5 13.5 8',  // down
+  ];
+  const FLOCK = [[26, 70, 1], [60, 54, 0.94], [95, 40, 0.9], [131, 27, 0.86], [167, 15, 0.82], [62, 88, 0.95], [98, 103, 0.9], [135, 117, 0.85]];
+  const flock = (img) => {
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', '0 0 300 136');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('class', img.getAttribute('class'));
+    if (img.getAttribute('style')) svg.setAttribute('style', img.getAttribute('style'));
+    FLOCK.forEach(([x, y, k], i) => {
+      const beat = (0.86 + ((i * 37) % 9) * 0.04).toFixed(2);
+      const g = document.createElementNS(NS, 'g');
+      g.setAttribute('transform', `translate(${x} ${y}) scale(${k})`);
+      g.innerHTML =
+        `<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -3;0 0" dur="${(2.6 + (i % 4) * 0.3).toFixed(1)}s" begin="-${(i * 0.7).toFixed(1)}s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1"/>` +
+        `<path d="${WINGS[0]}" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">` +
+        `<animate attributeName="d" values="${WINGS[0]};${WINGS[1]};${WINGS[2]};${WINGS[1]};${WINGS[0]}" keyTimes="0;0.22;0.42;0.7;1" dur="${beat}s" begin="-${((i * 0.29) % 1).toFixed(2)}s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1"/></path>` +
+        `<ellipse cx="0" cy="1.6" rx="2.6" ry="1.7" fill="currentColor"/></g>`;
+      svg.appendChild(g);
+    });
+    img.replaceWith(svg);
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches && svg.pauseAnimations) svg.pauseAnimations();
+  };
+  document.querySelectorAll('img.geese').forEach(flock);
 
   /* ── 2. Slides come alive only while they are up, and only once the
           meeting has started (nothing plays behind the cover screens) ── */
@@ -198,7 +231,6 @@
   };
   document.getElementById('prep-form').addEventListener('submit', (e) => { e.preventDefault(); openWelcome(); });
   welcome.addEventListener('click', begin);
-  document.getElementById('welcome-back').addEventListener('click', (e) => { e.stopPropagation(); backToPrep(); });
   window.addEventListener('keydown', (e) => {
     if (started || coverStage.hidden || coverStage.classList.contains('fade-out')) return;
     const up = !welcome.hidden && !welcome.classList.contains('fade-out');

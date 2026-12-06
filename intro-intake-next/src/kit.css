@@ -149,7 +149,7 @@ deck-stage img { display: block; }
 @keyframes develop { from { -webkit-mask-position: 100% 0; mask-position: 100% 0; } to { -webkit-mask-position: 0 0; mask-position: 0 0; } }
 
 /* geese crossing an engraved sky */
-.geese { position: absolute; width: 300px; opacity: 0; pointer-events: none; }
+.geese { position: absolute; width: 300px; height: auto; opacity: 0; pointer-events: none; color: #26361f; overflow: visible; }
 .in-view .geese { animation: geese var(--gt, 22s) linear var(--gd, 0.8s) both; }
 @keyframes geese {
   0% { opacity: 0; transform: translate(0, 0); }

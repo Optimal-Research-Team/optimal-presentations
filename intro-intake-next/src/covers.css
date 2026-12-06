@@ -57,8 +57,8 @@
 #welcome-screen .dev > img { object-position: 50% 100%; }
 #welcome-screen .dev > .dev-photo { opacity: 1; }
 #welcome-screen.is-on .dev > .dev-photo { animation: develop 4.2s var(--ease) 1.4s both; }
-#welcome-screen .geese { left: 1260px; top: 250px; width: 330px; }
-#welcome-screen.is-on .geese { animation: geese 26s linear 1s both; --gx: -680px; --gy: -60px; }
+#welcome-screen .geese { left: 1560px; top: 110px; width: 300px; }   /* high, right of the logo: never across the name */
+#welcome-screen.is-on .geese { animation: geese 26s linear 1s both; --gx: -420px; --gy: -50px; }
 .welcome-inner { position: absolute; left: 0; right: 0; top: 168px; text-align: center; z-index: 3; }
 .welcome-logo { height: 46px; width: auto; margin: 0 auto 54px; }
 .welcome-title { margin: 0; font-family: var(--serif); font-weight: 400; font-size: 150px; line-height: 1; letter-spacing: -0.05em; color: var(--ink); }
@@ -76,11 +76,6 @@
 .welcome-begin:focus-visible { outline: 2px solid var(--forest); outline-offset: 4px; }
 .welcome-hint { position: absolute; left: 0; right: 0; bottom: 44px; text-align: center; z-index: 3; font-size: 18px; color: rgba(255, 252, 247, 0.92); text-shadow: 0 1px 10px rgba(0, 0, 0, 0.4); }
 .welcome-hint kbd { font: inherit; font-weight: 700; padding: 2px 9px; border-radius: 6px; background: rgba(255, 255, 255, 0.24); }
-.welcome-back {
-  position: absolute; left: 56px; top: 48px; z-index: 4; font: inherit; font-size: 19px; font-weight: 600; cursor: pointer;
-  color: var(--forest); background: transparent; border: 0; padding: 12px 18px; border-radius: 999px;
-}
-.welcome-back:hover { background: rgba(236, 240, 228, 0.8); }
 #welcome-screen .welcome-inner > * { opacity: 0; }
 #welcome-screen.is-on .welcome-inner > * { animation: rv 1.2s var(--ease) both; }
 #welcome-screen.is-on .welcome-inner > :nth-child(1) { animation-delay: 0.1s; }
@@ -111,6 +106,6 @@
   #cover-canvas { transform: none !important; break-after: page; page-break-after: always; }
   #welcome-screen { display: block !important; position: relative !important; width: 1920px !important; height: 1080px !important; opacity: 1 !important; }
   #welcome-screen .welcome-inner > * { opacity: 1 !important; animation: none !important; transform: none !important; filter: none !important; }
-  #welcome-screen .welcome-begin, #welcome-screen .welcome-hint, #welcome-screen .welcome-back, #welcome-screen .geese { display: none !important; }
+  #welcome-screen .welcome-begin, #welcome-screen .welcome-hint, #welcome-screen .geese { display: none !important; }
   #welcome-screen .dev > .dev-photo { animation: none !important; -webkit-mask-image: none !important; mask-image: none !important; }
 }

@@ -623,8 +623,8 @@ sub1('  /* ── Welcome screen ── */', '''  /* ── Welcome screen ─�
     transform: translate(-50%, -50%); opacity: 0;
   }
   #welcome-screen.is-on .welcome-mark { animation: dk-fade 1.1s ease .2s both; }''')
-sub1('<button type="button" id="welcome-back" class="welcome-back"><span class="arr">←</span> Edit name</button>',
-     '<button type="button" id="welcome-back" class="welcome-back"><span class="arr">←</span> Edit name</button>\n      <img class="welcome-mark" src="assets/logos/Optimal-Logo-Inverted.png" alt="Optimal">')
+sub1('<div id="welcome-screen" class="canopy" hidden>',
+     '<div id="welcome-screen" class="canopy" hidden>\n      <img class="welcome-mark" src="assets/logos/Optimal-Logo-Inverted.png" alt="Optimal">')
 
 sub1('<div class="prep-eyebrow">Introductory Meeting · Preparation</div>', '<div class="prep-eyebrow">Hyperbaric Oxygen Therapy · Preparation</div>')
 sub1("Let's set up <em>this meeting</em>.", "Let's set up <em>this briefing</em>.")
