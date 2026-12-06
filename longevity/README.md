@@ -9,7 +9,7 @@ page (December 2026) and built from one source:
 | Introductory Meeting (intro only) | [`intro/`](intro/) | 22 |
 | Introductory Meeting & Possible Intake | [`intro-intake/`](intro-intake/) | 22 |
 | Medical Intake (intake only) | [`intake/`](intake/) | 19 |
-| Annual Review & Renewal (returning members) | [`renewal/`](renewal/) | 13 |
+| Annual Review & Renewal (returning members) | [`renewal/`](renewal/) | 15 |
 
 **Live:** https://optimal-research-team.github.io/optimal-presentations/longevity/intro-intake/
 (and `/tour/`, `/intro/`, `/intake/`, `/renewal/`). All five are on the launcher
@@ -69,28 +69,36 @@ is new and has its own section below.
 ## Annual review & renewal (`renewal/`)
 
 For a member coming back for the yearly exam, about 90 days before the
-membership renews. About 20 minutes, three parts: the NP leads the first, the
-care coordinator the other two.
+membership renews. About 15 minutes with the care coordinator, three parts:
+the Optimal Health system again, what's new, the renewal.
 
 | # | Slide | Notes |
 |---|---|---|
 | 1 | Title | A birch engraving develops into its photograph. |
 | 2 | Agenda | Three parts. |
-| 3 | Part 1 · Your year in review | Tree rings. |
-| 4 | Your year at Optimal | One landscape through four seasons; four tiles for what the year included. |
-| 5 | Your numbers, then and now | The three areas the NP compares. The numbers stay in the member's own results. |
-| 6 | The year ahead | What the coming year holds, over a trail. Goals are agreed in the room. |
-| 7 | Part 2 · What's new at Optimal | A fern unfurling. |
-| 8 | What's new since you joined | Up to four cards, from `whats-new.json`. |
-| 9 | Part 3 · Your renewal | First light over a lake. |
-| 10–12 | What's included, the price, the fine print | The shared slides. |
-| 13 | Next steps | Until the next review. |
+| 3 | Part 1 · The Optimal Health system | Tree rings. |
+| 4–8 | The five system steps | The shared slides, word for word. |
+| 9 | Part 2 · What's new at Optimal | A fern unfurling. |
+| 10 | What's new since you joined | Up to four cards, from `whats-new.json`. |
+| 11 | Part 3 · Your renewal | First light over a lake. |
+| 12–14 | What's included, the price, the fine print | The shared slides. |
+| 15 | Next steps | Until the next review. |
 
-**Only the name is typed.** The preparation screen is the same as every other
-deck's: the member's name, and the date (filled in with today). No counts,
-results, goals or renewal dates are entered or shown; the NP speaks to the
-member's own numbers from their dashboard. (A first version had optional
-fields for these; they were cut on Dec 6.)
+**Only the name is typed.** The preparation screen asks for the member's name
+and the date (filled in with today), as every deck does. No counts, results,
+goals or renewal dates are entered or shown. (A first version had a "year in
+review" part with optional fields; both were cut on Dec 6.)
+
+**Family discount switch.** The preparation screen has one extra control,
+Family discount: Off / On (`src/variants/renewal/prep-extra.html`,
+`deck.js`). Off, the price slide is the shared one: $1,495 a year, with the
+family plan noted beside it. On, it shows the family price, $1,345.50 a year
+per adult (the Stripe price "Longevity Membership Core - Family Discount"),
+and the family pane says it is applied. The switch is a class on the slide:
+not stored, not sent, not in the address; a reload sets it back to Off. "Edit
+name" on the welcome screen goes back to it. If the $1,495 list price ever
+changes, the renewal build stops until the family figure in `tools/build.py`
+is checked too.
 
 **What's new changes; the rest doesn't.** `src/variants/renewal/whats-new.json`
 is the one list of new services. Each item has a `start` and a `retire` date,
@@ -105,11 +113,11 @@ python3 tools/build.py --deck renewal --date 2027-06-01  # preview a later date
 ```
 
 The card pictures in `assets/new/` are the live site's own pictures of each
-service. A deck's variant folder may also hold a `deck.css`; the build adds
-it to that deck only.
+service. A deck's variant folder may also hold `deck.css`, `deck.js` and
+`prep-extra.html` (a control placed above the preparation screen's buttons);
+the build adds them to that deck only.
 
-**The nature pictures** (`assets/ink/birch`, `rings`, `seasons`, `trail`,
-`fern`, `dawn`) are generated photographs, each with an engraved twin traced
+**The nature pictures** (`assets/ink/birch`, `rings`, `fern`, `dawn`) are generated photographs, each with an engraved twin traced
 from it line for line, so the engraving can develop into the photograph in
 place. `tools/make_renewal_art.py SOURCE_DIR OUT_DIR CHECK_DIR` turns each
 photograph and its twin into the two files (see its first lines). None of them shows the clinic.

@@ -16,7 +16,7 @@ today's visit and that presentation opens on its own preparation screen
 | 5 | Longevity Membership — intro only | [`longevity/intro/`](longevity/intro/) | Admin team + NP |
 | 6 | Longevity Membership — intro + possible intake | [`longevity/intro-intake/`](longevity/intro-intake/) | Admin team + NP |
 | 7 | Longevity Membership — intake only | [`longevity/intake/`](longevity/intake/) | Admin team + NP |
-| 8 | Longevity Membership — annual review & renewal | [`longevity/renewal/`](longevity/renewal/) | NP + care coordinator |
+| 8 | Longevity Membership — annual review & renewal | [`longevity/renewal/`](longevity/renewal/) | Care coordinator |
 | 9 | Hyperbaric oxygen therapy (HBOT) | [`hbot/`](hbot/) | Physician (MD) at the partner facility; Optimal coordinates |
 
 Since Dec 6, 2026 the Longevity decks are built from one source in

@@ -18,7 +18,9 @@ The decks are written in pieces so they can be worked on a slide at a time:
                      <style> blocks; they are lifted into the page head.
   src/variants/<v>/  slides only one deck has, or a deck's own copy of a
                      shared slide (same file name wins). A deck may also keep
-                     here: deck.css (appended to the page's styles) and
+                     here: deck.css (appended to the page's styles), deck.js
+                     (appended to the runtime), prep-extra.html (a control for
+                     the preparation screen, placed above its buttons) and
                      whats-new.json (dated cards; see the renewal deck).
 
 Each deck below lists its slides in order and the wording it changes. Every
@@ -237,13 +239,13 @@ DECKS = {
         },
     ),
 
-    # ── returning members, at the annual review: the year, what's new, the renewal ──
+    # ── returning members, at the annual review: the system again, what's new, the renewal ──
     "renewal": dict(
         title="Annual Review &amp; Renewal — Optimal Clinic",
         deck_name="Annual Review & Renewal — Optimal Clinic, Barrie",
         doc="Optimal — Annual Review — ",
         who="Member",
-        slides=["01-title", "05-agenda", "07-part1", "r1-your-year", "r2-then-now", "r3-next-year",
+        slides=["01-title", "05-agenda", "07-part1", *SYSTEM,
                 "26-part2", "r4-whats-new", "28-part3", "21-value", "22-plans", "23-cancellation", "30-next-steps"],
         news="r4-whats-new",
         covers=[
@@ -257,20 +259,32 @@ DECKS = {
         edits={
             "05-agenda": [
                 ('data-speaker-notes="Walk the four parts. Flag the two branch points — goal alignment, and intake now or later. Payment happens at the front desk."',
-                 'data-speaker-notes="Three parts, about 20 minutes. The nurse practitioner leads the look back at the year; the care coordinator covers what\'s new and the renewal. No decision is needed today: the membership renews on its own."'),
+                 'data-speaker-notes="Three parts, about 15 minutes, all with the care coordinator: a refresher on the Optimal Health system, what\'s new at the clinic, and the renewal. No decision is needed today: the membership renews on its own."'),
                 ("If you decide to join — payment is handled at the front desk.",
                  "Your membership renews on its own. There's nothing to sign today."),
-                ("~60 minutes · 4 parts", "~20 minutes · 3 parts"),
+                ("~60 minutes · 4 parts", "~15 minutes · 3 parts"),
                 ("Agenda for the introductory <em>meeting</em>.", "Agenda for your annual <em>review</em>."),
-                (AGENDA_OL, agenda_rows([("Your year in review", "Nurse Practitioner"),
+                (AGENDA_OL, agenda_rows([("The Optimal Health system", "Care coordinator"),
                                          ("What's new at Optimal", "Care coordinator"),
                                          ("Your renewal", "Care coordinator")])),
             ],
             "22-plans": [
                 ('data-speaker-notes="Annual $1,495. Families of 2+ adults: 10% off annual. Fees are HSA-eligible."',
-                 'data-speaker-notes="The renewal: $1,495 for the year, charged automatically on the renewal date. Families of 2+ adults: 10% off annual. Fees are HSA-eligible. There is no separate renewal price."'),
+                 'data-speaker-notes="The renewal: $1,495 for the year, charged automatically on the renewal date. Families of 2+ adults: 10% off annual, $1,345.50 per adult. To show that price here, switch Family discount on at the preparation screen (Edit name goes back to it). Fees are HSA-eligible. There is no separate renewal price."'),
                 ('style="--d:.1s">Pricing</div>', 'style="--d:.1s">Your renewal</div>'),
                 ("Membership <em>plans</em>.", "Your next <em>year</em>."),
+                # the family price (Stripe: Longevity Membership Core - Family Discount, $1,345.50/year), shown
+                # when the preparation screen's switch is on. These match on $1,495, so a new list price stops
+                # the build until the family figure is checked too.
+                ('<div class="over">Annual billing</div>', '<div class="over">Annual billing<span class="if-fam"> · family plan</span></div>'),
+                ('<div class="amt num"><b data-count>$1,495</b><span>/year</span></div>',
+                 '<div class="amt num std-amt"><b data-count>$1,495</b><span>/year</span></div>\n'
+                 '    <div class="amt num fam-amt"><b data-count>$1,345</b><span class="tail"><span class="cents">.50</span><span class="per">/year</span></span></div>'),
+                ('<p class="renew">Renews once a year.</p>', '<p class="renew"><span class="if-fam">Per adult. </span>Renews once a year.</p>'),
+                ('<div class="over">Family plan</div>', '<div class="over">Family plan<span class="if-fam"> · applied</span></div>'),
+                ("<p>For families of 2 or more adults, fees are discounted 10% on the annual plan.</p>",
+                 '<p class="if-std">For families of 2 or more adults, fees are discounted 10% on the annual plan.</p>\n'
+                 '    <p class="if-fam">Applied to your renewal: $1,495 becomes $1,345.50 a year for each adult.</p>'),
             ],
             "23-cancellation": [
                 ("During the notice period, focus is continuity for existing concerns.\"",
@@ -385,13 +399,19 @@ def build(deck, only=None, out=None, when=None):
     if unused:
         raise SystemExit(f"{deck}: edits for slides it does not show: {sorted(unused)}")
 
-    covers = apply((SRC / "covers.html").read_text(), cfg["covers"], f"{deck}/covers")
+    cover_edits = list(cfg["covers"])
+    if (own / "prep-extra.html").exists():     # a deck's own control, above the preparation screen's buttons
+        cover_edits.append(('          <div class="prep-actions">\n',
+                            (own / "prep-extra.html").read_text() + '          <div class="prep-actions">\n'))
+    covers = apply((SRC / "covers.html").read_text(), cover_edits, f"{deck}/covers")
     runtime = apply((SRC / "runtime.js").read_text(), [
         ("Runtime for the Introductory Meeting & Possible Intake deck.", f"Runtime for the {cfg['deck_name'].split(' — ')[0]} deck."),
         ("const DECK_NAME = 'Introductory Meeting & Possible Intake — Optimal Clinic, Barrie';", f"const DECK_NAME = '{cfg['deck_name']}';"),
         ("document.title = 'Optimal — Introductory Meeting — ' + (getName() || 'Patient')",
          f"document.title = '{cfg['doc']}' + (getName() || '{cfg.get('who', 'Patient')}')"),
     ], f"{deck}/runtime")
+    if (own / "deck.js").exists():
+        runtime += "\n" + (own / "deck.js").read_text()
     shell = apply((SRC / "shell.html").read_text(), [
         ("<title>Introductory Meeting &amp; Possible Intake — Optimal Clinic</title>", f"<title>{cfg['title']}</title>"),
     ], f"{deck}/shell")

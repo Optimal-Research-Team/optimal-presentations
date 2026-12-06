@@ -12,8 +12,6 @@ from PIL import Image, ImageOps, ImageChops, ImageFilter
 R, OUT, CHK = sys.argv[1:4]
 FOREST = (44, 78, 37)
 PAIRS = {  # name: (raw photo, twin, output width)
-    'seasons': ('seasons-b', 'seasons', 2400),
-    'trail':   ('trail-b',   'trail',   2400),
     'rings':   ('rings-a',   'rings',   1920),
     'fern':    ('fern-b',    'fern',    1920),
     'dawn':    ('dawn-a',    'dawn',    2200),

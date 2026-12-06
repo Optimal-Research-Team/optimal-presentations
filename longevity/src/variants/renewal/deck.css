@@ -21,3 +21,41 @@
 
 /* ---- Welcome back: a longer line than "Welcome," ---- */
 .welcome-title { font-size: 132px; }
+
+/* ---- Preparation: the family-discount switch (Off / On) ---- */
+.seg-field { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 10px; }
+.seg-row { display: flex; align-items: center; gap: 28px; }
+.seg {
+  position: relative; display: inline-grid; grid-template-columns: 1fr 1fr; flex: none; padding: 6px; border-radius: 18px;
+  background: var(--bone); box-shadow: inset 0 0 0 1.5px var(--line);
+}
+.seg::before {
+  content: ""; position: absolute; top: 6px; bottom: 6px; left: 6px; width: calc(50% - 6px); border-radius: 13px;
+  background: #fff; box-shadow: 0 1px 2px rgba(20, 32, 18, 0.14), 0 6px 14px -8px rgba(20, 32, 18, 0.35);
+  transition: transform 0.24s cubic-bezier(0.3, 0.7, 0.2, 1), background-color 0.24s ease;
+}
+.seg:has(input[value="on"]:checked)::before { transform: translateX(100%); background: var(--forest); }
+.seg:has(input:focus-visible) { box-shadow: inset 0 0 0 2px var(--forest); }
+.seg label { position: relative; z-index: 1; cursor: pointer; }
+.seg input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.seg label span {
+  display: block; min-width: 112px; padding: 13px 26px; text-align: center; font-size: 24px; font-weight: 600; letter-spacing: -0.01em;
+  color: var(--sub); transition: color 0.2s ease;
+}
+.seg input:checked + span { color: var(--ink); }
+.seg input[value="on"]:checked + span { color: var(--cream); }
+.seg-hint { margin: 0; font-size: 21px; line-height: 1.4; color: var(--sub); }
+.seg-hint .when-on, .seg-row:has(input[value="on"]:checked) .when-off { display: none; }
+.seg-row:has(input[value="on"]:checked) .when-on { display: inline; color: var(--forest); font-weight: 500; }
+@media (prefers-reduced-motion: reduce) { .seg::before, .seg label span { transition: none; } }
+
+/* ---- Pricing slide: the family price, when the switch is on ---- */
+/* (the slide's own styles come later in the page, so these out-rank `.s-plans .amt`) */
+.s-plans .if-fam, .s-plans .amt.fam-amt { display: none; }
+.s-plans.is-family .if-fam { display: revert; }
+.s-plans.is-family .if-std, .s-plans.is-family .amt.std-amt { display: none; }
+.s-plans.is-family .amt.fam-amt { display: flex; align-items: stretch; }
+.s-plans .fam-amt .tail { margin-left: 12px; padding: 5px 0 29px; display: flex; flex-direction: column; justify-content: space-between; font-size: inherit; }
+.s-plans .fam-amt .tail span { margin-left: 0; }
+.s-plans .fam-amt .cents { font-size: 92px; line-height: 0.8; letter-spacing: -0.045em; color: var(--cream); }
+.s-plans .fam-amt .per { font-size: 60px; line-height: 1; }

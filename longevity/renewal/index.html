@@ -466,6 +466,44 @@ deck-stage > section[data-deck-active] { z-index: 2; transition: opacity 0.55s v
 /* ---- Welcome back: a longer line than "Welcome," ---- */
 .welcome-title { font-size: 132px; }
 
+/* ---- Preparation: the family-discount switch (Off / On) ---- */
+.seg-field { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 10px; }
+.seg-row { display: flex; align-items: center; gap: 28px; }
+.seg {
+  position: relative; display: inline-grid; grid-template-columns: 1fr 1fr; flex: none; padding: 6px; border-radius: 18px;
+  background: var(--bone); box-shadow: inset 0 0 0 1.5px var(--line);
+}
+.seg::before {
+  content: ""; position: absolute; top: 6px; bottom: 6px; left: 6px; width: calc(50% - 6px); border-radius: 13px;
+  background: #fff; box-shadow: 0 1px 2px rgba(20, 32, 18, 0.14), 0 6px 14px -8px rgba(20, 32, 18, 0.35);
+  transition: transform 0.24s cubic-bezier(0.3, 0.7, 0.2, 1), background-color 0.24s ease;
+}
+.seg:has(input[value="on"]:checked)::before { transform: translateX(100%); background: var(--forest); }
+.seg:has(input:focus-visible) { box-shadow: inset 0 0 0 2px var(--forest); }
+.seg label { position: relative; z-index: 1; cursor: pointer; }
+.seg input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.seg label span {
+  display: block; min-width: 112px; padding: 13px 26px; text-align: center; font-size: 24px; font-weight: 600; letter-spacing: -0.01em;
+  color: var(--sub); transition: color 0.2s ease;
+}
+.seg input:checked + span { color: var(--ink); }
+.seg input[value="on"]:checked + span { color: var(--cream); }
+.seg-hint { margin: 0; font-size: 21px; line-height: 1.4; color: var(--sub); }
+.seg-hint .when-on, .seg-row:has(input[value="on"]:checked) .when-off { display: none; }
+.seg-row:has(input[value="on"]:checked) .when-on { display: inline; color: var(--forest); font-weight: 500; }
+@media (prefers-reduced-motion: reduce) { .seg::before, .seg label span { transition: none; } }
+
+/* ---- Pricing slide: the family price, when the switch is on ---- */
+/* (the slide's own styles come later in the page, so these out-rank `.s-plans .amt`) */
+.s-plans .if-fam, .s-plans .amt.fam-amt { display: none; }
+.s-plans.is-family .if-fam { display: revert; }
+.s-plans.is-family .if-std, .s-plans.is-family .amt.std-amt { display: none; }
+.s-plans.is-family .amt.fam-amt { display: flex; align-items: stretch; }
+.s-plans .fam-amt .tail { margin-left: 12px; padding: 5px 0 29px; display: flex; flex-direction: column; justify-content: space-between; font-size: inherit; }
+.s-plans .fam-amt .tail span { margin-left: 0; }
+.s-plans .fam-amt .cents { font-size: 92px; line-height: 0.8; letter-spacing: -0.045em; color: var(--cream); }
+.s-plans .fam-amt .per { font-size: 60px; line-height: 1; }
+
 /* ── 01-title.html ── */
 /* Renewal: the title is the shared title's layout, with a birch stand in the
    frame. It arrives as an engraving and develops into its photograph. */
@@ -476,7 +514,7 @@ deck-stage > section[data-deck-active] { z-index: 2; transition: opacity 0.55s v
 .s-title .mast img { height: 40px; width: auto; }
 .s-title .mast .over { color: var(--quiet); font-weight: 500; font-size: 22px; }
 .s-title .mid { margin: auto 0 44px; display: flex; flex-direction: column; gap: 28px; }
-.s-title .h1 { font-size: 108px; }
+.s-title .h1 { font-size: 112px; }
 .s-title .lede { max-width: 860px; }
 .s-title .facts { display: flex; flex-direction: column; border-top: 1.5px solid var(--line); }
 .s-title .facts > div { display: grid; grid-template-columns: 250px 1fr; align-items: baseline; padding: 14px 0; border-bottom: 1.5px solid var(--line); }
@@ -522,62 +560,196 @@ deck-stage > section[data-deck-active] { z-index: 2; transition: opacity 0.55s v
 .s-part1 .dev-photo .veil { background: radial-gradient(46% 38% at 0% 0%, rgba(8, 16, 7, 0.5), rgba(8, 16, 7, 0) 100%), linear-gradient(0deg, rgba(8, 16, 7, 0.62) 0%, rgba(8, 16, 7, 0.06) 54%, rgba(8, 16, 7, 0.18) 100%); }
 .s-part1 .div-text { max-width: 900px; }
 
-/* ── r1-your-year.html ── */
-/* One meadow through four seasons. The engraving develops into the photograph
-   left to right, so the year passes across the slide: spring, summer, autumn,
-   winter. Four glass tiles land in its wake, one for each thing the year
-   included. */
-.s-year .dev { top: auto; height: 900px; --hp: 50% 100%;
-  -webkit-mask-image: linear-gradient(180deg, transparent 4%, #000 28%); mask-image: linear-gradient(180deg, transparent 4%, #000 28%); }
-.s-year .mist { position: absolute; left: 0; right: 0; bottom: 0; height: 190px; z-index: 1; pointer-events: none;
-  background: linear-gradient(0deg, rgba(255, 252, 247, 0.96) 0%, rgba(255, 252, 247, 0.8) 34%, rgba(255, 252, 247, 0) 100%); }
-.s-year .head { position: absolute; left: 128px; top: 104px; z-index: 3; display: flex; flex-direction: column; gap: 20px; }
-.s-year .h2 { font-size: 88px; }
-.s-year .seasons { position: absolute; left: 128px; right: 128px; top: 356px; z-index: 3; display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px;
-  font-size: 22px; font-weight: 600; color: var(--quiet); letter-spacing: -0.005em; }
-.s-year .seasons span { display: flex; align-items: center; gap: 14px; }
-.s-year .seasons span::after { content: ""; flex: 1; height: 1.5px; background: var(--line-2); transform-origin: left center; transform: scaleX(0); }
-.s-year.in-view .seasons span::after { animation: draw 1.4s var(--ease) calc(var(--d, 0s) + 0.3s) forwards; }
-.s-year .tiles { position: absolute; left: 128px; right: 128px; bottom: 136px; z-index: 3; display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px; }
-.s-year .tile { min-height: 212px; padding: 26px 34px 28px; border-radius: 30px; display: flex; flex-direction: column; justify-content: space-between; }
-.s-year .tile b { font-family: var(--serif); font-weight: 400; font-size: 60px; line-height: 1; letter-spacing: -0.035em; color: var(--forest); font-variant-numeric: lining-nums tabular-nums; }
-.s-year .tile span { margin-top: 14px; font-size: 25px; line-height: 1.3; color: var(--text); text-wrap: balance; }
-@media print { .s-year .seasons span::after { transform: none !important; animation: none !important; } }
+/* ── 12-sys-testing.html ── */
+/* ===== The Optimal Health system: shared by slides 12 to 16 (the step slides) (class .sys) =====
+   Words are the membership page's own (Dec 2026): the heading, its one-line
+   intro, and each step's title and sentence. "Step N of 5" is the deck's. */
+.sys .ground { position: absolute; left: 0; right: 0; bottom: 0; height: 560px; pointer-events: none; z-index: 0;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 42%), linear-gradient(90deg, rgba(0, 0, 0, 0.3) 0, rgba(0, 0, 0, 0.3) 660px, #000 900px);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 42%), linear-gradient(90deg, rgba(0, 0, 0, 0.3) 0, rgba(0, 0, 0, 0.3) 660px, #000 900px);
+  -webkit-mask-composite: source-in; mask-composite: intersect; }
+.sys .ground > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; opacity: 0.62; }
 
-/* ── r2-then-now.html ── */
-/* Then and now: the three areas the nurse practitioner compares. The numbers
-   themselves are the member's own and stay in their dashboard; none are shown
-   here. */
-.s-then .horizon { --h: 420px; --hp: 50% 100%; opacity: .8; }
-.s-then .head { position: absolute; left: 128px; top: 104px; width: 620px; z-index: 2; display: flex; flex-direction: column; gap: 22px; }
-.s-then .h2 { font-size: 88px; }
-.s-then .lede { margin-top: 10px; font-size: 31px; }
-.s-then .keep { position: absolute; left: 128px; bottom: 190px; width: 560px; z-index: 2; padding-top: 22px; border-top: 1.5px solid var(--line-2); }
-.s-then .sheet { position: absolute; left: 820px; right: 128px; top: 112px; bottom: 190px; z-index: 2; padding: 18px 60px 22px; }
-.s-then .areas { display: flex; flex-direction: column; height: 100%; }
-.s-then .row { flex: 1; display: grid; grid-template-columns: 58px minmax(0, 0.9fr) minmax(0, 1.25fr); column-gap: 30px; align-items: center;
-  min-height: 150px; max-height: 250px; border-bottom: 1.5px solid var(--line); }
-.s-then .row:last-child { border-bottom: 0; }
-.s-then .row h3 { font-family: var(--serif); font-weight: 400; font-size: 40px; line-height: 1.12; letter-spacing: -0.025em; color: var(--ink); text-wrap: balance; }
-.s-then .row p { font-size: 25px; line-height: 1.42; color: var(--sub); text-wrap: pretty; }
+/* step slides: words on the left, the stage on the right */
+.sys .col { position: absolute; left: 128px; top: 104px; bottom: 150px; width: 560px; z-index: 3; display: flex; flex-direction: column; }
+.sys .col .over { display: flex; align-items: center; gap: 14px; }
+.sys .col .over b { font-weight: 600; }
+.sys .col .h2 { margin-top: 26px; font-size: 82px; }
+.sys .col .body { margin-top: 28px; font-size: 30px; line-height: 1.42; color: var(--text); }
+.sys .steps { margin-top: auto; display: flex; flex-direction: column; border-top: 1.5px solid var(--line); }
+.sys .steps li { display: grid; grid-template-columns: 48px 1fr; align-items: center; padding: 14px 0; border-bottom: 1.5px solid var(--line); font-size: 28px; line-height: 1.25; letter-spacing: -0.01em; color: var(--sub); }
+.sys .steps li i { width: 14px; height: 14px; border-radius: 50%; background: var(--line-2); justify-self: start; margin-left: 4px; }
+.sys .steps li.done i { background: var(--forest); opacity: 0.45; }
+.sys .steps li.on { color: var(--forest); font-weight: 600; }
+.sys .steps li.on i { background: var(--forest); box-shadow: 0 0 0 7px rgba(44, 78, 37, 0.16); }
+.sys .stage { position: absolute; left: 740px; right: 112px; top: 96px; bottom: 136px; z-index: 2; }
 
-/* ── r3-next-year.html ── */
-/* The year ahead: a footpath through the same country, out to the lake. The
-   engraving develops into the photograph while the pane arrives. The pane
-   shows what the coming year holds for every member; the member's own goals
-   are agreed in the room and written into their plan. */
-.s-ahead .dev { top: auto; height: 960px; --hp: 50% 100%;
-  -webkit-mask-image: linear-gradient(180deg, transparent 8%, #000 34%); mask-image: linear-gradient(180deg, transparent 8%, #000 34%); }
-.s-ahead .mist { position: absolute; left: 0; right: 0; bottom: 0; height: 170px; z-index: 1; pointer-events: none;
-  background: linear-gradient(0deg, rgba(255, 252, 247, 0.94) 0%, rgba(255, 252, 247, 0.7) 36%, rgba(255, 252, 247, 0) 100%); }
-.s-ahead .head { position: absolute; left: 128px; top: 104px; width: 980px; z-index: 3; display: flex; flex-direction: column; gap: 20px; }
-.s-ahead .h2 { font-size: 88px; }
-.s-ahead .lede { max-width: 900px; margin-top: 8px; font-size: 31px; }
-.s-ahead .goals { position: absolute; left: 128px; bottom: 132px; width: 820px; z-index: 3; padding: 30px 44px 16px; }
-.s-ahead .goals li { display: grid; grid-template-columns: 58px minmax(0, 1fr); column-gap: 28px; align-items: center; padding: 15px 0; border-top: 1.5px solid rgba(28, 49, 24, 0.14); }
-.s-ahead .goals ol { margin-top: 18px; }
-.s-ahead .goals p { font-family: var(--serif); font-size: 36px; line-height: 1.16; letter-spacing: -0.025em; color: var(--ink); text-wrap: balance; overflow-wrap: anywhere; }
-.s-ahead .goals p small { display: block; margin-top: 6px; font-family: var(--sans); font-size: 23px; line-height: 1.35; letter-spacing: -0.01em; color: var(--sub); }
+/* a computer screen and a phone, drawn */
+.sys .comp { position: absolute; width: 1040px; height: 668px; border-radius: 28px; padding: 15px;
+  background: linear-gradient(160deg, #283024 0%, #0d110c 60%);
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.09), 0 0 0 1px rgba(0, 0, 0, 0.35), 0 70px 100px -60px rgba(15, 25, 12, 0.85), 0 30px 50px -40px rgba(15, 25, 12, 0.5); }
+.sys .comp::before { content: ""; position: absolute; left: 50%; top: 6px; width: 7px; height: 7px; margin-left: -3.5px; border-radius: 50%; background: #2c3529; }
+.sys .scr { position: relative; width: 100%; height: 100%; border-radius: 15px; overflow: hidden; background: var(--cream); isolation: isolate; }
+.sys .scr > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+.sys .scr::after { content: ""; position: absolute; inset: 0; z-index: 5; pointer-events: none;
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 32%); }
+.sys .phone { position: absolute; width: 290px; height: 628px; border-radius: 54px; padding: 11px;
+  background: linear-gradient(160deg, #2a3226, #0b0e0a 55%);
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.12), 0 0 0 1px rgba(0, 0, 0, 0.4), 0 60px 80px -40px rgba(15, 25, 12, 0.8); }
+.sys .phone .scr { border-radius: 44px; }
+.sys .phone .scr::before { content: ""; position: absolute; left: 50%; top: 11px; width: 84px; height: 24px; margin-left: -42px; border-radius: 14px; background: #0b0e0a; z-index: 6; }
+
+/* a page that scrolls: the tall capture rolls up under the page's own bar */
+.sys .scr.page .roll { position: absolute; left: 0; right: 0; top: 0; z-index: 1; will-change: transform; }
+.sys .scr.page .roll img { display: block; width: 100%; height: auto; }
+.sys .scr.page > img.bar { inset: 0 0 auto 0; height: auto; z-index: 3; box-shadow: 0 1px 0 rgba(28, 49, 24, 0.08); }
+@media print { .sys .scr.page .roll { animation: none !important; transform: none !important; transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { .sys .scr.page .roll { animation: none !important; transition: none !important; } }
+
+/* the devices arrive solid: opaque within the first third of the rise, so the
+   phone never shows the computer through itself on the way in */
+.sys.in-view .stage :is(.comp, .phone).rv { animation-name: sys-device; animation-duration: 1.35s; }
+@keyframes sys-device { 0% { opacity: 0; transform: translateY(46px) scale(0.97); } 32% { opacity: 1; } 100% { opacity: 1; transform: none; } }
+
+.s-sys1 .comp { left: 0; top: 54px; }
+.s-sys1 .comp .roll { top: 36.6px; }   /* under the 52 px bar at 1010 / 1440 */
+.s-sys1 .phone .roll { top: 33px; }   /* under the 48 px bar at 268 / 390 */
+/* the samples page reads down: one draw, the four samples, then every result */
+.s-sys1.in-view .comp .roll { animation: sys1-read 9s cubic-bezier(0.45, 0, 0.2, 1) 1.7s both; }
+.s-sys1.in-view .phone .roll { animation: sys1-pread 9.5s cubic-bezier(0.45, 0, 0.2, 1) 2.3s both; }
+@keyframes sys1-read { from { transform: none; } to { transform: translateY(-430px); } }
+@keyframes sys1-pread { from { transform: none; } to { transform: translateY(-440px); } }
+.s-sys1 .phone { right: -40px; bottom: 6px; }
+/* the draw, as an engraving that develops into its photograph */
+.s-sys1 .lens { position: absolute; left: 36px; bottom: 26px; width: 280px; height: 280px; border-radius: 50%; overflow: hidden; z-index: 4;
+  background: #fff; box-shadow: 0 0 0 8px var(--cream), 0 0 0 9.5px rgba(28, 49, 24, 0.16), 0 40px 60px -30px rgba(20, 32, 18, 0.6); }
+.s-sys1 .lens .dev > img { object-position: 50% 50%; }
+/* the tag on the draw */
+.s-sys1 .tag { position: absolute; left: 250px; bottom: 52px; z-index: 5; display: flex; align-items: center; gap: 14px; padding: 13px 24px 13px 13px; border-radius: 999px; white-space: nowrap; }
+.s-sys1 .tag .sym { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--forest); }
+.s-sys1 .tag .sym svg { width: 18px; height: 18px; }
+.s-sys1 .tag b { font-family: var(--serif); font-weight: 400; font-size: 29px; letter-spacing: -0.02em; color: var(--ink); }
+
+/* ── 13-sys-assessment.html ── */
+.s-sys2 .comp { left: 0; top: 54px; }
+.s-sys2 .phone { right: -40px; bottom: 6px; }
+/* the live results page: drawn at 1440 x 885 and scaled into the screen */
+.s-sys2 .scr iframe { position: absolute; left: 0; top: 0; width: 1440px; height: 885px; border: 0; transform-origin: 0 0; transform: scale(0.7167);
+  pointer-events: none; opacity: 0; z-index: 2; }
+.s-sys2 .scr.is-live iframe { opacity: 1; }
+@media print { .s-sys2 .scr iframe { display: none !important; } }
+/* the phone reads down to the same place, in step with the computer's glide */
+.s-sys2 .phone .roll { transition: none; }
+.s-sys2.gliding .phone .roll { transform: translateY(-596px); transition: transform 5.4s cubic-bezier(0.45, 0, 0.55, 1) 0.15s; }
+.s-sys2 .note { position: absolute; left: 0; bottom: -6px; font-size: 21px; color: var(--quiet); z-index: 3; }
+
+/* ── 14-sys-plan.html ── */
+/* Step 3 on the same computer and phone as every step: the sample plan open
+   as a two-page spread on the computer, and read on the phone. */
+.s-sys3 .comp { left: 0; top: 54px; }
+.s-sys3 .phone { right: -40px; bottom: 6px; }
+.s-sys3 .plan-view { background: linear-gradient(180deg, #f2f1ea 0%, #e8e7df 100%); }
+.s-sys3 .spread { position: absolute; left: 34px; top: 34px; bottom: 34px; display: flex; gap: 26px; }
+.s-sys3 .leaf { height: 100%; aspect-ratio: 1000 / 1294; border-radius: 6px; overflow: hidden; background: #fff;
+  box-shadow: 0 0 0 1px rgba(28, 49, 24, 0.08), 0 20px 34px -20px rgba(20, 32, 18, 0.5); }
+.s-sys3 .leaf img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+.s-sys3 .leaf { opacity: 0; }
+.s-sys3.in-view .leaf { animation: sys3-in 0.95s var(--ease) both; }
+.s-sys3.in-view .leaf.cover { animation-delay: 0.45s; }
+.s-sys3.in-view .leaf.page { animation-delay: 0.7s; }
+@keyframes sys3-in { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+/* on the phone: the page, read by scrolling */
+.s-sys3 .plan-phone { background: #f2f1ea; }
+.s-sys3 .plan-phone .roll { position: absolute; left: 12px; right: 12px; top: 46px; display: flex; flex-direction: column; gap: 10px; }
+.s-sys3 .plan-phone img { position: static; width: 100%; height: auto; border-radius: 4px; box-shadow: 0 0 0 1px rgba(28, 49, 24, 0.08); }
+.s-sys3.in-view .plan-phone .roll { animation: sys3-roll 5.5s var(--ease) 1.8s both; }
+@keyframes sys3-roll { from { transform: none; } to { transform: translateY(-150px); } }
+@media print { .s-sys3 .leaf { opacity: 1 !important; animation: none !important; } }
+
+/* ── 15-sys-scans.html ── */
+/* Step 4 on the same computer and phone: the engraved member on the InBody 580
+   with pointers from the belly, the waist and the thigh to the three main
+   readings. The figure alternates between a woman and a man; the readings
+   follow. Values are the membership page's sample ones. Everything sits left
+   of the phone, which covers the screen's right edge. */
+.s-sys4 .comp { left: 0; top: 54px; }
+.s-sys4 .phone { right: -40px; bottom: 6px; }
+.s-sys4 .scan-view { background: var(--cream); }
+.s-sys4 .fig { position: absolute; left: 14px; top: 19px; width: 480px; height: 600px; mix-blend-mode: multiply; }
+.s-sys4 .fig img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.s-sys4 .fig .man, .s-sys4 .read dd .m { opacity: 0; }
+.s-sys4.in-view :is(.fig .woman, .read dd .w) { animation: sys4-a 16s linear 3s infinite; }
+.s-sys4.in-view :is(.fig .man, .read dd .m) { animation: sys4-b 16s linear 3s infinite; }
+@keyframes sys4-a { 0%, 44% { opacity: 1; } 50%, 94% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes sys4-b { 0%, 44% { opacity: 0; } 50%, 94% { opacity: 1; } 100% { opacity: 0; } }
+.s-sys4 svg.wires { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; z-index: 3; pointer-events: none; }
+.s-sys4 .wires path { fill: none; stroke: var(--forest); stroke-width: 1.8; stroke-dasharray: 400; stroke-dashoffset: 400; }
+.s-sys4.in-view .wires path { animation: sys4-wire 1.3s var(--ease) forwards; }
+.s-sys4.in-view .wires path:nth-of-type(1) { animation-delay: 0.8s; }
+.s-sys4.in-view .wires path:nth-of-type(2) { animation-delay: 1s; }
+.s-sys4.in-view .wires path:nth-of-type(3) { animation-delay: 1.2s; }
+@keyframes sys4-wire { to { stroke-dashoffset: 0; } }
+.s-sys4 .wires circle { fill: var(--cream); stroke: var(--forest); stroke-width: 2.2; opacity: 0; }
+.s-sys4.in-view .wires circle { animation: rv-fade 0.6s var(--ease) 0.6s both; }
+.s-sys4 .sample { position: absolute; left: 500px; top: 30px; font-size: 18px; color: var(--quiet); z-index: 4; }
+.s-sys4 .reads { position: absolute; left: 500px; width: 290px; top: 64px; display: flex; flex-direction: column; gap: 16px; z-index: 4; }
+.s-sys4 .read { padding: 14px 20px 16px; border-radius: 16px; background: #fff; box-shadow: 0 0 0 1px var(--line), 0 16px 30px -24px rgba(20, 32, 18, 0.45); opacity: 0; }
+.s-sys4.in-view .read { animation: sys4-read 0.8s var(--ease) both; }
+.s-sys4.in-view .read:nth-child(1) { animation-delay: 1.5s; }
+.s-sys4.in-view .read:nth-child(2) { animation-delay: 1.7s; }
+.s-sys4.in-view .read:nth-child(3) { animation-delay: 1.9s; }
+/* the phone's list is all there is on its screen, so it fills in first */
+.s-sys4.in-view .scan-phone .read:nth-child(1) { animation-delay: 0.55s; }
+.s-sys4.in-view .scan-phone .read:nth-child(2) { animation-delay: 0.7s; }
+.s-sys4.in-view .scan-phone .read:nth-child(3) { animation-delay: 0.85s; }
+@keyframes sys4-read { from { opacity: 0; transform: translateX(-12px); } to { opacity: 1; transform: none; } }
+.s-sys4 .read dt { font-size: 18px; font-weight: 600; color: var(--forest); }
+.s-sys4 .read dd { position: relative; height: 48px; margin-top: 4px; }
+.s-sys4 .read dd span { position: absolute; left: 0; top: 0; font-family: var(--serif); font-size: 44px; line-height: 1.05; letter-spacing: -0.03em; color: var(--ink); white-space: nowrap; }
+.s-sys4 .read dd span small { font-family: var(--sans); font-size: 18px; color: var(--sub); letter-spacing: 0; margin-left: 5px; }
+.s-sys4 .read .band { margin-top: 4px; font-size: 16px; color: var(--quiet); }
+/* the phone: the same three readings, as a list */
+.s-sys4 .scan-phone { background: var(--cream); }
+.s-sys4 .scan-phone .sample { position: static; padding: 58px 18px 0; font-size: 12px; }
+.s-sys4 .scan-phone .reads { position: static; width: auto; margin: 10px 12px 0; gap: 10px; }
+.s-sys4 .scan-phone .read { padding: 12px 14px 13px; border-radius: 14px; }
+.s-sys4 .scan-phone .read dt { font-size: 12px; }
+.s-sys4 .scan-phone .read dd { height: 36px; }
+.s-sys4 .scan-phone .read dd span { font-size: 32px; }
+.s-sys4 .scan-phone .read dd span small { font-size: 13px; }
+.s-sys4 .scan-phone .read .band { font-size: 11px; }
+@media print {
+  .s-sys4 .wires path { stroke-dashoffset: 0 !important; animation: none !important; }
+  .s-sys4 .wires circle, .s-sys4 .read { opacity: 1 !important; animation: none !important; }
+}
+
+/* ── 16-sys-portal.html ── */
+/* The member portal, played: home, then the care team's messages; a new
+   message arrives. Demo-mode pictures: a sample member and a placeholder NP. */
+.s-sys5 .comp { left: 0; top: 54px; }
+.s-sys5 .phone { right: -40px; bottom: 6px; }
+/* One story, one move at a time: a new message arrives on both screens
+   (1 s), it opens on the computer (2.5 s) and then on the phone (3.1 s). */
+.s-sys5 .scr > img.b { opacity: 0; }
+.s-sys5.in-view .comp .scr > img.b { animation: sys5-open 1s var(--ease) 2.5s both; }
+.s-sys5.in-view .phone .scr > img.b { animation: sys5-open 1s var(--ease) 3.1s both; }
+@keyframes sys5-open { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+/* the notification, top right of the computer's screen */
+.s-sys5 .toast { position: absolute; left: 474px; top: 92px; width: 520px; z-index: 6; border-radius: 18px; overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(28, 49, 24, 0.1), 0 30px 50px -24px rgba(20, 32, 18, 0.5); opacity: 0; }
+.s-sys5 .toast img { display: block; width: 100%; height: auto; }
+.s-sys5.in-view .toast { animation: sys5-toast 2.1s var(--ease) 1s both; }
+/* the same message as a banner on the phone */
+.s-sys5 .banner { position: absolute; left: 9px; right: 9px; top: 44px; z-index: 7; border-radius: 13px; overflow: hidden; opacity: 0;
+  box-shadow: 0 0 0 1px rgba(28, 49, 24, 0.1), 0 16px 26px -14px rgba(20, 32, 18, 0.55); }
+.s-sys5 .banner img { display: block; width: 100%; height: auto; }
+.s-sys5.in-view .banner { animation: sys5-toast 2.1s var(--ease) 1.2s both; }
+@keyframes sys5-toast {
+  0% { opacity: 0; transform: translateY(-16px) scale(0.98); }
+  30%, 72% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateY(-6px) scale(0.98); }
+}
+@media print { .s-sys5 .scr > img.b { opacity: 1 !important; } .s-sys5 :is(.toast, .banner) { display: none !important; } }
 
 /* ── 26-part2.html ── */
 .s-part2 .dev { --hp: 62% 60%; }
@@ -740,6 +912,16 @@ deck-stage > section[data-deck-active] { z-index: 2; transition: opacity 0.55s v
             <span class="field-label">Date of visit</span>
             <input id="session-date" type="date">
           </label>
+          <div class="seg-field" role="radiogroup" aria-labelledby="fam-label">
+            <span class="field-label" id="fam-label">Family discount</span>
+            <div class="seg-row">
+              <div class="seg">
+                <label><input type="radio" name="family-discount" value="off" checked><span>Off</span></label>
+                <label><input type="radio" name="family-discount" value="on"><span>On</span></label>
+              </div>
+              <p class="seg-hint"><span class="when-off">The pricing slide shows $1,495 a year.</span><span class="when-on">The pricing slide shows the family price: $1,345.50 a year per adult.</span></p>
+            </div>
+          </div>
           <div class="prep-actions">
             <button type="submit" class="prep-btn primary">Begin presentation →</button>
             <button type="button" class="prep-btn ghost" data-fullscreen-toggle>
@@ -790,19 +972,19 @@ deck-stage > section[data-deck-active] { z-index: 2; transition: opacity 0.55s v
 <deck-stage width="1920" height="1080">
 
 <!-- variants/renewal/01-title.html -->
-<section class="s-title" data-label="Title" data-speaker-notes="Welcome the member back. Frame the visit: about 20 minutes. The nurse practitioner leads the look back at the year; the care coordinator covers what's new at the clinic and the renewal.">
+<section class="s-title" data-label="Title" data-speaker-notes="Welcome the member back. Frame the visit: about 15 minutes with the care coordinator. A refresher on the Optimal Health system, what's new at the clinic, and the renewal.">
   <div class="horizon fade"><img class="ink" src="../assets/ink/shoreline.webp" alt=""></div>
   <div class="lay">
     <div class="left">
       <div class="mast rv" style="--d:.05s"><img src="../assets/logos/OptimalLogo-Green.png" alt="Optimal"><span class="over">Annual review · Barrie, ON</span></div>
       <div class="mid">
         <div class="over rv" style="--d:.15s">Annual review &amp; renewal</div>
-        <h1 class="h1 rv" style="--d:.25s">Your year in review, and the year <em>ahead</em>.</h1>
-        <p class="lede rv" style="--d:.4s">A look back at your year as a member, what's new at the clinic, and your renewal.</p>
+        <h1 class="h1 rv" style="--d:.25s">Another year at <em>Optimal</em>.</h1>
+        <p class="lede rv" style="--d:.4s">A refresher on how your membership works, what's new at the clinic, and your renewal.</p>
       </div>
       <dl class="facts rv" style="--d:.6s">
-        <div><dt>Led by</dt><dd>Nurse Practitioner &amp; care coordinator</dd></div>
-        <div><dt>Today's visit</dt><dd>About 20 minutes</dd></div>
+        <div><dt>Led by</dt><dd>Care coordinator</dd></div>
+        <div><dt>Today's visit</dt><dd>About 15 minutes</dd></div>
         <div><dt>Your renewal</dt><dd>On your anniversary date</dd></div>
       </dl>
     </div>
@@ -819,7 +1001,7 @@ deck-stage > section[data-deck-active] { z-index: 2; transition: opacity 0.55s v
 </section>
 
 <!-- slides/05-agenda.html -->
-<section class="s-agenda" data-label="Agenda" data-speaker-notes="Three parts, about 20 minutes. The nurse practitioner leads the look back at the year; the care coordinator covers what's new and the renewal. No decision is needed today: the membership renews on its own.">
+<section class="s-agenda" data-label="Agenda" data-speaker-notes="Three parts, about 15 minutes, all with the care coordinator: a refresher on the Optimal Health system, what's new at the clinic, and the renewal. No decision is needed today: the membership renews on its own.">
   <figure class="pic desk rv rv-pic" style="--d:.05s">
     <img class="kb" style="--kb-s:1.06;--kb-o:30% 60%;--kb-t:30s" src="../assets/photo/price-reception.webp" alt="The front desk at Optimal Clinic in Barrie">
     <span class="veil"></span>
@@ -829,7 +1011,7 @@ deck-stage > section[data-deck-active] { z-index: 2; transition: opacity 0.55s v
   <div class="plan">
     <div class="top">
       <div class="over rv" style="--d:.15s">Today, step by step</div>
-      <div class="len rv" style="--d:.25s">~20 minutes · 3 parts</div>
+      <div class="len rv" style="--d:.25s">~15 minutes · 3 parts</div>
     </div>
     <h2 class="h2 rv" style="--d:.25s">Agenda for your annual <em>review</em>.</h2>
 
@@ -838,8 +1020,8 @@ deck-stage > section[data-deck-active] { z-index: 2; transition: opacity 0.55s v
       <ol>
       <li class="step rv" style="--d:0.45s">
         <span class="dot-num">01</span>
-        <h3>Your year in review</h3>
-        <span class="who">Nurse Practitioner</span>
+        <h3>The Optimal Health system</h3>
+        <span class="who">Care coordinator</span>
       </li>
       <li class="step rv" style="--d:0.58s">
         <span class="dot-num">02</span>
@@ -857,7 +1039,7 @@ deck-stage > section[data-deck-active] { z-index: 2; transition: opacity 0.55s v
 </section>
 
 <!-- variants/renewal/07-part1.html -->
-<section class="divider nature on-dark s-part1" data-part data-label="Part 1 divider" data-speaker-notes="Part 1, led by the nurse practitioner: the member's year. Two slides: the year at a glance, then their numbers.">
+<section class="divider nature on-dark s-part1" data-part data-label="Part 1 divider" data-speaker-notes="Part 1: a refresher on the Optimal Health system. The same five steps the member saw when they joined; they repeat every year.">
   <div class="div-photo dev kb" style="--dd:1.15s;--dt:3.8s;--kb-s:1.06;--kb-o:68% 52%;--kb-t:30s">
     <img class="dev-ink" src="../assets/ink/rings.webp" alt="">
     <div class="dev-photo"><img src="../assets/ink/rings-photo.webp" alt="The cut end of a pine log in a fern forest, its growth rings showing"><span class="veil"></span></div>
@@ -865,73 +1047,227 @@ deck-stage > section[data-deck-active] { z-index: 2; transition: opacity 0.55s v
   <div class="div-place rv" style="--d:2.3s">A ring for every year</div>
   <div class="div-pane glass-dark rv rv-glass" style="--d:1.95s">
     <div class="div-num num">01</div>
-    <div class="div-text"><h2 class="h2">Your year in <em>review</em>.</h2>
+    <div class="div-text"><h2 class="h2">The Optimal Health <em>system</em>.</h2>
       <div class="div-meta"><span>Part 1 of 3</span></div></div>
   </div>
 </section>
 
-<!-- variants/renewal/r1-your-year.html -->
-<section class="s-year" data-label="Your year at Optimal" data-speaker-notes="The year at a glance: what twelve months of membership included. Say what this member used most, from what you know of their year.">
-  <div class="dev" style="--dd:1s;--dt:5.6s">
-    <img class="dev-ink ink" src="../assets/ink/seasons.webp" alt="">
-    <img class="dev-photo" src="../assets/ink/seasons-photo.webp" alt="One meadow and creek through spring, summer, autumn and winter">
-  </div>
-  <div class="mist"></div>
-  <div class="head">
-    <div class="over rv" style="--d:.1s">Your year at Optimal</div>
-    <h2 class="h2 rv" style="--d:.2s">Twelve months, <em>looked after</em>.</h2>
-  </div>
-  <div class="seasons" aria-hidden="true">
-    <span class="rv" style="--d:1.2s">Spring</span>
-    <span class="rv" style="--d:1.75s">Summer</span>
-    <span class="rv" style="--d:2.4s">Autumn</span>
-    <span class="rv" style="--d:3.2s">Winter</span>
-  </div>
-  <ul class="tiles">
-    <li class="tile glass rv rv-glass" style="--d:1.5s"><b>Unlimited</b><span>in-person &amp; virtual visits</span></li>
-    <li class="tile glass rv rv-glass" style="--d:2.05s"><b>Annual</b><span>Longevity Assessment + advanced biomarkers</span></li>
-    <li class="tile glass rv rv-glass" style="--d:2.7s"><b>Quarterly</b><span>InBody body composition</span></li>
-    <li class="tile glass rv rv-glass" style="--d:3.5s"><b>Secure</b><span>messaging with your care team</span></li>
-  </ul>
-</section>
-
-<!-- variants/renewal/r2-then-now.html -->
-<section class="s-then" data-label="Then and now" data-speaker-notes="Led by the nurse practitioner. Open the member's own results and walk the three areas on screen: say what moved, what held and what to adjust. The numbers stay in their dashboard and chart; none are shown in the deck.">
-  <div class="horizon fade"><img class="ink" src="../assets/ink/shoreline.webp" alt=""></div>
-  <div class="head">
-    <div class="over rv" style="--d:.1s">With your nurse practitioner</div>
-    <h2 class="h2 rv" style="--d:.2s">Your numbers, then and <em>now</em>.</h2>
-    <p class="lede rv" style="--d:.35s">What moved, what held, and what we'd like to adjust.</p>
-  </div>
-  <p class="keep small rv" style="--d:1.2s">Your full results stay in your dashboard and your chart.</p>
-  <div class="sheet paper rv rv-glass" style="--d:.4s">
-    <div class="areas">
-      <div class="row rv" style="--d:.7s"><span class="dot-num">01</span><h3>Advanced biomarkers</h3><p>This year's panel, side by side with last year's.</p></div>
-      <div class="row rv" style="--d:.85s"><span class="dot-num">02</span><h3>Body composition</h3><p>Muscle, fat and body water across your InBody scans.</p></div>
-      <div class="row rv" style="--d:1s"><span class="dot-num">03</span><h3>Your plan's targets</h3><p>Where you set out to be, and where you are today.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- variants/renewal/r3-next-year.html -->
-<section class="s-ahead" data-label="The year ahead" data-speaker-notes="Led by the nurse practitioner. Agree two or three things to work toward over the next twelve months; they go into the member's refreshed 12-month plan. The pane shows what the coming year holds for every member.">
-  <div class="dev" style="--dd:1s;--dt:4.8s">
-    <img class="dev-ink ink" src="../assets/ink/trail.webp" alt="">
-    <img class="dev-photo" src="../assets/ink/trail-photo.webp" alt="A footpath through a meadow toward white pines and a lake">
-  </div>
-  <div class="mist"></div>
-  <div class="head">
-    <div class="over rv" style="--d:.1s">The year ahead</div>
-    <h2 class="h2 rv" style="--d:.2s">Your next twelve <em>months</em>.</h2>
-    <p class="lede rv" style="--d:.35s">Two or three things to work toward, written into your refreshed plan.</p>
-  </div>
-  <div class="goals glass rv rv-glass" style="--d:1.5s">
-    <div class="over">What the year holds</div>
-    <ol>
-      <li><span class="dot-num lit">01</span><p>A refreshed 12-month plan<small>Built from this year's results and your goals.</small></p></li>
-      <li><span class="dot-num lit">02</span><p>Quarterly body scans<small>InBody body composition, four times a year.</small></p></li>
-      <li><span class="dot-num lit">03</span><p>Your care team, all year<small>Unlimited visits and secure messaging.</small></p></li>
+<!-- slides/12-sys-testing.html -->
+<section class="sys s-sys1" data-hook="sys1" data-label="System · Comprehensive testing" data-speaker-notes="Step 1: one comprehensive annual panel to start; afterwards labs and imaging are ordered as needed. Blood is drawn on site (on-site phlebotomy).">
+  <div class="ground"><img class="ink" src="../assets/ink/meadow.webp" alt=""></div>
+  <div class="col">
+    <div class="over rv" style="--d:.05s">Step 1 of 5</div>
+    <h2 class="h2 rv" style="--d:.15s">Comprehensive <em>testing</em>.</h2>
+    <p class="body rv" style="--d:.3s">Start with a comprehensive annual biomarker panel. For ongoing care, lab tests and medical imaging are ordered as needed.</p>
+    <ol class="steps rv" style="--d:.5s">
+      <li class="on"><i></i>Comprehensive testing</li>
+      <li><i></i>Annual longevity assessment</li>
+      <li><i></i>Personalized health plan</li>
+      <li><i></i>Quarterly body scans</li>
+      <li><i></i>Member portal</li>
     </ol>
+  </div>
+  <div class="stage">
+    <div class="comp rv rv-glass" style="--d:.2s"><div class="scr page">
+      <div class="roll"><img src="../assets/sys/ale-testing-tall.webp" alt="A sample member's results page on a computer: three blood tubes and a urine cup, one draw and four samples, then every result"></div>
+      <img class="bar" src="../assets/sys/ale-testing-bar.webp" alt="">
+    </div></div>
+    <div class="phone rv rv-glass" style="--d:.45s"><div class="scr page">
+      <div class="roll"><img src="../assets/sys/ale-testing-phone-tall.webp" alt="The same results page on a phone"></div>
+      <img class="bar" src="../assets/sys/ale-testing-phone-bar.webp" alt="">
+    </div></div>
+    <div class="lens rv rv-pic" style="--d:.8s">
+      <div class="dev" style="--dd:2.2s;--dt:2.6s">
+        <img class="dev-ink" src="../assets/sys/draw-elbow.webp" alt="">
+        <img class="dev-photo" src="../assets/sys/draw-elbow-photo.webp" alt="">
+      </div>
+    </div>
+    <div class="tag glass rv rv-glass" style="--d:1.5s"><span class="sym"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c3.3 4.6 6.2 8.1 6.2 11.6a6.2 6.2 0 0 1-12.4 0c0-3.5 2.9-7 6.2-11.6z" fill="#fffcf7"/></svg></span><b>On-site phlebotomy</b></div>
+  </div>
+</section>
+
+<!-- slides/13-sys-assessment.html -->
+<section class="sys s-sys2" data-hook="sys2" data-label="System · Annual longevity assessment" data-speaker-notes="Step 2: sixty minutes a year with your provider. The screen is the live sample dashboard: 39 markers on the terrace, then the ones to work on. Synthetic sample patient.">
+  <div class="ground"><img class="ink" src="../assets/ink/meadow.webp" alt=""></div>
+  <div class="col">
+    <div class="over rv" style="--d:.05s">Step 2 of 5</div>
+    <h2 class="h2 rv" style="--d:.15s">Annual longevity <em>assessment</em>.</h2>
+    <p class="body rv" style="--d:.3s">Every year, your provider spends 60 minutes with you reviewing your labs, your goals, and what's changed.</p>
+    <ol class="steps rv" style="--d:.5s">
+      <li class="done"><i></i>Comprehensive testing</li>
+      <li class="on"><i></i>Annual longevity assessment</li>
+      <li><i></i>Personalized health plan</li>
+      <li><i></i>Quarterly body scans</li>
+      <li><i></i>Member portal</li>
+    </ol>
+  </div>
+  <div class="stage">
+    <div class="comp rv rv-glass" style="--d:.2s"><div class="scr">
+      <img src="../assets/sys/ale-live.webp" alt="A sample member's results page: 39 markers pinned on a terraced 3-D target">
+      <iframe title="A sample member's results page" tabindex="-1" aria-hidden="true" data-src="../assets/live/ale-sample.html?hero=iso"></iframe>
+    </div></div>
+    <div class="phone rv rv-glass" style="--d:.45s"><div class="scr page"><div class="roll"><img src="../assets/sys/ale-live-phone-tall.webp" alt="The same results page on a phone: the terrace, then the six markers to work on"></div></div></div>
+  </div>
+  <script>
+  /* Step 2's screen is the live sample dashboard (synthetic patient). It loads
+     in the background once the page is up; on its slide it holds on the
+     terrace, then glides once, softly, down to "Six to work on". Without
+     it (offline, still loading) the picture underneath stays. */
+  (() => {
+    const sec = document.currentScript.closest('section');
+    const scr = sec.querySelector('.comp .scr');
+    const frame = scr.querySelector('iframe');
+    let ready = false, raf = 0, timer = 0;
+    const doc = () => { try { return frame.contentDocument; } catch (e) { return null; } };
+    const win = () => frame.contentWindow;
+    frame.addEventListener('load', () => {
+      const d = doc();
+      if (!d || !d.getElementById('attention')) return;   // not the sample: keep the picture
+      const st = d.createElement('style');
+      st.textContent = 'html{scrollbar-width:none;scroll-behavior:auto!important}html::-webkit-scrollbar{display:none}';
+      d.head.appendChild(st);
+      ready = true;
+      scr.classList.add('is-live');   // from here on the live page is the screen; no swap on arrival
+      if (sec.hasAttribute('data-deck-active') && sec.classList.contains('in-view')) hooks.enter();
+    });
+    window.addEventListener('load', () => setTimeout(() => { frame.src = frame.dataset.src; }, 1200));
+    const ease = (t) => (1 - Math.cos(Math.PI * t)) / 2;   // a soft start and a soft landing
+    let visits = 0;
+    const hooks = {
+      enter() {
+        sec.classList.remove('gliding');
+        if (!ready) { timer = setTimeout(() => sec.classList.add('gliding'), 2600); return; }
+        cancelAnimationFrame(raf); clearTimeout(timer);
+        const d = doc(), w = win();
+        w.scrollTo(0, 0);
+        // First visit: the device rises, the terrace tilts in and settles, then
+        // one glide. Later visits: the terrace is already up, so a shorter hold.
+        const hold = visits++ ? 1400 : 2600;   // just long enough to take in the terrace
+        const target = d.getElementById('attention');
+        const bar = d.querySelector('.srail');
+        const to = Math.max(0, target.getBoundingClientRect().top + w.scrollY - (bar ? bar.offsetHeight : 52) - 24);
+        timer = setTimeout(() => {
+          sec.classList.add('gliding');
+          const t0 = performance.now(), dur = 5200;
+          const step = (now) => {
+            const p = Math.min(1, (now - t0) / dur);
+            w.scrollTo(0, to * ease(p));
+            if (p < 1) raf = requestAnimationFrame(step);
+          };
+          raf = requestAnimationFrame(step);
+        }, hold);
+      },
+      leave() {
+        cancelAnimationFrame(raf); clearTimeout(timer);
+        sec.classList.remove('gliding');
+        if (ready) { try { win().scrollTo(0, 0); } catch (e) {} }
+      },
+    };
+    (window.DeckHooks = window.DeckHooks || {}).sys2 = hooks;
+  })();
+  </script>
+</section>
+
+<!-- slides/14-sys-plan.html -->
+<section class="sys s-sys3" data-label="System · Personalized health plan" data-speaker-notes="Step 3: a written plan for the next twelve months, refreshed with every annual assessment. The pages are a sample plan for a fictional member.">
+  <div class="ground"><img class="ink" src="../assets/ink/meadow.webp" alt=""></div>
+  <div class="col">
+    <div class="over rv" style="--d:.05s">Step 3 of 5</div>
+    <h2 class="h2 rv" style="--d:.15s">Personalized health <em>plan</em>.</h2>
+    <p class="body rv" style="--d:.3s">A written plan covering the next 12 months. Yours to keep, updated every year with your annual assessment.</p>
+    <ol class="steps rv" style="--d:.5s">
+      <li class="done"><i></i>Comprehensive testing</li>
+      <li class="done"><i></i>Annual longevity assessment</li>
+      <li class="on"><i></i>Personalized health plan</li>
+      <li><i></i>Quarterly body scans</li>
+      <li><i></i>Member portal</li>
+    </ol>
+  </div>
+  <div class="stage">
+    <div class="comp rv rv-glass" style="--d:.2s"><div class="scr plan-view">
+      <div class="spread" role="img" aria-label="A sample personalized health plan open on a computer: its cover and a page">
+        <div class="leaf cover"><img src="../assets/sys/plan-cover.webp" alt=""></div>
+        <div class="leaf page"><img src="../assets/sys/plan-page.webp" alt=""></div>
+      </div>
+    </div></div>
+    <div class="phone rv rv-glass" style="--d:.45s"><div class="scr plan-phone">
+      <div class="roll"><img src="../assets/sys/plan-page.webp" alt="The same plan on a phone"><img src="../assets/sys/plan-back.webp" alt=""></div>
+    </div></div>
+  </div>
+</section>
+
+<!-- slides/15-sys-scans.html -->
+<section class="sys s-sys4" data-label="System · Quarterly body scans" data-speaker-notes="Step 4: an InBody scan every 90 days: muscle, body fat and visceral fat. The figure and readings are samples.">
+  <div class="ground"><img class="ink" src="../assets/ink/meadow.webp" alt=""></div>
+  <div class="col">
+    <div class="over rv" style="--d:.05s">Step 4 of 5</div>
+    <h2 class="h2 rv" style="--d:.15s">Quarterly body <em>scans</em>.</h2>
+    <p class="body rv" style="--d:.3s">Every 90 days, your InBody scan tracks muscle mass, body fat, and visceral fat — so you can see what's working.</p>
+    <ol class="steps rv" style="--d:.5s">
+      <li class="done"><i></i>Comprehensive testing</li>
+      <li class="done"><i></i>Annual longevity assessment</li>
+      <li class="done"><i></i>Personalized health plan</li>
+      <li class="on"><i></i>Quarterly body scans</li>
+      <li><i></i>Member portal</li>
+    </ol>
+  </div>
+  <div class="stage">
+    <div class="comp rv rv-glass" style="--d:.2s"><div class="scr scan-view">
+      <div class="fig" role="img" aria-label="An engraving of a member standing on the InBody 580 scanner, with pointers from the belly, the waist and the thigh to three readings">
+        <img class="woman" src="../assets/sys/scan-woman.webp" alt="">
+        <img class="man" src="../assets/sys/scan-man.webp" alt="">
+      </div>
+      <!-- pointers in screen pixels: the page's scan-stand anchors (woman) on a 480 x 600 figure -->
+      <svg class="wires" viewBox="0 0 1010 638" aria-hidden="true">
+        <path d="M322 216 L420 130 L500 130"/>
+        <path d="M352 229 L440 278 L500 278"/>
+        <path d="M344 341 L430 426 L500 426"/>
+        <circle cx="322" cy="216" r="7"/><circle cx="352" cy="229" r="7"/><circle cx="344" cy="341" r="7"/>
+      </svg>
+      <div class="sample">Sample readings</div>
+      <dl class="reads">
+        <div class="read"><dt>Visceral fat level</dt><dd><span class="w">5</span><span class="m">6</span></dd><div class="band">Healthy under 10</div></div>
+        <div class="read"><dt>Body fat mass</dt><dd><span class="w">15.3<small>kg</small></span><span class="m">14.9<small>kg</small></span></dd><div class="band">Normal</div></div>
+        <div class="read"><dt>Skeletal muscle mass</dt><dd><span class="w">25.7<small>kg</small></span><span class="m">36.2<small>kg</small></span></dd><div class="band">Normal</div></div>
+      </dl>
+    </div></div>
+    <div class="phone rv rv-glass" style="--d:.45s"><div class="scr scan-phone">
+      <div class="sample">Sample readings</div>
+      <dl class="reads">
+        <div class="read"><dt>Visceral fat level</dt><dd><span class="w">5</span><span class="m">6</span></dd><div class="band">Healthy under 10</div></div>
+        <div class="read"><dt>Body fat mass</dt><dd><span class="w">15.3<small>kg</small></span><span class="m">14.9<small>kg</small></span></dd><div class="band">Normal</div></div>
+        <div class="read"><dt>Skeletal muscle mass</dt><dd><span class="w">25.7<small>kg</small></span><span class="m">36.2<small>kg</small></span></dd><div class="band">Normal</div></div>
+      </dl>
+    </div></div>
+  </div>
+</section>
+
+<!-- slides/16-sys-portal.html -->
+<section class="sys s-sys5" data-label="System · Member portal" data-speaker-notes="Step 5: results, messages with the care team and the next appointment, all in the member portal. Demo pictures: a sample member and a placeholder NP.">
+  <div class="ground"><img class="ink" src="../assets/ink/meadow.webp" alt=""></div>
+  <div class="col">
+    <div class="over rv" style="--d:.05s">Step 5 of 5</div>
+    <h2 class="h2 rv" style="--d:.15s">Member <em>portal</em>.</h2>
+    <p class="body rv" style="--d:.3s">Between visits, everything lives in your member portal: your results, messages with your care team, and your next appointment.</p>
+    <ol class="steps rv" style="--d:.5s">
+      <li class="done"><i></i>Comprehensive testing</li>
+      <li class="done"><i></i>Annual longevity assessment</li>
+      <li class="done"><i></i>Personalized health plan</li>
+      <li class="done"><i></i>Quarterly body scans</li>
+      <li class="on"><i></i>Member portal</li>
+    </ol>
+  </div>
+  <div class="stage">
+    <div class="comp rv rv-glass" style="--d:.2s"><div class="scr">
+      <img class="a" src="../assets/sys/portal-home.webp" alt="The member portal on a computer: a greeting, the next visit and messages from the care team">
+      <img class="b" src="../assets/sys/portal-thread.webp" alt="">
+    </div></div>
+    <div class="phone rv rv-glass" style="--d:.45s"><div class="scr">
+      <img class="a" src="../assets/sys/portal-home-phone.webp" alt="The member portal's home page on a phone">
+      <img class="b" src="../assets/sys/portal-thread-phone.webp" alt="">
+      <div class="banner"><img src="../assets/sys/portal-msg.webp" alt=""></div>
+    </div></div>
+    <div class="toast"><img src="../assets/sys/portal-msg.webp" alt="A new message from the care team"></div>
   </div>
 </section>
 
@@ -1040,23 +1376,25 @@ deck-stage > section[data-deck-active] { z-index: 2; transition: opacity 0.55s v
 </section>
 
 <!-- slides/22-plans.html -->
-<section class="s-plans" data-label="Membership plans" data-speaker-notes="The renewal: $1,495 for the year, charged automatically on the renewal date. Families of 2+ adults: 10% off annual. Fees are HSA-eligible. There is no separate renewal price.">
+<section class="s-plans" data-label="Membership plans" data-speaker-notes="The renewal: $1,495 for the year, charged automatically on the renewal date. Families of 2+ adults: 10% off annual, $1,345.50 per adult. To show that price here, switch Family discount on at the preparation screen (Edit name goes back to it). Fees are HSA-eligible. There is no separate renewal price.">
   <div class="pic ph rv rv-fade" style="--d:0s"><img class="kb" style="--kb-s:1.06;--kb-o:30% 50%;--kb-t:30s" src="../assets/photo/price-reception.webp" alt="The Optimal Clinic reception and lounge in Barrie"><span class="veil"></span></div>
   <div class="head">
     <div class="over rv" style="--d:.1s">Your renewal</div>
     <h2 class="h2 rv" style="--d:.2s">Your next <em>year</em>.</h2>
   </div>
   <div class="price forest-pane rv rv-glass" style="--d:.4s">
-    <div class="over">Annual billing</div>
-    <div class="amt num"><b data-count>$1,495</b><span>/year</span></div>
-    <p class="renew">Renews once a year.</p>
+    <div class="over">Annual billing<span class="if-fam"> · family plan</span></div>
+    <div class="amt num std-amt"><b data-count>$1,495</b><span>/year</span></div>
+    <div class="amt num fam-amt"><b data-count>$1,345</b><span class="tail"><span class="cents">.50</span><span class="per">/year</span></span></div>
+    <p class="renew"><span class="if-fam">Per adult. </span>Renews once a year.</p>
     <div class="auto">Membership payment auto-renews</div>
     <div class="fine">HST not included&nbsp;&nbsp;·&nbsp;&nbsp;HSA-eligible</div>
   </div>
   <div class="fam glass rv rv-glass" style="--d:.8s">
-    <div class="over">Family plan</div>
+    <div class="over">Family plan<span class="if-fam"> · applied</span></div>
     <div class="pct num"><b>−10%</b><span>/person</span></div>
-    <p>For families of 2 or more adults, fees are discounted 10% on the annual plan.</p>
+    <p class="if-std">For families of 2 or more adults, fees are discounted 10% on the annual plan.</p>
+    <p class="if-fam">Applied to your renewal: $1,495 becomes $1,345.50 a year for each adult.</p>
   </div>
 </section>
 
@@ -1483,6 +1821,21 @@ deck-stage > section[data-deck-active] { z-index: 2; transition: opacity 0.55s v
   } else {
     requestAnimationFrame(() => nameInput.focus({ preventScroll: true }));
   }
+})();
+
+
+/* ── Renewal deck only: the family-discount switch on the preparation screen.
+   On, the pricing slide shows the family price. It is a class on the slide and
+   nothing more: not stored, not sent, not in the address. ── */
+(() => {
+  const plans = document.querySelector('deck-stage .s-plans');
+  const radios = [...document.querySelectorAll('input[name="family-discount"]')];
+  if (!plans || !radios.length) return;
+  const sync = () => plans.classList.toggle('is-family', radios.some((r) => r.checked && r.value === 'on'));
+  radios.forEach((r) => r.addEventListener('change', sync));
+  window.addEventListener('pageshow', sync);
+  window.addEventListener('beforeprint', sync);
+  sync();
 })();
 
 </script>
