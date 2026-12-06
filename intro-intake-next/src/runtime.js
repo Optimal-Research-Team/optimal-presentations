@@ -149,7 +149,7 @@
       list.appendChild(pip);
       list.classList.add('has-pip');
     }
-    const y = (i) => lis[i].offsetTop + (lis[i].offsetHeight - 12) / 2;
+    const y = (i) => lis[i].offsetTop + (lis[i].offsetHeight - 14) / 2;
     const from = prev && prev !== s ? stepOf(prev) : -1;
     pip.style.transition = 'none';
     pip.style.transform = 'translateY(' + y(from >= 0 ? from : on) + 'px)';

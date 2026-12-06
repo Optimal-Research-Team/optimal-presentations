@@ -6,6 +6,9 @@
   pointer-events: none; opacity: 0; z-index: 2; }
 .s-sys2 .scr.is-live iframe { opacity: 1; }
 @media print { .s-sys2 .scr iframe { display: none !important; } }
+/* the phone reads down to the same place, in step with the computer's glide */
+.s-sys2 .phone .roll { transition: none; }
+.s-sys2.gliding .phone .roll { transform: translateY(-596px); transition: transform 5.4s cubic-bezier(0.45, 0, 0.55, 1) 0.15s; }
 .s-sys2 .note { position: absolute; left: 0; bottom: -6px; font-size: 21px; color: var(--quiet); z-index: 3; }
 </style>
 <section class="sys s-sys2" data-hook="sys2" data-label="System · Annual longevity assessment" data-speaker-notes="Step 2: sixty minutes a year with your provider. The screen is the live sample dashboard: 39 markers on the terrace, then the ones to work on. Synthetic sample patient.">
@@ -27,7 +30,7 @@
       <img src="assets/sys/ale-live.webp" alt="A sample member's results page: 39 markers pinned on a terraced 3-D target">
       <iframe title="A sample member's results page" tabindex="-1" aria-hidden="true" data-src="assets/live/ale-sample.html?hero=iso"></iframe>
     </div></div>
-    <div class="phone rv rv-glass" style="--d:.45s"><div class="scr"><img src="assets/sys/ale-live-phone.webp" alt="The same results page on a phone"></div></div>
+    <div class="phone rv rv-glass" style="--d:.45s"><div class="scr page"><div class="roll"><img src="assets/sys/ale-live-phone-tall.webp" alt="The same results page on a phone: the terrace, then the six markers to work on"></div></div></div>
   </div>
   <script>
   /* Step 2's screen is the live sample dashboard (synthetic patient). It loads
@@ -56,17 +59,19 @@
     let visits = 0;
     const hooks = {
       enter() {
-        if (!ready) return;
+        sec.classList.remove('gliding');
+        if (!ready) { timer = setTimeout(() => sec.classList.add('gliding'), 2600); return; }
         cancelAnimationFrame(raf); clearTimeout(timer);
         const d = doc(), w = win();
         w.scrollTo(0, 0);
         // First visit: the device rises, the terrace tilts in and settles, then
         // one glide. Later visits: the terrace is already up, so a shorter hold.
-        const hold = visits++ ? 2200 : 6200;   // first time, let its HDL card settle before the glide
+        const hold = visits++ ? 1400 : 2600;   // just long enough to take in the terrace
         const target = d.getElementById('attention');
         const bar = d.querySelector('.srail');
         const to = Math.max(0, target.getBoundingClientRect().top + w.scrollY - (bar ? bar.offsetHeight : 52) - 24);
         timer = setTimeout(() => {
+          sec.classList.add('gliding');
           const t0 = performance.now(), dur = 5200;
           const step = (now) => {
             const p = Math.min(1, (now - t0) / dur);
@@ -78,6 +83,7 @@
       },
       leave() {
         cancelAnimationFrame(raf); clearTimeout(timer);
+        sec.classList.remove('gliding');
         if (ready) { try { win().scrollTo(0, 0); } catch (e) {} }
       },
     };

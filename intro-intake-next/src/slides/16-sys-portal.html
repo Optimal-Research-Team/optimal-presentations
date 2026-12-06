@@ -3,23 +3,28 @@
    message arrives. Demo-mode pictures: a sample member and a placeholder NP. */
 .s-sys5 .comp { left: 0; top: 54px; }
 .s-sys5 .phone { right: -40px; bottom: 6px; }
-/* One story, one move at a time: a new message arrives (2.2 s), it opens on
-   the computer (3.7 s) and then on the phone (4.3 s), and the screens rest. */
+/* One story, one move at a time: a new message arrives on both screens
+   (1 s), it opens on the computer (2.5 s) and then on the phone (3.1 s). */
 .s-sys5 .scr > img.b { opacity: 0; }
-.s-sys5.in-view .comp .scr > img.b { animation: sys5-open 1s var(--ease) 3.7s both; }
-.s-sys5.in-view .phone .scr > img.b { animation: sys5-open 1s var(--ease) 4.3s both; }
+.s-sys5.in-view .comp .scr > img.b { animation: sys5-open 1s var(--ease) 2.5s both; }
+.s-sys5.in-view .phone .scr > img.b { animation: sys5-open 1s var(--ease) 3.1s both; }
 @keyframes sys5-open { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 /* the notification, top right of the computer's screen */
 .s-sys5 .toast { position: absolute; left: 474px; top: 92px; width: 520px; z-index: 6; border-radius: 18px; overflow: hidden;
   box-shadow: 0 0 0 1px rgba(28, 49, 24, 0.1), 0 30px 50px -24px rgba(20, 32, 18, 0.5); opacity: 0; }
 .s-sys5 .toast img { display: block; width: 100%; height: auto; }
-.s-sys5.in-view .toast { animation: sys5-toast 2.1s var(--ease) 2.2s both; }
+.s-sys5.in-view .toast { animation: sys5-toast 2.1s var(--ease) 1s both; }
+/* the same message as a banner on the phone */
+.s-sys5 .banner { position: absolute; left: 9px; right: 9px; top: 44px; z-index: 7; border-radius: 13px; overflow: hidden; opacity: 0;
+  box-shadow: 0 0 0 1px rgba(28, 49, 24, 0.1), 0 16px 26px -14px rgba(20, 32, 18, 0.55); }
+.s-sys5 .banner img { display: block; width: 100%; height: auto; }
+.s-sys5.in-view .banner { animation: sys5-toast 2.1s var(--ease) 1.2s both; }
 @keyframes sys5-toast {
   0% { opacity: 0; transform: translateY(-16px) scale(0.98); }
   30%, 72% { opacity: 1; transform: none; }
   100% { opacity: 0; transform: translateY(-6px) scale(0.98); }
 }
-@media print { .s-sys5 .scr > img.b { opacity: 1 !important; } .s-sys5 .toast { display: none !important; } }
+@media print { .s-sys5 .scr > img.b { opacity: 1 !important; } .s-sys5 :is(.toast, .banner) { display: none !important; } }
 </style>
 <section class="sys s-sys5" data-label="System · Member portal" data-speaker-notes="Step 5: results, messages with the care team and the next appointment, all in the member portal. Demo pictures: a sample member and a placeholder NP.">
   <div class="ground"><img class="ink" src="assets/ink/meadow.webp" alt=""></div>
@@ -43,6 +48,7 @@
     <div class="phone rv rv-glass" style="--d:.45s"><div class="scr">
       <img class="a" src="assets/sys/portal-home-phone.webp" alt="The member portal's home page on a phone">
       <img class="b" src="assets/sys/portal-thread-phone.webp" alt="">
+      <div class="banner"><img src="assets/sys/portal-msg.webp" alt=""></div>
     </div></div>
     <div class="toast"><img src="assets/sys/portal-msg.webp" alt="A new message from the care team"></div>
   </div>

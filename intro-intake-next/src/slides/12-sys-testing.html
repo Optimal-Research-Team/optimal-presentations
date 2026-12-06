@@ -3,7 +3,9 @@
    Words are the membership page's own (Dec 2026): the heading, its one-line
    intro, and each step's title and sentence. "Step N of 5" is the deck's. */
 .sys .ground { position: absolute; left: 0; right: 0; bottom: 0; height: 560px; pointer-events: none; z-index: 0;
-  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 42%); mask-image: linear-gradient(180deg, transparent 0%, #000 42%); }
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 42%), linear-gradient(90deg, rgba(0, 0, 0, 0.3) 0, rgba(0, 0, 0, 0.3) 660px, #000 900px);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 42%), linear-gradient(90deg, rgba(0, 0, 0, 0.3) 0, rgba(0, 0, 0, 0.3) 660px, #000 900px);
+  -webkit-mask-composite: source-in; mask-composite: intersect; }
 .sys .ground > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; opacity: 0.62; }
 
 /* step slides: words on the left, the stage on the right */
@@ -13,8 +15,8 @@
 .sys .col .h2 { margin-top: 26px; font-size: 82px; }
 .sys .col .body { margin-top: 28px; font-size: 30px; line-height: 1.42; color: var(--text); }
 .sys .steps { margin-top: auto; display: flex; flex-direction: column; border-top: 1.5px solid var(--line); }
-.sys .steps li { display: grid; grid-template-columns: 44px 1fr; align-items: center; padding: 12px 0; border-bottom: 1.5px solid var(--line); font-size: 23px; color: var(--quiet); }
-.sys .steps li i { width: 12px; height: 12px; border-radius: 50%; background: var(--line-2); justify-self: start; margin-left: 4px; }
+.sys .steps li { display: grid; grid-template-columns: 48px 1fr; align-items: center; padding: 14px 0; border-bottom: 1.5px solid var(--line); font-size: 28px; line-height: 1.25; letter-spacing: -0.01em; color: var(--sub); }
+.sys .steps li i { width: 14px; height: 14px; border-radius: 50%; background: var(--line-2); justify-self: start; margin-left: 4px; }
 .sys .steps li.done i { background: var(--forest); opacity: 0.45; }
 .sys .steps li.on { color: var(--forest); font-weight: 600; }
 .sys .steps li.on i { background: var(--forest); box-shadow: 0 0 0 7px rgba(44, 78, 37, 0.16); }
@@ -35,20 +37,38 @@
 .sys .phone .scr { border-radius: 44px; }
 .sys .phone .scr::before { content: ""; position: absolute; left: 50%; top: 11px; width: 84px; height: 24px; margin-left: -42px; border-radius: 14px; background: #0b0e0a; z-index: 6; }
 
+/* a page that scrolls: the tall capture rolls up under the page's own bar */
+.sys .scr.page .roll { position: absolute; left: 0; right: 0; top: 0; z-index: 1; will-change: transform; }
+.sys .scr.page .roll img { display: block; width: 100%; height: auto; }
+.sys .scr.page > img.bar { inset: 0 0 auto 0; height: auto; z-index: 3; box-shadow: 0 1px 0 rgba(28, 49, 24, 0.08); }
+@media print { .sys .scr.page .roll { animation: none !important; transform: none !important; transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { .sys .scr.page .roll { animation: none !important; transition: none !important; } }
+
 /* the devices arrive solid: opaque within the first third of the rise, so the
    phone never shows the computer through itself on the way in */
 .sys.in-view .stage :is(.comp, .phone).rv { animation-name: sys-device; animation-duration: 1.35s; }
 @keyframes sys-device { 0% { opacity: 0; transform: translateY(46px) scale(0.97); } 32% { opacity: 1; } 100% { opacity: 1; transform: none; } }
 
 .s-sys1 .comp { left: 0; top: 54px; }
-.s-sys1 .comp .scr > img { object-position: 50% 0; }
+.s-sys1 .comp .roll { top: 36.6px; }   /* under the 52 px bar at 1010 / 1440 */
+.s-sys1 .phone .roll { top: 33px; }   /* under the 48 px bar at 268 / 390 */
+/* the samples page reads down: one draw, the four samples, then every result */
+.s-sys1.in-view .comp .roll { animation: sys1-read 9s cubic-bezier(0.45, 0, 0.2, 1) 1.7s both; }
+.s-sys1.in-view .phone .roll { animation: sys1-pread 9.5s cubic-bezier(0.45, 0, 0.2, 1) 2.3s both; }
+@keyframes sys1-read { from { transform: none; } to { transform: translateY(-430px); } }
+@keyframes sys1-pread { from { transform: none; } to { transform: translateY(-440px); } }
 .s-sys1 .phone { right: -40px; bottom: 6px; }
 /* the draw, as an engraving that develops into its photograph */
 .s-sys1 .lens { position: absolute; left: 36px; bottom: 26px; width: 280px; height: 280px; border-radius: 50%; overflow: hidden; z-index: 4;
   background: #fff; box-shadow: 0 0 0 8px var(--cream), 0 0 0 9.5px rgba(28, 49, 24, 0.16), 0 40px 60px -30px rgba(20, 32, 18, 0.6); }
 .s-sys1 .lens .dev > img { object-position: 50% 50%; }
+/* the tag on the draw */
+.s-sys1 .tag { position: absolute; left: 250px; bottom: 52px; z-index: 5; display: flex; align-items: center; gap: 14px; padding: 13px 24px 13px 13px; border-radius: 999px; white-space: nowrap; }
+.s-sys1 .tag .sym { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--forest); }
+.s-sys1 .tag .sym svg { width: 18px; height: 18px; }
+.s-sys1 .tag b { font-family: var(--serif); font-weight: 400; font-size: 29px; letter-spacing: -0.02em; color: var(--ink); }
 </style>
-<section class="sys s-sys1" data-hook="sys1" data-label="System · Comprehensive testing" data-speaker-notes="Step 1: one comprehensive annual panel to start; afterwards labs and imaging are ordered as needed.">
+<section class="sys s-sys1" data-hook="sys1" data-label="System · Comprehensive testing" data-speaker-notes="Step 1: one comprehensive annual panel to start; afterwards labs and imaging are ordered as needed. Blood is drawn on site (on-site phlebotomy).">
   <div class="ground"><img class="ink" src="assets/ink/meadow.webp" alt=""></div>
   <div class="col">
     <div class="over rv" style="--d:.05s">Step 1 of 5</div>
@@ -63,13 +83,20 @@
     </ol>
   </div>
   <div class="stage">
-    <div class="comp rv rv-glass" style="--d:.2s"><div class="scr"><img src="assets/sys/ale-testing.webp" alt="A sample member's results page on a computer: three blood tubes and a urine cup, one draw and four samples"></div></div>
-    <div class="phone rv rv-glass" style="--d:.45s"><div class="scr"><img src="assets/sys/ale-testing-phone.webp" alt="The same results page on a phone"></div></div>
+    <div class="comp rv rv-glass" style="--d:.2s"><div class="scr page">
+      <div class="roll"><img src="assets/sys/ale-testing-tall.webp" alt="A sample member's results page on a computer: three blood tubes and a urine cup, one draw and four samples, then every result"></div>
+      <img class="bar" src="assets/sys/ale-testing-bar.webp" alt="">
+    </div></div>
+    <div class="phone rv rv-glass" style="--d:.45s"><div class="scr page">
+      <div class="roll"><img src="assets/sys/ale-testing-phone-tall.webp" alt="The same results page on a phone"></div>
+      <img class="bar" src="assets/sys/ale-testing-phone-bar.webp" alt="">
+    </div></div>
     <div class="lens rv rv-pic" style="--d:.8s">
       <div class="dev" style="--dd:2.2s;--dt:2.6s">
         <img class="dev-ink" src="assets/sys/draw-elbow.webp" alt="">
         <img class="dev-photo" src="assets/sys/draw-elbow-photo.webp" alt="">
       </div>
     </div>
+    <div class="tag glass rv rv-glass" style="--d:1.5s"><span class="sym"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c3.3 4.6 6.2 8.1 6.2 11.6a6.2 6.2 0 0 1-12.4 0c0-3.5 2.9-7 6.2-11.6z" fill="#fffcf7"/></svg></span><b>On-site phlebotomy</b></div>
   </div>
 </section>

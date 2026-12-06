@@ -254,7 +254,7 @@ deck-stage > section[data-deck-active] { z-index: 2; transition: opacity 0.55s v
 .sys.cont .stage :is(.comp, .phone).rv, .sys.cont .steps.rv { animation: none !important; opacity: 1; transform: none; filter: none; }
 /* the steps list: one marker that travels from the last step to this one */
 .sys .steps { position: relative; }
-.sys .steps .pip { position: absolute; left: 4px; top: 0; width: 12px; height: 12px; border-radius: 50%; pointer-events: none;
+.sys .steps .pip { position: absolute; left: 4px; top: 0; width: 14px; height: 14px; border-radius: 50%; pointer-events: none;
   background: var(--forest); box-shadow: 0 0 0 7px rgba(44, 78, 37, 0.16); transition: transform 0.8s var(--ease) 0.2s; }
 .sys .steps.has-pip li.on i { visibility: hidden; }
 
@@ -543,7 +543,6 @@ deck-stage > section[data-deck-active] { z-index: 2; transition: opacity 0.55s v
 .s-team .np { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; }
 .s-team .face { position: relative; height: 300px; border-radius: 30px; box-shadow: var(--lift-soft); }
 .s-team .face > img { object-position: 50% 21%; }
-.s-team .face.santos > img { object-position: 50% 22%; transform: translate(12px, 20px) scale(1.36); transform-origin: 45% 34%; }
 .s-team .name { margin-top: 26px; white-space: nowrap; font-family: var(--serif); font-size: 30px; line-height: 1.1; letter-spacing: -0.025em; color: var(--ink); }
 .s-team .role { margin-top: 10px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 22px; font-weight: 600; letter-spacing: -0.005em; }
 .s-team .role .cred { color: var(--forest); }
@@ -557,7 +556,9 @@ deck-stage > section[data-deck-active] { z-index: 2; transition: opacity 0.55s v
    Words are the membership page's own (Dec 2026): the heading, its one-line
    intro, and each step's title and sentence. "Step N of 5" is the deck's. */
 .sys .ground { position: absolute; left: 0; right: 0; bottom: 0; height: 560px; pointer-events: none; z-index: 0;
-  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 42%); mask-image: linear-gradient(180deg, transparent 0%, #000 42%); }
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 42%), linear-gradient(90deg, rgba(0, 0, 0, 0.3) 0, rgba(0, 0, 0, 0.3) 660px, #000 900px);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 42%), linear-gradient(90deg, rgba(0, 0, 0, 0.3) 0, rgba(0, 0, 0, 0.3) 660px, #000 900px);
+  -webkit-mask-composite: source-in; mask-composite: intersect; }
 .sys .ground > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; opacity: 0.62; }
 
 /* step slides: words on the left, the stage on the right */
@@ -567,8 +568,8 @@ deck-stage > section[data-deck-active] { z-index: 2; transition: opacity 0.55s v
 .sys .col .h2 { margin-top: 26px; font-size: 82px; }
 .sys .col .body { margin-top: 28px; font-size: 30px; line-height: 1.42; color: var(--text); }
 .sys .steps { margin-top: auto; display: flex; flex-direction: column; border-top: 1.5px solid var(--line); }
-.sys .steps li { display: grid; grid-template-columns: 44px 1fr; align-items: center; padding: 12px 0; border-bottom: 1.5px solid var(--line); font-size: 23px; color: var(--quiet); }
-.sys .steps li i { width: 12px; height: 12px; border-radius: 50%; background: var(--line-2); justify-self: start; margin-left: 4px; }
+.sys .steps li { display: grid; grid-template-columns: 48px 1fr; align-items: center; padding: 14px 0; border-bottom: 1.5px solid var(--line); font-size: 28px; line-height: 1.25; letter-spacing: -0.01em; color: var(--sub); }
+.sys .steps li i { width: 14px; height: 14px; border-radius: 50%; background: var(--line-2); justify-self: start; margin-left: 4px; }
 .sys .steps li.done i { background: var(--forest); opacity: 0.45; }
 .sys .steps li.on { color: var(--forest); font-weight: 600; }
 .sys .steps li.on i { background: var(--forest); box-shadow: 0 0 0 7px rgba(44, 78, 37, 0.16); }
@@ -589,18 +590,36 @@ deck-stage > section[data-deck-active] { z-index: 2; transition: opacity 0.55s v
 .sys .phone .scr { border-radius: 44px; }
 .sys .phone .scr::before { content: ""; position: absolute; left: 50%; top: 11px; width: 84px; height: 24px; margin-left: -42px; border-radius: 14px; background: #0b0e0a; z-index: 6; }
 
+/* a page that scrolls: the tall capture rolls up under the page's own bar */
+.sys .scr.page .roll { position: absolute; left: 0; right: 0; top: 0; z-index: 1; will-change: transform; }
+.sys .scr.page .roll img { display: block; width: 100%; height: auto; }
+.sys .scr.page > img.bar { inset: 0 0 auto 0; height: auto; z-index: 3; box-shadow: 0 1px 0 rgba(28, 49, 24, 0.08); }
+@media print { .sys .scr.page .roll { animation: none !important; transform: none !important; transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { .sys .scr.page .roll { animation: none !important; transition: none !important; } }
+
 /* the devices arrive solid: opaque within the first third of the rise, so the
    phone never shows the computer through itself on the way in */
 .sys.in-view .stage :is(.comp, .phone).rv { animation-name: sys-device; animation-duration: 1.35s; }
 @keyframes sys-device { 0% { opacity: 0; transform: translateY(46px) scale(0.97); } 32% { opacity: 1; } 100% { opacity: 1; transform: none; } }
 
 .s-sys1 .comp { left: 0; top: 54px; }
-.s-sys1 .comp .scr > img { object-position: 50% 0; }
+.s-sys1 .comp .roll { top: 36.6px; }   /* under the 52 px bar at 1010 / 1440 */
+.s-sys1 .phone .roll { top: 33px; }   /* under the 48 px bar at 268 / 390 */
+/* the samples page reads down: one draw, the four samples, then every result */
+.s-sys1.in-view .comp .roll { animation: sys1-read 9s cubic-bezier(0.45, 0, 0.2, 1) 1.7s both; }
+.s-sys1.in-view .phone .roll { animation: sys1-pread 9.5s cubic-bezier(0.45, 0, 0.2, 1) 2.3s both; }
+@keyframes sys1-read { from { transform: none; } to { transform: translateY(-430px); } }
+@keyframes sys1-pread { from { transform: none; } to { transform: translateY(-440px); } }
 .s-sys1 .phone { right: -40px; bottom: 6px; }
 /* the draw, as an engraving that develops into its photograph */
 .s-sys1 .lens { position: absolute; left: 36px; bottom: 26px; width: 280px; height: 280px; border-radius: 50%; overflow: hidden; z-index: 4;
   background: #fff; box-shadow: 0 0 0 8px var(--cream), 0 0 0 9.5px rgba(28, 49, 24, 0.16), 0 40px 60px -30px rgba(20, 32, 18, 0.6); }
 .s-sys1 .lens .dev > img { object-position: 50% 50%; }
+/* the tag on the draw */
+.s-sys1 .tag { position: absolute; left: 250px; bottom: 52px; z-index: 5; display: flex; align-items: center; gap: 14px; padding: 13px 24px 13px 13px; border-radius: 999px; white-space: nowrap; }
+.s-sys1 .tag .sym { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--forest); }
+.s-sys1 .tag .sym svg { width: 18px; height: 18px; }
+.s-sys1 .tag b { font-family: var(--serif); font-weight: 400; font-size: 29px; letter-spacing: -0.02em; color: var(--ink); }
 
 /* ── 13-sys-assessment.html ── */
 .s-sys2 .comp { left: 0; top: 54px; }
@@ -610,6 +629,9 @@ deck-stage > section[data-deck-active] { z-index: 2; transition: opacity 0.55s v
   pointer-events: none; opacity: 0; z-index: 2; }
 .s-sys2 .scr.is-live iframe { opacity: 1; }
 @media print { .s-sys2 .scr iframe { display: none !important; } }
+/* the phone reads down to the same place, in step with the computer's glide */
+.s-sys2 .phone .roll { transition: none; }
+.s-sys2.gliding .phone .roll { transform: translateY(-596px); transition: transform 5.4s cubic-bezier(0.45, 0, 0.55, 1) 0.15s; }
 .s-sys2 .note { position: absolute; left: 0; bottom: -6px; font-size: 21px; color: var(--quiet); z-index: 3; }
 
 /* ── 14-sys-plan.html ── */
@@ -697,23 +719,28 @@ deck-stage > section[data-deck-active] { z-index: 2; transition: opacity 0.55s v
    message arrives. Demo-mode pictures: a sample member and a placeholder NP. */
 .s-sys5 .comp { left: 0; top: 54px; }
 .s-sys5 .phone { right: -40px; bottom: 6px; }
-/* One story, one move at a time: a new message arrives (2.2 s), it opens on
-   the computer (3.7 s) and then on the phone (4.3 s), and the screens rest. */
+/* One story, one move at a time: a new message arrives on both screens
+   (1 s), it opens on the computer (2.5 s) and then on the phone (3.1 s). */
 .s-sys5 .scr > img.b { opacity: 0; }
-.s-sys5.in-view .comp .scr > img.b { animation: sys5-open 1s var(--ease) 3.7s both; }
-.s-sys5.in-view .phone .scr > img.b { animation: sys5-open 1s var(--ease) 4.3s both; }
+.s-sys5.in-view .comp .scr > img.b { animation: sys5-open 1s var(--ease) 2.5s both; }
+.s-sys5.in-view .phone .scr > img.b { animation: sys5-open 1s var(--ease) 3.1s both; }
 @keyframes sys5-open { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 /* the notification, top right of the computer's screen */
 .s-sys5 .toast { position: absolute; left: 474px; top: 92px; width: 520px; z-index: 6; border-radius: 18px; overflow: hidden;
   box-shadow: 0 0 0 1px rgba(28, 49, 24, 0.1), 0 30px 50px -24px rgba(20, 32, 18, 0.5); opacity: 0; }
 .s-sys5 .toast img { display: block; width: 100%; height: auto; }
-.s-sys5.in-view .toast { animation: sys5-toast 2.1s var(--ease) 2.2s both; }
+.s-sys5.in-view .toast { animation: sys5-toast 2.1s var(--ease) 1s both; }
+/* the same message as a banner on the phone */
+.s-sys5 .banner { position: absolute; left: 9px; right: 9px; top: 44px; z-index: 7; border-radius: 13px; overflow: hidden; opacity: 0;
+  box-shadow: 0 0 0 1px rgba(28, 49, 24, 0.1), 0 16px 26px -14px rgba(20, 32, 18, 0.55); }
+.s-sys5 .banner img { display: block; width: 100%; height: auto; }
+.s-sys5.in-view .banner { animation: sys5-toast 2.1s var(--ease) 1.2s both; }
 @keyframes sys5-toast {
   0% { opacity: 0; transform: translateY(-16px) scale(0.98); }
   30%, 72% { opacity: 1; transform: none; }
   100% { opacity: 0; transform: translateY(-6px) scale(0.98); }
 }
-@media print { .s-sys5 .scr > img.b { opacity: 1 !important; } .s-sys5 .toast { display: none !important; } }
+@media print { .s-sys5 .scr > img.b { opacity: 1 !important; } .s-sys5 :is(.toast, .banner) { display: none !important; } }
 
 /* ── 17-wait-time.html ── */
 .s-wait .horizon { --h: 760px; --hp: 50% 92%; }
@@ -1165,14 +1192,14 @@ deck-stage > section[data-deck-active] { z-index: 2; transition: opacity 0.55s v
 </section>
 
 <!-- 09-team.html -->
-<section class="s-team" data-label="Care team" data-speaker-notes="Introduce the NPs. Members are assigned a primary NP but can see others.">
+<section class="s-team" data-label="Care team" data-speaker-notes="Introduce the NPs. Members are assigned a primary NP but can see others. Cheryl, our care coordinator, handles onboarding and care navigation.">
   <div class="lay">
     <div class="head">
       <div>
         <div class="over rv" style="--d:.1s">Your care team</div>
         <h2 class="h2 rv" style="--d:.2s">Meet the <span class="ringed"><em>team</em><svg class="ring" viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M108 9C62 6 12 20 7 50c-5 30 46 44 104 42 57-2 86-22 82-46-4-25-46-38-98-36"/></svg></span>.</h2>
       </div>
-      <div class="count rv" style="--d:.3s">4 nurse practitioners (and growing)</div>
+      <div class="count rv" style="--d:.3s">3 nurse practitioners and a care coordinator</div>
     </div>
 
     <div class="grid">
@@ -1189,23 +1216,23 @@ deck-stage > section[data-deck-active] { z-index: 2; transition: opacity 0.55s v
         <p class="bio">NP Deol is the Clinical Director at Optimal Clinic, a professor at Seneca and adjunct lecturer at the University of Toronto, and a provider in our Longevity Membership Core program.</p>
       </article>
       <article class="np rv" style="--d:.64s">
-        <div class="pic face santos"><img src="assets/team/santos.webp" alt="NP Santos"></div>
-        <div class="name">NP Santos, MN, PHC-NP</div>
-        <div class="role"><span class="cred">PHC-Nurse Practitioner</span><span class="where">Barrie</span></div>
-        <p class="bio">Brings decades of healthcare experience across outpatient and inpatient settings. Her practice is in Barrie.</p>
-      </article>
-      <article class="np rv" style="--d:.76s">
         <div class="pic face"><img src="assets/team/xu.webp" alt="NP Xu"></div>
         <div class="name">NP Xu, MN, PHC-NP</div>
         <div class="role"><span class="cred">PHC-Nurse Practitioner</span><span class="where">Virtual</span></div>
         <p class="bio">Brings a wide range of clinical experience in geriatrics and primary care. She provides virtual care to members.</p>
+      </article>
+      <article class="np rv" style="--d:.76s">
+        <div class="pic face"><img src="assets/team/cheryl.webp" alt="Cheryl Cairns"></div>
+        <div class="name">Cheryl Cairns</div>
+        <div class="role"><span class="cred">Care Coordinator</span><span class="where">Barrie</span></div>
+        <p class="bio">Cheryl is an Optimal Health Care Coordinator and the first person most members get to know. She handles onboarding, care navigation, and supports women's hormone health programming.</p>
       </article>
     </div>
   </div>
 </section>
 
 <!-- 12-sys-testing.html -->
-<section class="sys s-sys1" data-hook="sys1" data-label="System · Comprehensive testing" data-speaker-notes="Step 1: one comprehensive annual panel to start; afterwards labs and imaging are ordered as needed.">
+<section class="sys s-sys1" data-hook="sys1" data-label="System · Comprehensive testing" data-speaker-notes="Step 1: one comprehensive annual panel to start; afterwards labs and imaging are ordered as needed. Blood is drawn on site (on-site phlebotomy).">
   <div class="ground"><img class="ink" src="assets/ink/meadow.webp" alt=""></div>
   <div class="col">
     <div class="over rv" style="--d:.05s">Step 1 of 5</div>
@@ -1220,14 +1247,21 @@ deck-stage > section[data-deck-active] { z-index: 2; transition: opacity 0.55s v
     </ol>
   </div>
   <div class="stage">
-    <div class="comp rv rv-glass" style="--d:.2s"><div class="scr"><img src="assets/sys/ale-testing.webp" alt="A sample member's results page on a computer: three blood tubes and a urine cup, one draw and four samples"></div></div>
-    <div class="phone rv rv-glass" style="--d:.45s"><div class="scr"><img src="assets/sys/ale-testing-phone.webp" alt="The same results page on a phone"></div></div>
+    <div class="comp rv rv-glass" style="--d:.2s"><div class="scr page">
+      <div class="roll"><img src="assets/sys/ale-testing-tall.webp" alt="A sample member's results page on a computer: three blood tubes and a urine cup, one draw and four samples, then every result"></div>
+      <img class="bar" src="assets/sys/ale-testing-bar.webp" alt="">
+    </div></div>
+    <div class="phone rv rv-glass" style="--d:.45s"><div class="scr page">
+      <div class="roll"><img src="assets/sys/ale-testing-phone-tall.webp" alt="The same results page on a phone"></div>
+      <img class="bar" src="assets/sys/ale-testing-phone-bar.webp" alt="">
+    </div></div>
     <div class="lens rv rv-pic" style="--d:.8s">
       <div class="dev" style="--dd:2.2s;--dt:2.6s">
         <img class="dev-ink" src="assets/sys/draw-elbow.webp" alt="">
         <img class="dev-photo" src="assets/sys/draw-elbow-photo.webp" alt="">
       </div>
     </div>
+    <div class="tag glass rv rv-glass" style="--d:1.5s"><span class="sym"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c3.3 4.6 6.2 8.1 6.2 11.6a6.2 6.2 0 0 1-12.4 0c0-3.5 2.9-7 6.2-11.6z" fill="#fffcf7"/></svg></span><b>On-site phlebotomy</b></div>
   </div>
 </section>
 
@@ -1251,7 +1285,7 @@ deck-stage > section[data-deck-active] { z-index: 2; transition: opacity 0.55s v
       <img src="assets/sys/ale-live.webp" alt="A sample member's results page: 39 markers pinned on a terraced 3-D target">
       <iframe title="A sample member's results page" tabindex="-1" aria-hidden="true" data-src="assets/live/ale-sample.html?hero=iso"></iframe>
     </div></div>
-    <div class="phone rv rv-glass" style="--d:.45s"><div class="scr"><img src="assets/sys/ale-live-phone.webp" alt="The same results page on a phone"></div></div>
+    <div class="phone rv rv-glass" style="--d:.45s"><div class="scr page"><div class="roll"><img src="assets/sys/ale-live-phone-tall.webp" alt="The same results page on a phone: the terrace, then the six markers to work on"></div></div></div>
   </div>
   <script>
   /* Step 2's screen is the live sample dashboard (synthetic patient). It loads
@@ -1280,17 +1314,19 @@ deck-stage > section[data-deck-active] { z-index: 2; transition: opacity 0.55s v
     let visits = 0;
     const hooks = {
       enter() {
-        if (!ready) return;
+        sec.classList.remove('gliding');
+        if (!ready) { timer = setTimeout(() => sec.classList.add('gliding'), 2600); return; }
         cancelAnimationFrame(raf); clearTimeout(timer);
         const d = doc(), w = win();
         w.scrollTo(0, 0);
         // First visit: the device rises, the terrace tilts in and settles, then
         // one glide. Later visits: the terrace is already up, so a shorter hold.
-        const hold = visits++ ? 2200 : 6200;   // first time, let its HDL card settle before the glide
+        const hold = visits++ ? 1400 : 2600;   // just long enough to take in the terrace
         const target = d.getElementById('attention');
         const bar = d.querySelector('.srail');
         const to = Math.max(0, target.getBoundingClientRect().top + w.scrollY - (bar ? bar.offsetHeight : 52) - 24);
         timer = setTimeout(() => {
+          sec.classList.add('gliding');
           const t0 = performance.now(), dur = 5200;
           const step = (now) => {
             const p = Math.min(1, (now - t0) / dur);
@@ -1302,6 +1338,7 @@ deck-stage > section[data-deck-active] { z-index: 2; transition: opacity 0.55s v
       },
       leave() {
         cancelAnimationFrame(raf); clearTimeout(timer);
+        sec.classList.remove('gliding');
         if (ready) { try { win().scrollTo(0, 0); } catch (e) {} }
       },
     };
@@ -1407,6 +1444,7 @@ deck-stage > section[data-deck-active] { z-index: 2; transition: opacity 0.55s v
     <div class="phone rv rv-glass" style="--d:.45s"><div class="scr">
       <img class="a" src="assets/sys/portal-home-phone.webp" alt="The member portal's home page on a phone">
       <img class="b" src="assets/sys/portal-thread-phone.webp" alt="">
+      <div class="banner"><img src="assets/sys/portal-msg.webp" alt=""></div>
     </div></div>
     <div class="toast"><img src="assets/sys/portal-msg.webp" alt="A new message from the care team"></div>
   </div>
@@ -1846,7 +1884,7 @@ deck-stage > section[data-deck-active] { z-index: 2; transition: opacity 0.55s v
       list.appendChild(pip);
       list.classList.add('has-pip');
     }
-    const y = (i) => lis[i].offsetTop + (lis[i].offsetHeight - 12) / 2;
+    const y = (i) => lis[i].offsetTop + (lis[i].offsetHeight - 14) / 2;
     const from = prev && prev !== s ? stepOf(prev) : -1;
     pip.style.transition = 'none';
     pip.style.transform = 'translateY(' + y(from >= 0 ? from : on) + 'px)';

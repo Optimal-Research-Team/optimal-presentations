@@ -240,7 +240,7 @@ deck-stage > section[data-deck-active] { z-index: 2; transition: opacity 0.55s v
 .sys.cont .stage :is(.comp, .phone).rv, .sys.cont .steps.rv { animation: none !important; opacity: 1; transform: none; filter: none; }
 /* the steps list: one marker that travels from the last step to this one */
 .sys .steps { position: relative; }
-.sys .steps .pip { position: absolute; left: 4px; top: 0; width: 12px; height: 12px; border-radius: 50%; pointer-events: none;
+.sys .steps .pip { position: absolute; left: 4px; top: 0; width: 14px; height: 14px; border-radius: 50%; pointer-events: none;
   background: var(--forest); box-shadow: 0 0 0 7px rgba(44, 78, 37, 0.16); transition: transform 0.8s var(--ease) 0.2s; }
 .sys .steps.has-pip li.on i { visibility: hidden; }
 
