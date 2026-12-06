@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<meta name="version" content="optimal-presentations v2.6.1">
+<meta name="version" content="optimal-presentations v2.7.0">
 <meta name="theme-color" content="#FFFCF7">
 <title>Presentations — Optimal Clinic, Barrie</title>
 <link rel="icon" href="assets/logos/symbol-green-nobg.png">
@@ -15,21 +15,27 @@
   /* Optimal brand tokens (optimal-design-system/colors_and_type.css). The page is
      built like the decks' own slides: cream canvas, Castoro display, Public Sans
      labels, hairlines, and one forest panel — the same pairing as the decks'
-     closing "Questions?" slide. */
+     closing "Questions?" slide.
+
+     v2.7: an index. Each program's name sits once in the left margin, its visits
+     to the right; the date each deck last changed lines up in one column. Sizes
+     follow the window's height as well as its width, so nine or ten visits stay
+     on one screen in a laptop browser window. */
   :root {
     --cream-50: #FFFCF7;
     --forest-900: #1A500F;
     --forest-700: #2C4E25;
-    --forest-grad-end: #1C3118;
     --sage-100: #DDE7D2;
     --ink: #040504;
     --ink-2: #252525;
-    --muted: #75726B;
-    --hair: rgba(44,78,37,.16);
-    --tint: rgba(44,78,37,.055);
-    --hl: rgba(44,78,37,.075);
+    --muted: #6F6C65;
+    --hair: rgba(44,78,37,.22);
+    --hair-2: rgba(44,78,37,.11);
+    --hl: rgba(44,78,37,.07);
     --ease: cubic-bezier(.2,.7,.2,1);
     --gutter: clamp(16px, 3.6vw, 56px);
+    --label-w: clamp(144px, 12vw, 180px);
+    --row-py: clamp(3px, calc(2.6vh - 17px), 13px);
   }
   *, *::before, *::after { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; background: var(--cream-50); }
@@ -41,13 +47,15 @@
     font-feature-settings: "kern", "liga", "tnum";
     -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
   }
-  .frame { width: min(1400px, 100%); margin: 0 auto; padding: 0 var(--gutter); }
+  .frame { width: min(1480px, 100%); margin: 0 auto; padding: 0 var(--gutter); }
 
   /* ── Top bar ── */
-  .bar { border-bottom: 1px solid var(--hair); }
-  .bar .frame { height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .bar { border-bottom: 1px solid var(--hair-2); }
+  .bar .frame { height: clamp(50px, 7vh, 68px); display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .brand { display: flex; align-items: center; gap: 16px; min-width: 0; }
   .logo { display: block; height: 26px; width: auto; }
-  .today { font-size: 12px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+  .where { padding-left: 16px; border-left: 1px solid var(--hair); font-size: 14px; font-weight: 600; line-height: 20px; color: var(--forest-700); white-space: nowrap; }
+  .today { font-size: 14px; font-weight: 500; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
   .bar-right { display: flex; align-items: center; gap: clamp(16px, 2.4vw, 32px); }
   .to-talks { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 14px; font-weight: 600; color: var(--forest-700); text-decoration: none; white-space: nowrap; }
   .to-talks svg { width: 16px; height: 16px; transition: transform .25s var(--ease); }
@@ -58,85 +66,69 @@
   main.leaving { opacity: 0; transform: translateY(-6px); }
 
   .layout {
-    display: grid; grid-template-columns: minmax(0, 1fr) clamp(400px, 36vw, 540px);
-    gap: clamp(40px, 5vw, 88px); align-items: start;
-    padding-top: clamp(28px, 4vw, 56px); padding-bottom: clamp(24px, 3vw, 44px);
+    display: grid; grid-template-columns: minmax(0, 1fr) clamp(380px, min(36vw, 62vh), 520px);
+    gap: clamp(40px, 5vw, 72px); align-items: start;
+    padding-top: clamp(14px, calc(5vh - 20px), 52px); padding-bottom: clamp(10px, calc(4vh - 18px), 44px);
   }
 
-  /* ── Heading ── */
-  .eyebrow { font-size: 13px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--forest-900); }
+  /* ── Heading, with the date column's one caption ── */
+  .pick-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
   h1 {
-    margin: 14px 0 0; font-family: Castoro, serif; font-weight: 400;
-    font-size: clamp(40px, 4.6vw, 68px); line-height: 1; letter-spacing: -.035em; color: var(--ink);
+    margin: 0; font-family: Castoro, serif; font-weight: 400;
+    font-size: clamp(36px, min(4vw, 5.4vh), 64px); line-height: 1; letter-spacing: -.035em; color: var(--ink);
   }
   h1 em { font-style: italic; color: var(--forest-700); }
+  .col-upd { margin: 0 34px 3px 0; font-size: 13px; line-height: 1.3; color: var(--muted); white-space: nowrap; }
 
-  /* ── The list: big rows, hairlines, no boxes ── */
-  .group { margin-top: clamp(26px, 3vw, 40px); }
-  .group + .group { margin-top: clamp(22px, 2.4vw, 32px); }
+  /* ── The index: program in the margin, visits beside it, hairlines, no boxes ── */
+  .index { margin-top: clamp(10px, calc(3vh - 12px), 30px); border-bottom: 1px solid var(--hair); }
+  .group { display: grid; grid-template-columns: var(--label-w) minmax(0, 1fr); border-top: 1px solid var(--hair); padding: clamp(0px, calc(1vh - 6px), 7px) 0; }
   .group h2 {
-    margin: 0 0 6px; display: flex; align-items: center; gap: 14px;
-    font-size: 12px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--muted);
+    margin: 0; padding: calc(var(--row-py) + .36em) 22px 0 0;
+    font-size: 13.5px; line-height: 1.32; font-weight: 600; letter-spacing: 0; color: var(--forest-700); text-wrap: balance;
   }
-  .group h2::after { content: ""; flex: 1; height: 1px; background: var(--hair); }
-  .rows { list-style: none; margin: 0; padding: 0; }
-  .rows li + li { border-top: 1px solid var(--hair); }
+  .rows { list-style: none; margin: 0; padding: 0; min-width: 0; }
+  .rows li + li { border-top: 1px solid var(--hair-2); }
 
   .row {
-    position: relative; display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; align-items: center; gap: 0 12px;
-    padding: 14px 18px 14px 14px; margin: 0 -14px;
-    border-radius: 14px; color: inherit; text-decoration: none;
-    transition: background .22s var(--ease);
+    position: relative; display: grid; align-items: center; column-gap: 12px;
+    grid-template-columns: 40px minmax(0, 1fr) auto 22px; grid-template-areas: "num txt upd arrow";
+    padding: var(--row-py) 12px var(--row-py) 14px; margin: 0 -12px 0 -14px;
+    border-radius: 12px; color: inherit; text-decoration: none;
+    transition: background-color .2s var(--ease);
     -webkit-tap-highlight-color: transparent;
   }
-  .num { font-family: Castoro, serif; font-size: 22px; color: var(--muted); font-variant-numeric: tabular-nums; transition: color .22s var(--ease); }
+  .num { grid-area: num; font-family: Castoro, serif; font-size: 19px; color: var(--muted); font-variant-numeric: tabular-nums; transition: color .2s var(--ease); }
+  .txt { grid-area: txt; display: block; min-width: 0; }
   .name {
     display: block; font-family: Castoro, serif; font-weight: 400;
-    font-size: clamp(25px, 2.25vw, 34px); line-height: 1.08; letter-spacing: -.022em; color: var(--ink);
+    font-size: clamp(23px, min(2vw, calc(1.5vh + 12px)), 30px); line-height: 1.08; letter-spacing: -.022em; color: var(--ink);
   }
-  .name em { font-style: italic; color: var(--forest-700); }
-  .meta { display: block; margin-top: 5px; font-size: 15px; line-height: 1.4; color: var(--muted); }
-  /* When the deck last changed (tools/stamp_updated.py). Fresh = the last 14 days. */
-  .upd { display: inline-flex; align-items: center; gap: 7px; margin-left: 9px; white-space: nowrap; font-size: .9em; color: var(--muted); font-variant-numeric: tabular-nums; }
-  .upd::before { content: ""; width: 3px; height: 3px; border-radius: 50%; background: currentColor; opacity: .55; }
-  .upd.fresh::before { width: 6px; height: 6px; margin: 0 1px; background: #7FA874; opacity: 1; box-shadow: 0 0 0 3px rgba(127,168,116,.2); }
-  .pv-upd { display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 13px; color: rgba(255,252,247,.62); font-variant-numeric: tabular-nums; }
-  .pv-upd.fresh { color: var(--sage-100); }
-  .pv-upd.fresh::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #A4C29D; box-shadow: 0 0 0 3px rgba(164,194,157,.22); }
-  .arrow { width: 22px; height: 22px; color: var(--forest-700); opacity: 0; transform: translateX(-8px); transition: opacity .25s var(--ease), transform .3s var(--ease); }
-  .mthumb { display: none; }
+  .name em { font-style: italic; color: var(--forest-700); transition: color .2s var(--ease); }
+  .meta { display: block; margin-top: 2px; font-size: clamp(13.5px, calc(.35vh + 11px), 15px); line-height: 1.4; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  /* When the deck last changed (tools/stamp_updated.py). A date from the last 14 days is set in forest ink. */
+  .upd { grid-area: upd; align-self: end; display: block; text-align: right; white-space: nowrap; font-size: 13px; line-height: 1.5; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .upd.fresh { color: var(--forest-700); font-weight: 500; }
+  /* "Updated" is said once, above the column; each row keeps the word for screen readers. */
+  .upd-w { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .arrow { grid-area: arrow; width: 20px; height: 20px; color: var(--forest-700); opacity: 0; transform: translateX(-6px); transition: opacity .2s var(--ease), transform .26s var(--ease); }
+  .mthumb { display: none; transition: transform .45s var(--ease), box-shadow .3s var(--ease); }
 
-  /* ── Highlight: a forest bar draws in on the left, the row takes a sage wash,
-        the title steps right and the arrow slides in. One curve, no bounce. ── */
-  .row::before {
-    content: ""; position: absolute; left: 0; top: 12px; bottom: 12px; width: 3px; border-radius: 3px;
-    background: var(--forest-700); transform: scaleY(0); transform-origin: center;
-    transition: transform .32s var(--ease);
-  }
-  .txt { display: block; min-width: 0; transition: transform .32s var(--ease); }
-  .name em { transition: color .22s var(--ease); }
-  .mthumb { transition: transform .45s var(--ease), box-shadow .3s var(--ease); }
-
-  /* Mouse-over (and keyboard focus) on any screen that can hover */
+  /* ── The marked row: a sage wash and the arrow. One curve, nothing moves but the arrow. ── */
   @media (hover: hover) {
     .row:hover { background: var(--hl); }
-    .row:hover::before { transform: scaleY(1); }
-    .row:hover .txt { transform: translateX(6px); }
     .row:hover .num, .row:hover .name em { color: var(--forest-900); }
     .row:hover .arrow { opacity: 1; transform: none; }
     .row:hover .mthumb { transform: scale(1.04); box-shadow: 0 0 0 1px var(--hair), 0 10px 24px -10px rgba(28,49,24,.45); }
   }
-  /* The selected row (it drives the preview panel) keeps the same highlight,
-     so the panel always matches a visibly marked row. */
+  /* The selected row (it drives the preview panel) keeps the same mark, so the
+     panel always matches a visibly marked row. */
   @media (min-width: 961px) {
     .row.is-selected { background: var(--hl); }
-    .row.is-selected::before { transform: scaleY(1); }
-    .row.is-selected .txt { transform: translateX(6px); }
     .row.is-selected .num, .row.is-selected .name em { color: var(--forest-900); }
     .row.is-selected .arrow { opacity: 1; transform: none; }
   }
   .row:focus-visible { background: var(--hl); outline: none; box-shadow: inset 0 0 0 2px rgba(44,78,37,.35); }
-  .row:focus-visible::before { transform: scaleY(1); }
   .row:focus-visible .num { color: var(--forest-900); }
   .row:focus-visible .arrow { opacity: 1; transform: none; }
   .row:active { background: rgba(44,78,37,.12); }
@@ -144,7 +136,7 @@
   /* ── Preview panel: the selected deck, big ── */
   .preview {
     position: sticky; top: 24px;
-    border-radius: 22px; padding: clamp(18px, 1.6vw, 26px);
+    border-radius: 22px; padding: clamp(16px, 1.5vw, 24px);
     /* Deeper than the slides' own #2C4E25→#1C3118, so a green title slide still
        reads as a lit surface sitting in the panel. */
     background:
@@ -164,19 +156,22 @@
   .pv-script[hidden], .pv-hint[hidden] { display: none; }
   .pv-open, .pv-script { white-space: nowrap; }
   .pv-script svg { width: 17px; height: 17px; }
-  .pv-body { padding: clamp(18px, 1.8vw, 26px) 4px 2px; }
-  .pv-ctx { font-size: 12px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: rgba(255,252,247,.6); }
-  .pv-name { margin: 10px 0 0; font-family: Castoro, serif; font-weight: 400; font-size: clamp(30px, 2.6vw, 40px); line-height: 1.04; letter-spacing: -.025em; color: var(--cream-50); }
+  .pv-body { padding: clamp(14px, 2.2vh, 24px) 4px 2px; }
+  .pv-ctx { font-size: 13.5px; line-height: 1.3; font-weight: 600; color: rgba(255,252,247,.68); }
+  .pv-name { margin: 8px 0 0; font-family: Castoro, serif; font-weight: 400; font-size: clamp(28px, min(2.6vw, 4.3vh), 40px); line-height: 1.04; letter-spacing: -.025em; color: var(--cream-50); }
   .pv-name em { font-style: italic; color: var(--sage-100); }
-  .pv-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: clamp(16px, 1.8vw, 24px) 0 0; padding-top: 16px; border-top: 1px solid rgba(255,252,247,.2); }
+  .pv-upd { display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 13px; color: rgba(255,252,247,.62); font-variant-numeric: tabular-nums; }
+  .pv-upd.fresh { color: var(--sage-100); }
+  .pv-upd.fresh::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #A4C29D; box-shadow: 0 0 0 3px rgba(164,194,157,.22); }
+  .pv-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: clamp(12px, 2vh, 22px) 0 0; padding-top: clamp(12px, 1.7vh, 16px); border-top: 1px solid rgba(255,252,247,.2); }
   .pv-facts div { min-width: 0; }
-  .pv-facts dt { font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: rgba(255,252,247,.55); }
-  .pv-facts dd { margin: 6px 0 0; font-family: Castoro, serif; font-size: 17px; line-height: 1.25; color: var(--cream-50); }
-  .pv-actions { display: flex; align-items: center; gap: 16px; margin-top: clamp(18px, 2vw, 26px); }
+  .pv-facts dt { font-size: 12.5px; line-height: 1.3; font-weight: 600; color: rgba(255,252,247,.6); }
+  .pv-facts dd { margin: 5px 0 0; font-family: Castoro, serif; font-size: clamp(16px, 1.9vh, 17px); line-height: 1.25; color: var(--cream-50); }
+  .pv-actions { display: flex; align-items: center; gap: 16px; margin-top: clamp(14px, 2.2vh, 24px); }
   .pv-open {
     display: inline-flex; align-items: center; gap: 10px;
     font-size: 16px; font-weight: 600; letter-spacing: .01em; color: var(--forest-700); text-decoration: none;
-    background: var(--cream-50); border-radius: 999px; padding: 14px 24px;
+    background: var(--cream-50); border-radius: 999px; padding: clamp(11px, 1.55vh, 14px) 24px;
     transition: transform .18s var(--ease), background .2s;
   }
   .pv-open:hover { background: #fff; transform: translateY(-1px); }
@@ -186,73 +181,59 @@
   kbd { font: 600 12px/1 'Public Sans', system-ui, sans-serif; padding: 3px 6px; border-radius: 5px; border: 1px solid currentColor; opacity: .9; }
 
   /* ── Footer ── */
-  .foot { border-top: 1px solid var(--hair); }
-  .foot .frame { min-height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 8px 32px; flex-wrap: wrap; padding-top: 12px; padding-bottom: 12px; font-size: 14px; color: var(--muted); }
+  .foot { border-top: 1px solid var(--hair-2); }
+  .foot .frame { min-height: clamp(38px, 5.6vh, 56px); display: flex; align-items: center; justify-content: space-between; gap: 6px 32px; flex-wrap: wrap; padding-top: 8px; padding-bottom: 8px; font-size: 13.5px; color: var(--muted); }
   .foot kbd { color: var(--ink-2); border-color: rgba(44,78,37,.3); }
 
   /* ── Entrance: staggered rise, one curve, no bounce ── */
-  .rv { animation: rise .62s var(--ease) both; animation-delay: calc(.06s + var(--i, 0) * .05s); }
-  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  .rv { animation: rise .62s var(--ease) both; animation-delay: calc(.06s + var(--i, 0) * .04s); }
+  @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 
-  /* Laptops and 1080p TVs: tighten the rhythm so all eight visits and four sections sit above the fold. */
-  @media (max-height: 1100px) and (min-width: 961px) {
-    .layout { padding-top: 24px; padding-bottom: 18px; }
-    h1 { font-size: clamp(40px, 3.6vw, 56px); margin-top: 10px; }
-    .group { margin-top: 18px; }
-    .group + .group { margin-top: 14px; }
-    .group h2 { margin-bottom: 2px; }
-    .row { padding-top: 7px; padding-bottom: 7px; }
-    .name { font-size: clamp(24px, 1.85vw, 29px); }
-    .meta { margin-top: 2px; font-size: 14px; }
-    .preview { padding: 20px; }
-    .pv-body { padding-top: 18px; }
-    .pv-facts { margin-top: 16px; padding-top: 14px; }
-    .pv-actions { margin-top: 18px; }
+  /* Narrow windows: no room for the margin, so each program's name sits above its visits. */
+  @media (max-width: 1239px) {
+    .group { display: block; padding: 0 0 clamp(0px, calc(.8vh - 4px), 8px); }
+    .group h2 { padding: clamp(5px, calc(1.6vh - 5px), 14px) 0 0; }
+    .name { line-height: 1.04; }
+    .meta { margin-top: 1px; }
   }
-  @media (max-height: 840px) and (min-width: 961px) {
-    .bar .frame { height: 56px; }
-    .layout { padding-top: 18px; padding-bottom: 14px; }
-    .eyebrow { font-size: 12px; }
-    h1 { font-size: 42px; }
-    .group { margin-top: 12px; }
-    .group + .group { margin-top: 7px; }
-    .row { padding-top: 4px; padding-bottom: 4px; }
-    .name { font-size: 25px; }
-    .meta { font-size: 13.5px; }
-    .pv-name { font-size: 30px; }
-    .pv-facts dd { font-size: 16px; }
-    .pv-open { padding: 12px 20px; font-size: 15px; }
-    .foot .frame { min-height: 44px; padding-top: 6px; padding-bottom: 6px; }
-  }
-  /* Tablet and phone: no preview panel; each row carries its own thumbnail. */
+  /* Tablet and phone: no preview panel; each row carries its own thumbnail and says "Updated" itself. */
   @media (max-width: 960px) {
     .layout { grid-template-columns: 1fr; }
-    .preview { display: none; }
-    .row { grid-template-columns: 128px minmax(0, 1fr) auto; gap: 0 18px; padding: 12px 14px 12px 12px; margin: 0 -12px; }
+    .preview, .col-upd { display: none; }
+    .row { grid-template-columns: 128px minmax(0, 1fr) 22px; grid-template-areas: "thumb txt arrow" "thumb upd arrow"; column-gap: 18px; padding: 12px 14px 12px 12px; margin: 0 -12px; }
     .num { display: none; }
-    .mthumb { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; box-shadow: 0 0 0 1px var(--hair), 0 6px 16px -8px rgba(28,49,24,.35); }
+    .mthumb { grid-area: thumb; display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; box-shadow: 0 0 0 1px var(--hair), 0 6px 16px -8px rgba(28,49,24,.35); }
+    .txt { align-self: end; }
+    .name { font-size: 25px; }
+    .meta { white-space: normal; font-size: 15px; }
+    .upd { align-self: start; justify-self: start; margin-top: 3px; text-align: left; }
+    .upd-w { position: static; width: auto; height: auto; clip-path: none; }
     .arrow { opacity: 1; transform: none; }
+    .where { display: none; }
     .foot .keys { display: none; }
   }
   @media (max-width: 520px) {
     .bar .frame { height: 60px; }
     .logo { height: 22px; }
     .today { display: none; }
-    .row { grid-template-columns: 96px minmax(0, 1fr); gap: 0 14px; }
+    .row { grid-template-columns: 96px minmax(0, 1fr); grid-template-areas: "thumb txt" "thumb upd"; column-gap: 14px; }
     .arrow { display: none; }
     .name { font-size: 23px; }
     .meta { font-size: 13.5px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .rv { animation: none !important; }
-    main, .pv-media img, .arrow, .pv-open, .row::before, .txt, .mthumb { transition: none !important; }
+    main, .pv-media img, .arrow, .pv-open, .mthumb, .row { transition: none !important; }
   }
 </style>
 </head>
 <body>
 <header class="bar rv" style="--i:0">
   <div class="frame">
-    <img class="logo" src="assets/logos/OptimalLogo-Green.png" alt="Optimal" width="85" height="26">
+    <div class="brand">
+      <img class="logo" src="assets/logos/OptimalLogo-Green.png" alt="Optimal" width="85" height="26">
+      <span class="where">Presentations</span>
+    </div>
     <div class="bar-right">
       <a class="to-talks" href="talks/">Educational talks<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
       <div class="today" id="today">Barrie, ON</div>
@@ -263,89 +244,102 @@
 <main id="main">
   <div class="frame layout">
     <div class="pick">
-      <div class="eyebrow rv" style="--i:1">Presentations</div>
-      <h1 class="rv" style="--i:2">Which visit is <em>today</em>?</h1>
+      <div class="pick-head rv" style="--i:1">
+        <h1>Which visit is <em>today</em>?</h1>
+        <span class="col-upd" aria-hidden="true">Updated</span>
+      </div>
 
+      <div class="index">
       <section class="group" aria-labelledby="g-menopause">
-        <h2 id="g-menopause" class="rv" style="--i:3">Menopause &amp; Perimenopause Care</h2>
+        <h2 id="g-menopause" class="rv" style="--i:2">Menopause &amp; Perimenopause Care</h2>
         <ul class="rows">
-          <li class="rv" style="--i:4"><a class="row" data-key="1" href="menopause-foundation/" data-updated="2026-12-06">
+          <li class="rv" style="--i:3"><a class="row" data-key="1" href="menopause-foundation/" data-updated="2026-12-06">
             <span class="num">01</span>
             <img class="mthumb" src="assets/thumbs/menopause-foundation.webp" alt="" loading="lazy" decoding="async">
-            <span class="txt"><span class="name">Menopause <em>Foundation</em></span><span class="meta">Nurse practitioner · first consult<time class="upd" datetime="2026-12-06">Updated Dec 6</time></span></span>
+            <span class="txt"><span class="name">Menopause <em>Foundation</em></span><span class="meta">Nurse practitioner · first consult</span></span>
+            <time class="upd" datetime="2026-12-06"><span class="upd-w">Updated </span>Dec 6</time>
             <svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
           </a></li>
-          <li class="rv" style="--i:5"><a class="row" data-key="2" href="menopause-foundation/graduation-ongoing-care/" data-updated="2026-12-06">
+          <li class="rv" style="--i:4"><a class="row" data-key="2" href="menopause-foundation/graduation-ongoing-care/" data-updated="2026-12-06">
             <span class="num">02</span>
             <img class="mthumb" src="assets/thumbs/ongoing-care.webp" alt="" loading="lazy" decoding="async">
-            <span class="txt"><span class="name">Ongoing <em>Care</em></span><span class="meta">Graduation visit · end of Foundation<time class="upd" datetime="2026-12-06">Updated Dec 6</time></span></span>
+            <span class="txt"><span class="name">Ongoing <em>Care</em></span><span class="meta">Graduation visit · end of Foundation</span></span>
+            <time class="upd" datetime="2026-12-06"><span class="upd-w">Updated </span>Dec 6</time>
             <svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
           </a></li>
         </ul>
       </section>
 
       <section class="group" aria-labelledby="g-cycle">
-        <h2 id="g-cycle" class="rv" style="--i:6">Cycle &amp; Hormone Care</h2>
+        <h2 id="g-cycle" class="rv" style="--i:5">Cycle &amp; Hormone Care</h2>
         <ul class="rows">
-          <li class="rv" style="--i:7"><a class="row" data-key="3" href="cycle-hormone-care/" data-updated="2026-12-06">
+          <li class="rv" style="--i:6"><a class="row" data-key="3" href="cycle-hormone-care/" data-updated="2026-12-06">
             <span class="num">03</span>
             <img class="mthumb" src="assets/thumbs/cycle-hormone.webp" alt="" loading="lazy" decoding="async">
-            <span class="txt"><span class="name">Foundation <em>Program</em></span><span class="meta">Nurse practitioner · orientation visit<time class="upd" datetime="2026-12-06">Updated Dec 6</time></span></span>
+            <span class="txt"><span class="name">Foundation <em>Program</em></span><span class="meta">Nurse practitioner · orientation visit</span></span>
+            <time class="upd" datetime="2026-12-06"><span class="upd-w">Updated </span>Dec 6</time>
             <svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
           </a></li>
         </ul>
       </section>
 
       <section class="group" aria-labelledby="g-longevity">
-        <h2 id="g-longevity" class="rv" style="--i:8">Longevity Membership · Core</h2>
+        <h2 id="g-longevity" class="rv" style="--i:7">Longevity Membership · Core</h2>
         <ul class="rows">
-          <li class="rv" style="--i:9"><a class="row" data-key="4" href="longevity/tour/" data-updated="2026-12-06">
+          <li class="rv" style="--i:8"><a class="row" data-key="4" href="longevity/tour/" data-updated="2026-12-06">
             <span class="num">04</span>
             <img class="mthumb" src="assets/thumbs/walk-in.webp" alt="" loading="lazy" decoding="async">
-            <span class="txt"><span class="name">Tour <em>only</em></span><span class="meta">Walk-in · care coordinator · about 15 min<time class="upd" datetime="2026-12-06">Updated Dec 6</time></span></span>
+            <span class="txt"><span class="name">Tour <em>only</em></span><span class="meta">Walk-in · care coordinator · about 15 min</span></span>
+            <time class="upd" datetime="2026-12-06"><span class="upd-w">Updated </span>Dec 6</time>
             <svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
           </a></li>
-          <li class="rv" style="--i:10"><a class="row" data-key="5" href="longevity/intro/" data-updated="2026-12-06">
+          <li class="rv" style="--i:9"><a class="row" data-key="5" href="longevity/intro/" data-updated="2026-12-06">
             <span class="num">05</span>
             <img class="mthumb" src="assets/thumbs/intro-only.webp" alt="" loading="lazy" decoding="async">
-            <span class="txt"><span class="name">Intro <em>only</em></span><span class="meta">15–25 min · intake booked for later<time class="upd" datetime="2026-12-06">Updated Dec 6</time></span></span>
+            <span class="txt"><span class="name">Intro <em>only</em></span><span class="meta">15–25 min · intake booked for later</span></span>
+            <time class="upd" datetime="2026-12-06"><span class="upd-w">Updated </span>Dec 6</time>
             <svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
           </a></li>
-          <li class="rv" style="--i:11"><a class="row" data-key="6" href="longevity/intro-intake/" data-updated="2026-12-06">
+          <li class="rv" style="--i:10"><a class="row" data-key="6" href="longevity/intro-intake/" data-updated="2026-12-06">
             <span class="num">06</span>
             <img class="mthumb" src="assets/thumbs/intro-intake.webp" alt="" loading="lazy" decoding="async">
-            <span class="txt"><span class="name">Intro + possible <em>intake</em></span><span class="meta">Up to ~60 min · intake can be same day<time class="upd" datetime="2026-12-06">Updated Dec 6</time></span></span>
+            <span class="txt"><span class="name">Intro + possible <em>intake</em></span><span class="meta">Up to ~60 min · intake can be same day</span></span>
+            <time class="upd" datetime="2026-12-06"><span class="upd-w">Updated </span>Dec 6</time>
             <svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
           </a></li>
-          <li class="rv" style="--i:12"><a class="row" data-key="7" href="longevity/intake/" data-updated="2026-12-06">
+          <li class="rv" style="--i:11"><a class="row" data-key="7" href="longevity/intake/" data-updated="2026-12-06">
             <span class="num">07</span>
             <img class="mthumb" src="assets/thumbs/intake-only.webp" alt="" loading="lazy" decoding="async">
-            <span class="txt"><span class="name">Intake <em>only</em></span><span class="meta">Already had the intro · full medical intake<time class="upd" datetime="2026-12-06">Updated Dec 6</time></span></span>
+            <span class="txt"><span class="name">Intake <em>only</em></span><span class="meta">Already had the intro · full medical intake</span></span>
+            <time class="upd" datetime="2026-12-06"><span class="upd-w">Updated </span>Dec 6</time>
             <svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
           </a></li>
-          <li class="rv" style="--i:13"><a class="row" data-key="8" href="longevity/renewal/" data-updated="2026-12-06">
+          <li class="rv" style="--i:12"><a class="row" data-key="8" href="longevity/renewal/" data-updated="2026-12-06">
             <span class="num">08</span>
             <img class="mthumb" src="assets/thumbs/renewal.webp" alt="" loading="lazy" decoding="async">
-            <span class="txt"><span class="name">Annual review &amp; <em>renewal</em></span><span class="meta">Returning members · care coordinator · about 15 min<time class="upd" datetime="2026-12-06">Updated Dec 6</time></span></span>
+            <span class="txt"><span class="name">Annual review &amp; <em>renewal</em></span><span class="meta">Returning members · care coordinator · about 15 min</span></span>
+            <time class="upd" datetime="2026-12-06"><span class="upd-w">Updated </span>Dec 6</time>
             <svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
           </a></li>
         </ul>
       </section>
 
       <section class="group" aria-labelledby="g-wellness">
-        <h2 id="g-wellness" class="rv" style="--i:14">Longevity &amp; wellness services</h2>
+        <h2 id="g-wellness" class="rv" style="--i:13">Longevity &amp; wellness services</h2>
         <ul class="rows">
-          <li class="rv" style="--i:15"><a class="row" data-key="9" href="hbot/" data-updated="2026-12-06">
+          <li class="rv" style="--i:14"><a class="row" data-key="9" href="hbot/" data-updated="2026-12-06">
             <span class="num">09</span>
             <img class="mthumb" src="assets/thumbs/hbot.webp" alt="" loading="lazy" decoding="async">
-            <span class="txt"><span class="name">Hyperbaric oxygen <em>therapy</em></span><span class="meta">HBOT briefing · physician-supervised program<time class="upd" datetime="2026-12-06">Updated Dec 6</time></span></span>
+            <span class="txt"><span class="name">Hyperbaric oxygen <em>therapy</em></span><span class="meta">HBOT briefing · physician-supervised program</span></span>
+            <time class="upd" datetime="2026-12-06"><span class="upd-w">Updated </span>Dec 6</time>
             <svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
           </a></li>
         </ul>
       </section>
+      </div>
     </div>
 
-    <aside class="preview rv" style="--i:5" aria-label="Selected presentation">
+    <aside class="preview rv" style="--i:4" aria-label="Selected presentation">
       <div class="pv-media"><img id="pv-a" class="on" src="assets/thumbs/menopause-foundation.webp" alt="" width="960" height="540"><img id="pv-b" src="assets/thumbs/menopause-foundation.webp" alt="" width="960" height="540"><video id="pv-v" muted loop playsinline preload="none" aria-hidden="true"></video></div>
       <div class="pv-body">
         <div class="pv-ctx" id="pv-ctx">Menopause &amp; Perimenopause Care</div>
@@ -366,7 +360,7 @@
   </div>
 </main>
 
-<footer class="foot rv" style="--i:16">
+<footer class="foot rv" style="--i:15">
   <div class="frame">
     <span class="keys"><kbd>↑</kbd> <kbd>↓</kbd> to choose · <kbd>Enter</kbd> to open · <kbd>1</kbd>–<kbd>9</kbd> to jump · browser Back returns here</span>
     <span>Each deck opens on its preparation screen, where you enter the patient's name.</span>

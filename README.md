@@ -68,8 +68,14 @@ build for its 3-D hypothalamus).
 
 The launcher (`index.html` at the root) is plain HTML + CSS with a small
 script. It's built like the decks' own slides:
-- a cream canvas with Castoro display type and hairline rows on the left, one per visit, grouped by program;
+- a cream canvas with Castoro display type and an index on the left: each program's name sits once in the margin, its visits beside it on hairline rows, and the day each deck last changed lines up in one column under a single "Updated" caption (a date from the last 14 days is set in forest ink);
 - a forest preview panel on the right that shows the selected deck's title slide and the three facts its title slide states (who leads, length, outcome), the same list-plus-panel pairing as the decks' closing slide.
+
+Sizes follow the window's height as well as its width, so nine or ten visits
+stay on one screen in a laptop browser window (checked at 1280×680, 1440×780,
+1512×860 and 1920×1080). Below 1240px wide the program names move above their
+visits. Labels are sentence case; there are no letter-spaced capitals. The
+talks selector (`talks/index.html`) uses the same labels and row mark.
 
 Hover or arrow keys choose a deck, and Enter or a click opens it. The number keys `1`–`9` jump straight to a deck. The last deck opened is remembered per device (localStorage). Below 960px the panel is dropped and each row carries its own thumbnail. Thumbnails in `assets/thumbs/` are
 screenshots of each deck's title slide — regenerate them when a title slide

@@ -8,8 +8,8 @@ Run before committing deck changes:
 For each <a class="row" href="deck/"> it reads `git log` for the deck's folder
 (leaving out any other deck folder nested inside it). A deck with changes not
 yet committed counts as changed today. The date goes into the row's
-<time class="upd"> tag and its data-updated attribute; the page marks a deck
-updated in the last 14 days with a leaf dot.
+<time class="upd"> tag (its own column on the page) and its data-updated
+attribute; the page marks a deck updated in the last 14 days with a leaf dot.
 """
 import datetime as dt
 import re
@@ -54,11 +54,10 @@ def main():
         day = changed_on(href, hrefs)
         a = re.sub(r' data-updated="[^"]*"', "", a)
         a = a[:-1] + f' data-updated="{day.isoformat()}">'
-        body = re.sub(r'<time class="upd"[^>]*>.*?</time>', "", body)
-        tag = f'<time class="upd" datetime="{day.isoformat()}">Updated {label(day)}</time>'
-        body, n = re.subn(r'(<span class="meta">.*?)(</span>)', lambda m: m.group(1) + tag + m.group(2), body, count=1)
+        tag = f'<time class="upd" datetime="{day.isoformat()}"><span class="upd-w">Updated </span>{label(day)}</time>'
+        body, n = re.subn(r'<time class="upd"[^>]*>.*?</time>', lambda m: tag, body, count=1, flags=re.S)
         if not n:
-            raise SystemExit(f"{href}: no .meta line to stamp")
+            raise SystemExit(f"{href}: no <time class=\"upd\"> to stamp")
         print(f"  {href:<46} {day.isoformat()}")
         return a + body
 
