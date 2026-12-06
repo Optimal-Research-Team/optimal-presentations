@@ -1,0 +1,69 @@
+<!-- ============ COVER STAGE: preparation, then the personalised welcome ============ -->
+<div id="cover-stage">
+  <div id="cover-canvas">
+
+    <!-- Preparation: the front desk enters the patient's name before walking in -->
+    <div id="prep-screen">
+      <div class="horizon fade"><img class="ink" src="assets/ink/shoreline.webp" alt=""></div>
+      <a class="all-decks" href="../"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 10H4M9 5l-5 5 5 5"/></svg>All presentations</a>
+      <div class="prep-card paper">
+        <img class="logo" src="assets/logos/OptimalLogo-Green.png" alt="Optimal">
+        <div>
+          <div class="over">Introductory Meeting · Preparation</div>
+          <h1 class="prep-title">Let's set up <em>this meeting</em>.</h1>
+          <p class="prep-sub">Enter the patient's name to personalise their welcome screen. The name and date are also stamped onto the PDF you can export for the chart.</p>
+        </div>
+        <form id="prep-form" class="prep-form" autocomplete="off">
+          <label class="field">
+            <span class="field-label">Patient name</span>
+            <input id="patient-name" type="text" placeholder="e.g. Sarah" autocomplete="off" spellcheck="false">
+          </label>
+          <label class="field">
+            <span class="field-label">Date of meeting</span>
+            <input id="session-date" type="date">
+          </label>
+          <div class="prep-actions">
+            <button type="submit" class="prep-btn primary">Begin presentation →</button>
+            <button type="button" class="prep-btn ghost" data-fullscreen-toggle>
+              <svg class="fs-enter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+              <svg class="fs-exit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h3a2 2 0 0 0 2-2V3"/><path d="M21 8h-3a2 2 0 0 1-2-2V3"/><path d="M3 16h3a2 2 0 0 1 2 2v3"/><path d="M16 21v-3a2 2 0 0 1 2-2h3"/></svg>
+              <span class="fs-label">Fullscreen</span></button>
+            <button type="button" id="prep-export" class="prep-btn ghost">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+              Export PDF for records</button>
+          </div>
+        </form>
+      </div>
+      <p class="prep-note">Nothing typed here is saved or sent anywhere.</p>
+    </div>
+
+    <!-- Welcome: page 01 of the printed record, personalised -->
+    <div id="welcome-screen" hidden>
+      <div class="dev">
+        <img class="dev-ink" src="assets/ink/meadow.webp" alt="">
+        <img class="dev-photo" src="assets/ink/meadow-photo.webp" alt="">
+      </div>
+      <img class="geese ink" src="assets/ink/geese.webp" alt="">
+      <button type="button" id="welcome-back" class="welcome-back"><span class="arr">←</span> Edit name</button>
+      <div class="welcome-inner">
+        <img class="welcome-logo" src="assets/logos/OptimalLogo-Green.png" alt="Optimal">
+        <h1 class="welcome-title"><span>Welcome</span><span class="w-comma">,</span> <span class="welcome-name" id="welcome-name"></span></h1>
+        <p class="welcome-meta" id="welcome-meta"></p>
+        <button type="button" id="welcome-begin" class="welcome-begin">Begin <span class="arr">→</span></button>
+      </div>
+      <div class="welcome-hint">Press <kbd>→</kbd> to continue</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- In-deck chrome -->
+<button id="export-fab" class="fab" type="button" aria-label="Export presentation as PDF" hidden>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+  Export PDF
+</button>
+<button id="fullscreen-fab" class="fab" type="button" aria-label="Toggle fullscreen" data-fullscreen-toggle hidden>
+  <svg class="fs-enter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+  <svg class="fs-exit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h3a2 2 0 0 0 2-2V3"/><path d="M21 8h-3a2 2 0 0 1-2-2V3"/><path d="M3 16h3a2 2 0 0 1 2 2v3"/><path d="M16 21v-3a2 2 0 0 1 2-2h3"/></svg>
+  <span class="fs-label">Fullscreen</span> <span style="opacity:.6">F</span>
+</button>

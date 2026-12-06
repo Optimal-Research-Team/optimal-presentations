@@ -1,0 +1,83 @@
+<style>
+.s-sys2 .comp { left: 0; top: 54px; }
+.s-sys2 .phone { right: -40px; bottom: 6px; }
+/* the live results page: drawn at 1440 x 885 and scaled into the screen */
+.s-sys2 .scr iframe { position: absolute; left: 0; top: 0; width: 1440px; height: 885px; border: 0; transform-origin: 0 0; transform: scale(0.7167);
+  pointer-events: none; opacity: 0; transition: opacity 700ms var(--ease); z-index: 2; }
+.s-sys2 .scr.is-live iframe { opacity: 1; }
+@media print { .s-sys2 .scr iframe { display: none !important; } }
+.s-sys2 .note { position: absolute; left: 0; bottom: -6px; font-size: 21px; color: var(--quiet); z-index: 3; }
+</style>
+<section class="sys s-sys2" data-hook="sys2" data-label="System · Annual longevity assessment" data-speaker-notes="Step 2: sixty minutes a year with your provider. The screen is the live sample dashboard: 39 markers on the terrace, then the ones to work on. Synthetic sample patient.">
+  <div class="ground"><img class="ink" src="assets/ink/meadow.webp" alt=""></div>
+  <div class="col">
+    <div class="over rv" style="--d:.05s">Step 2 of 5</div>
+    <h2 class="h2 rv" style="--d:.15s">Annual longevity <em>assessment</em>.</h2>
+    <p class="body rv" style="--d:.3s">Every year, your provider spends 60 minutes with you reviewing your labs, your goals, and what's changed.</p>
+    <ol class="steps rv" style="--d:.5s">
+      <li class="done"><i></i>Comprehensive testing</li>
+      <li class="on"><i></i>Annual longevity assessment</li>
+      <li><i></i>Personalized health plan</li>
+      <li><i></i>Quarterly body scans</li>
+      <li><i></i>Member portal</li>
+    </ol>
+  </div>
+  <div class="stage">
+    <div class="comp rv rv-glass" style="--d:.2s"><div class="scr">
+      <img src="assets/sys/ale-live.webp" alt="A sample member's results page: 39 markers pinned on a terraced 3-D target">
+      <iframe title="A sample member's results page" tabindex="-1" aria-hidden="true" data-src="assets/live/ale-sample.html?hero=iso"></iframe>
+    </div></div>
+    <div class="phone rv rv-glass" style="--d:.45s"><div class="scr"><img src="assets/sys/ale-live-phone.webp" alt="The same results page on a phone"></div></div>
+  </div>
+  <script>
+  /* Step 2's screen is the live sample dashboard (synthetic patient). It loads
+     in the background once the page is up; on its slide it holds on the
+     terrace, then glides at an even pace down to "Six to work on". Without
+     it (offline, still loading) the picture underneath stays. */
+  (() => {
+    const sec = document.currentScript.closest('section');
+    const scr = sec.querySelector('.comp .scr');
+    const frame = scr.querySelector('iframe');
+    let ready = false, raf = 0, timer = 0;
+    const doc = () => { try { return frame.contentDocument; } catch (e) { return null; } };
+    const win = () => frame.contentWindow;
+    frame.addEventListener('load', () => {
+      const d = doc();
+      if (!d || !d.getElementById('attention')) return;   // not the sample: keep the picture
+      const st = d.createElement('style');
+      st.textContent = 'html{scrollbar-width:none;scroll-behavior:auto!important}html::-webkit-scrollbar{display:none}';
+      d.head.appendChild(st);
+      ready = true;
+      if (sec.hasAttribute('data-deck-active') && sec.classList.contains('in-view')) hooks.enter();
+    });
+    window.addEventListener('load', () => setTimeout(() => { frame.src = frame.dataset.src; }, 1200));
+    const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+    const hooks = {
+      enter() {
+        if (!ready) return;
+        cancelAnimationFrame(raf); clearTimeout(timer);
+        const d = doc(), w = win();
+        w.scrollTo(0, 0);
+        scr.classList.add('is-live');
+        const target = d.getElementById('attention');
+        const bar = d.querySelector('.srail');
+        const to = Math.max(0, target.getBoundingClientRect().top + w.scrollY - (bar ? bar.offsetHeight : 52) - 24);
+        timer = setTimeout(() => {
+          const t0 = performance.now(), dur = 5600;
+          const step = (now) => {
+            const p = Math.min(1, (now - t0) / dur);
+            w.scrollTo(0, to * ease(p));
+            if (p < 1) raf = requestAnimationFrame(step);
+          };
+          raf = requestAnimationFrame(step);
+        }, 2600);
+      },
+      leave() {
+        cancelAnimationFrame(raf); clearTimeout(timer);
+        if (ready) { try { win().scrollTo(0, 0); } catch (e) {} }
+      },
+    };
+    (window.DeckHooks = window.DeckHooks || {}).sys2 = hooks;
+  })();
+  </script>
+</section>

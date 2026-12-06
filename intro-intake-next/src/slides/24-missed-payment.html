@@ -1,0 +1,69 @@
+<style>
+/* the road: an engraved lane winding away under the heading, melting into the paper on every side */
+.s-missed .land { position: absolute; left: -90px; bottom: -6px; width: 1300px; height: 673px; z-index: 0; pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, #000 50%, transparent 80%); mask-image: linear-gradient(90deg, #000 50%, transparent 80%); }
+/* cream under the ink: the wrapper is its own layer, so the engraving multiplies onto paper inside it */
+.s-missed .land .fade { position: absolute; inset: 0; overflow: hidden; background: var(--cream); -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 38%); mask-image: linear-gradient(180deg, transparent 0%, #000 38%); }
+.s-missed .land img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; opacity: .9; }
+
+.s-missed .head { position: absolute; left: 128px; top: 104px; width: 760px; z-index: 2; display: flex; flex-direction: column; gap: 26px; }
+.s-missed .h2 { font-size: 92px; }
+
+/* the three stages, top to bottom, node to node */
+.s-missed .stages { position: absolute; left: 1000px; right: 128px; top: 150px; z-index: 2; display: flex; flex-direction: column; }
+.s-missed .stage { position: relative; display: grid; grid-template-columns: 76px minmax(0, 1fr); column-gap: 44px; }
+.s-missed .stage + .stage { margin-top: 64px; }
+.s-missed .stage.s3 { margin-top: 150px; }
+.s-missed .node { width: 76px; height: 76px; font-size: 32px; margin-top: 14px; position: relative; z-index: 2; background: var(--cream); box-shadow: 0 0 0 1.5px var(--forest); }
+.s-missed .node.lit { background: var(--forest); color: var(--cream); box-shadow: 0 0 0 8px var(--cream), 0 0 0 9.5px rgba(44, 78, 37, .22); }
+.s-missed .txt { display: flex; flex-direction: column; gap: 10px; }
+.s-missed .txt .over { color: var(--quiet); font-weight: 600; font-size: 23px; }
+.s-missed .h3 { font-size: 54px; }
+.s-missed .txt .body { color: var(--sub); margin-top: 4px; }
+
+/* the spine: notify -> grace (a plain line), grace -> end (thirty marks, one a day) */
+.s-missed .spine { position: absolute; left: 37px; width: 2px; z-index: 1; background: rgba(44, 78, 37, .35); }
+.s-missed .spine.a { top: 52px; height: var(--h-a); }
+.s-missed .days { position: absolute; left: 38px; top: 52px; height: var(--h-b); width: 30px; margin-left: -15px; z-index: 1;
+  display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding: 50px 0 46px; }
+.s-missed .days i { display: block; width: 14px; height: 2px; border-radius: 1px; background: rgba(44, 78, 37, .42); }
+.s-missed .days i:nth-child(5n) { width: 26px; background: rgba(44, 78, 37, .6); }
+.s-missed .days::before { content: ""; position: absolute; left: 14px; top: 0; bottom: 0; width: 2px; background: rgba(44, 78, 37, .14); }
+</style>
+<section class="s-missed" data-label="Missed payment" data-speaker-notes="Three stages: we notify, 30-day grace period, then termination of care.">
+  <div class="land rv rv-fade" style="--d:.2s"><div class="fade"><img class="ink kb" style="--kb-s:1.05;--kb-o:55% 100%;--kb-t:34s" src="assets/ink/road.webp" alt=""></div></div>
+
+  <div class="head">
+    <div class="over rv" style="--d:.1s">The fine print, plainly</div>
+    <h2 class="h2 rv" style="--d:.2s">Missed payment &amp; <em>termination</em>.</h2>
+  </div>
+
+  <ol class="stages">
+    <li class="stage s1" style="--h-a:274px">
+      <span class="spine a draw v" style="--o:center top;--d:.9s;--dt:1s"></span>
+      <span class="node dot-num rv" style="--d:.45s">01</span>
+      <div class="txt rv" style="--d:.55s">
+        <div class="over">Missed payment</div>
+        <h3 class="h3">We notify you</h3>
+        <p class="body">We'll tell you if you missed a payment.</p>
+      </div>
+    </li>
+    <li class="stage s2" style="--h-b:360px">
+      <span class="days draw v" style="--o:center top;--d:1.7s;--dt:1.6s"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="node dot-num rv" style="--d:1.15s">02</span>
+      <div class="txt rv" style="--d:1.25s">
+        <div class="over">30-day grace period</div>
+        <h3 class="h3">30 days to pay</h3>
+        <p class="body">We will give you 30 days to resolve your account.</p>
+      </div>
+    </li>
+    <li class="stage s3">
+      <span class="node dot-num lit rv" style="--d:2.4s">03</span>
+      <div class="txt rv" style="--d:2.5s">
+        <div class="over">Breach of contract</div>
+        <h3 class="h3">Termination of care</h3>
+        <p class="body">Breach of contract means your care will end.</p>
+      </div>
+    </li>
+  </ol>
+</section>

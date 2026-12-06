@@ -1,0 +1,45 @@
+<style>
+.s-rights .frame { padding-top: 100px; }
+.s-rights .head { display: flex; flex-direction: column; gap: 20px; }
+.s-rights .h2 { font-size: 84px; }
+.s-rights .cols { margin-top: 50px; display: grid; grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr); gap: 32px; align-items: stretch; }
+.s-rights .col { position: relative; padding: 46px 54px 50px; display: flex; flex-direction: column; }
+.s-rights .col .over { font-size: 23px; }
+.s-rights .col.us .over { color: var(--forest); }
+.s-rights .col.you .over { color: var(--leaf); }
+.s-rights .h4 { margin-top: 10px; font-size: 42px; }
+.s-rights .col.you .h4 { color: var(--cream); }
+.s-rights ul { margin-top: 24px; display: flex; flex-direction: column; }
+.s-rights li { font-size: 27px; line-height: 1.48; color: var(--sub); text-wrap: pretty; padding: 20px 0 0; border-top: 1.5px solid var(--line); }
+.s-rights li + li { margin-top: 20px; }
+.s-rights .col.you li { color: rgba(255, 252, 247, .9); border-top-color: rgba(255, 252, 247, .2); }
+.s-rights .note { margin-top: 30px; font-size: 23px; line-height: 1.4; color: var(--quiet); }
+</style>
+<section class="s-rights" data-label="Rights &amp; responsibilities" data-speaker-notes="Two-way relationship. Note: except in rare circumstances, the clinic doesn't facilitate switching NPs.">
+  <div class="frame">
+    <div class="head">
+      <div class="over rv" style="--d:.1s">A two-way relationship</div>
+      <h2 class="h2 rv" style="--d:.2s">Your rights and <em>responsibilities</em>.</h2>
+    </div>
+    <div class="cols">
+      <div class="col us paper rv" style="--d:.4s">
+        <div class="over">Your rights</div>
+        <h3 class="h4">What you can expect of us.</h3>
+        <ul>
+          <li>To receive professional, compassionate care.</li>
+          <li>You will be notified of test results that require further clinical management within an appropriate time-frame. We will ask you to book a follow-up appointment if a result requires further discussion.</li>
+        </ul>
+      </div>
+      <div class="col you forest-pane rv" style="--d:.6s">
+        <div class="over">Your responsibilities</div>
+        <h3 class="h4">What we expect of you.</h3>
+        <ul>
+          <li>Respectful and courteous behaviour.</li>
+          <li>If you are instructed to book a follow-up appointment by your NP, please do so.</li>
+          <li>Normal or benign results do not typically result in an immediate appointment or notification. To discuss a specific result, book a follow-up appointment or send us a secure message.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note rv" style="--d:.9s">*Please note: except in rare circumstances, the clinic does not typically facilitate switching NPs.</p>
+  </div>
+</section>

@@ -1,0 +1,70 @@
+<style>
+/* the close mirrors the opening: same lake, same lounge, the same row of facts */
+.s-steps .horizon { --h: 300px; opacity: .75; }
+.s-steps .lay { position: absolute; inset: 0; display: grid; grid-template-columns: minmax(0, 1fr) 700px; gap: 88px; padding: 96px 128px 150px; z-index: 1; }
+.s-steps .left { display: flex; flex-direction: column; min-height: 0; padding-top: 8px; }
+.s-steps .head { display: flex; flex-direction: column; gap: 20px; }
+.s-steps .h2 { font-size: 84px; }
+
+/* the five onboarding steps */
+.s-steps .steps { margin-top: 44px; border-bottom: 1.5px solid var(--line); }
+.s-steps .steps li { display: grid; grid-template-columns: 76px minmax(0, 1fr) auto; align-items: baseline; padding: 17px 0 16px; border-top: 1.5px solid var(--line); }
+.s-steps .steps .n { font-family: var(--serif); font-size: 30px; color: var(--forest); letter-spacing: -0.02em; }
+.s-steps .steps b { font-family: var(--serif); font-weight: 400; font-size: 38px; line-height: 1.1; letter-spacing: -0.025em; color: var(--ink); }
+.s-steps .steps span:last-child { font-size: 22px; font-weight: 500; color: var(--quiet); text-align: right; }
+
+/* how to reach us, the row the title slide opened with */
+.s-steps .reach { margin-top: auto; display: grid; grid-template-columns: repeat(3, auto); justify-content: start; padding: 24px 0 0; }
+.s-steps .reach > div { padding-right: 38px; margin-right: 38px; border-right: 1.5px solid var(--line); }
+.s-steps .reach > div:last-child { border-right: 0; margin-right: 0; padding-right: 0; }
+.s-steps .reach dt { font-size: 21px; font-weight: 600; color: var(--forest); }
+.s-steps .reach dd { margin-top: 6px; font-family: var(--serif); font-size: 31px; letter-spacing: -0.02em; color: var(--ink); white-space: nowrap; }
+
+/* the closing picture and the questions pane over it */
+.s-steps .photo { position: relative; margin: -16px 0 -24px; }
+.s-steps .photo .pic { position: absolute; inset: 0; border-radius: 44px; box-shadow: var(--lift); }
+.s-steps .photo .pic > img { object-position: 50% 62%; }
+.s-steps .ask { position: absolute; left: 30px; right: 30px; bottom: 30px; z-index: 2; padding: 36px 40px 38px; border-radius: 30px; }
+.s-steps .ask .top { display: flex; align-items: center; gap: 22px; }
+.s-steps .ask .sym { flex: none; width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; background: var(--forest); }
+.s-steps .ask .sym img { width: 32px; height: auto; }
+.s-steps .ask .q { font-family: var(--serif); font-size: 70px; line-height: 1; letter-spacing: -0.035em; color: var(--forest); }
+.s-steps .ask p { margin-top: 18px; font-size: 26px; line-height: 1.42; color: var(--text); text-wrap: pretty; }
+.s-steps .xp { margin-top: 24px; display: inline-flex; align-items: center; gap: 12px; padding: 16px 26px 16px 22px; border: 0; border-radius: 16px; cursor: pointer;
+  font: 600 22px/1 var(--sans); letter-spacing: -0.01em; color: var(--cream); background: var(--forest);
+  box-shadow: 0 12px 24px -16px rgba(20, 32, 18, .8); transition: transform .3s var(--ease), background-color .3s var(--ease); }
+.s-steps .xp svg { width: 22px; height: 22px; }
+.s-steps .xp:hover { background: var(--forest-deep); transform: translateY(-2px); }
+.s-steps .xp:focus-visible { outline: 3px solid var(--forest); outline-offset: 3px; }
+</style>
+<section class="s-steps" data-label="Next steps" data-speaker-notes="Close: five onboarding steps, then invite questions. Contact details on screen.">
+  <div class="horizon fade"><img class="ink" src="assets/ink/shoreline.webp" alt=""></div>
+  <div class="lay">
+    <div class="left">
+      <div class="head">
+        <div class="over rv" style="--d:.1s">Patient onboarding</div>
+        <h2 class="h2 rv" style="--d:.2s">Next steps —<br>let's get you <em>started</em>.</h2>
+      </div>
+      <ol class="steps">
+        <li class="rv" style="--d:.4s"><span class="n">01</span><b>Schedule intake</b><span>For now or later</span></li>
+        <li class="rv" style="--d:.5s"><span class="n">02</span><b>Clinic forms</b><span>Read and review</span></li>
+        <li class="rv" style="--d:.6s"><span class="n">03</span><b>Questions?</b><span>Discuss at intake</span></li>
+        <li class="rv" style="--d:.7s"><span class="n">04</span><b>Complete intake</b><span>In-person</span></li>
+        <li class="rv" style="--d:.8s"><span class="n">05</span><b>Pay</b><span>Annual plan</span></li>
+      </ol>
+      <dl class="reach rv" style="--d:1.05s">
+        <div><dt>Call or text</dt><dd>(437) 370-0291</dd></div>
+        <div><dt>Email</dt><dd>care@beoptimal.ca</dd></div>
+        <div><dt>Web</dt><dd>beoptimal.ca</dd></div>
+      </dl>
+    </div>
+    <figure class="photo">
+      <div class="pic rv rv-pic" style="--d:.1s"><img class="kb" style="--kb-s:1.06;--kb-o:50% 70%;--kb-t:30s" src="assets/photo/lounge-tall.webp" alt="The Optimal Clinic lounge in Barrie: bonsai on a stone, green tile, wood benches"></div>
+      <div class="ask glass rv rv-glass" style="--d:.9s">
+        <div class="top"><span class="sym"><img src="assets/logos/symbol-white.png" alt=""></span><div class="q"><em>Questions?</em></div></div>
+        <p>We're happy to talk anything through — today or after you've thought it over.</p>
+        <button type="button" data-export-pdf class="no-print xp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>Export as PDF</button>
+      </div>
+    </figure>
+  </div>
+</section>

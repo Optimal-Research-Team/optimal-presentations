@@ -1,0 +1,41 @@
+<style>
+.s-plans .ph { position: absolute; right: 0; top: 0; bottom: 0; width: 1000px; border-radius: 0; }
+.s-plans .ph > img { object-position: 30% 50%; }
+.s-plans .ph .veil { background: linear-gradient(0deg, rgba(10, 20, 8, 0.56) 0%, rgba(10, 20, 8, 0) 26%); }
+.s-plans .head { position: absolute; left: 128px; top: 104px; z-index: 2; display: flex; flex-direction: column; gap: 18px; }
+.s-plans .price { position: absolute; left: 128px; bottom: 196px; width: 900px; padding: 54px 64px 46px; z-index: 3; display: flex; flex-direction: column; }
+.s-plans .price .over { color: var(--leaf); }
+.s-plans .amt { margin-top: 18px; display: flex; align-items: baseline; font-family: var(--serif); color: var(--cream); }
+.s-plans .amt b { font-weight: 400; font-size: 224px; line-height: 0.86; letter-spacing: -0.055em; }
+.s-plans .amt span { margin-left: 14px; font-size: 60px; letter-spacing: -0.025em; color: rgba(255, 252, 247, 0.82); }
+.s-plans .renew { margin-top: 30px; font-size: 32px; line-height: 1.35; color: rgba(255, 252, 247, 0.94); }
+.s-plans .auto { margin-top: 14px; display: flex; align-items: center; gap: 16px; font-size: 25px; font-weight: 500; color: rgba(255, 252, 247, 0.84); }
+.s-plans .auto::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--leaf); }
+.s-plans .fine { margin-top: 40px; padding-top: 24px; border-top: 1.5px solid rgba(255, 252, 247, 0.2); font-size: 23px; font-weight: 600; color: rgba(255, 252, 247, 0.72); }
+.s-plans .fam { position: absolute; right: 128px; bottom: 196px; width: 560px; padding: 40px 46px 42px; z-index: 3; }
+.s-plans .fam .pct { margin-top: 14px; display: flex; align-items: baseline; font-family: var(--serif); color: var(--ink); }
+.s-plans .fam .pct b { font-weight: 400; font-size: 100px; line-height: 0.95; letter-spacing: -0.045em; color: var(--forest); }
+.s-plans .fam .pct span { margin-left: 10px; font-size: 38px; letter-spacing: -0.02em; color: var(--sub); }
+.s-plans .fam p { margin-top: 18px; font-size: 25px; line-height: 1.42; color: var(--text); text-wrap: pretty; }
+.s-plans .foot .meta { color: rgba(255, 252, 247, 0.8); }
+.s-plans .foot .pg { color: var(--cream); }
+</style>
+<section class="s-plans" data-label="Membership plans" data-speaker-notes="Annual $1495. Families of 2+ adults: 10% off annual. Fees are HSA-eligible.">
+  <div class="pic ph rv rv-fade" style="--d:0s"><img class="kb" style="--kb-s:1.06;--kb-o:30% 50%;--kb-t:30s" src="assets/photo/price-reception.webp" alt="The Optimal Clinic reception and lounge in Barrie"><span class="veil"></span></div>
+  <div class="head">
+    <div class="over rv" style="--d:.1s">Pricing</div>
+    <h2 class="h2 rv" style="--d:.2s">Membership <em>plans</em>.</h2>
+  </div>
+  <div class="price forest-pane rv rv-glass" style="--d:.4s">
+    <div class="over">Annual billing</div>
+    <div class="amt num"><b data-count>$1495</b><span>/year</span></div>
+    <p class="renew">Renews once a year.</p>
+    <div class="auto">Membership payment auto-renews</div>
+    <div class="fine">HST not included&nbsp;&nbsp;·&nbsp;&nbsp;HSA-eligible</div>
+  </div>
+  <div class="fam glass rv rv-glass" style="--d:.8s">
+    <div class="over">Family plan</div>
+    <div class="pct num"><b>−10%</b><span>/person</span></div>
+    <p>For families of 2 or more adults, fees are discounted 10% on the annual plan.</p>
+  </div>
+</section>

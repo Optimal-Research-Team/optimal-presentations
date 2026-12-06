@@ -1,0 +1,70 @@
+<style>
+.s-next .lay { position: absolute; inset: 0; padding: 104px 128px 136px; display: flex; flex-direction: column; }
+.s-next .head { display: grid; grid-template-columns: minmax(0, 1fr) 620px; gap: 80px; align-items: end; }
+.s-next .head .h2 { margin-top: 22px; }
+.s-next .head .body { padding-bottom: 12px; color: var(--sub); }
+/* one grid, so Time, Payment and the note line up across every path */
+.s-next .paths { margin-top: auto; display: grid; grid-template-columns: 1.18fr 1fr 1fr 1fr; grid-template-rows: auto auto minmax(0, 1fr) auto auto auto; column-gap: 28px; }
+.s-next .path { grid-row: 1 / span 6; display: grid; grid-template-rows: subgrid; padding: 34px 36px 36px; }
+.s-next .path > .tag { grid-row: 1; }
+.s-next .path > h3 { grid-row: 2; margin-bottom: 22px; }
+.s-next .path > .fact:nth-of-type(1) { grid-row: 4; }
+.s-next .path > .fact:nth-of-type(2) { grid-row: 5; }
+.s-next .path > p { grid-row: 6; }
+.s-next .tag { font-size: 23px; font-weight: 600; color: var(--quiet); letter-spacing: -0.005em; }
+.s-next .path h3 { margin-top: 12px; font-family: var(--serif); font-weight: 400; font-size: 40px; line-height: 1.08; letter-spacing: -0.03em; color: var(--ink); text-wrap: balance; }
+.s-next .fact { padding: 14px 0 16px; border-top: 1.5px solid var(--line); }
+.s-next .fact dt { font-size: 21px; font-weight: 600; color: var(--forest); letter-spacing: -0.005em; }
+.s-next .fact dd { margin-top: 6px; font-size: 25px; line-height: 1.25; color: var(--text); letter-spacing: -0.015em; text-wrap: balance; }
+.s-next .path p { padding-top: 16px; border-top: 1.5px solid var(--line); font-size: 24px; line-height: 1.42; color: var(--sub); text-wrap: pretty; }
+/* Path 01 is the one to stand out: forest, wider, and taller than the rest */
+.s-next .lead .lead-top { grid-row: 1 / span 3; }
+.s-next .path.lead { margin-top: -60px; padding-top: 42px; padding-left: 42px; padding-right: 42px; }
+.s-next .lead .tag { color: var(--leaf); }
+.s-next .lead h3 { margin-top: 14px; font-size: 64px; line-height: 1.0; letter-spacing: -0.04em; color: var(--cream); }
+.s-next .lead .fact, .s-next .lead p { border-top-color: rgba(255, 252, 247, 0.2); }
+.s-next .lead .fact dt { color: var(--leaf); }
+.s-next .lead .fact dd { font-family: var(--serif); font-size: 33px; line-height: 1.0; letter-spacing: -0.025em; color: var(--cream); }
+.s-next .lead p { font-size: 27px; line-height: 1.38; color: rgba(255, 252, 247, 0.88); }
+</style>
+<section class="s-next" data-label="What happens next" data-speaker-notes="Four possible paths out of today. No pressure — think-it-over and referral are real options with no fee.">
+  <div class="lay">
+    <div class="head">
+      <div>
+        <div class="over rv" style="--d:.1s">After the meeting</div>
+        <h2 class="h2 rv" style="--d:.2s">What happens <em>next</em>?</h2>
+      </div>
+      <p class="body rv" style="--d:.32s">We onboard members after determining we're the right fit for your care needs.</p>
+    </div>
+
+    <div class="paths">
+      <article class="path lead forest-pane rv rv-glass" style="--d:.45s">
+        <div class="lead-top"><span class="tag">Path 01</span><h3>Join today</h3></div>
+        <dl class="fact"><dt>Time</dt><dd>~60 minutes today</dd></dl>
+        <dl class="fact"><dt>Payment</dt><dd>Membership starts today</dd></dl>
+        <p>Your membership and portal access is activated today.</p>
+      </article>
+      <article class="path paper rv" style="--d:.6s">
+        <span class="tag">Path 02</span>
+        <h3>Join &amp; book intake later</h3>
+        <dl class="fact"><dt>Time</dt><dd>Intake booked this / next week</dd></dl>
+        <dl class="fact"><dt>Payment</dt><dd>Membership starts today</dd></dl>
+        <p>Your membership and portal access is activated today.</p>
+      </article>
+      <article class="path paper rv" style="--d:.72s">
+        <span class="tag">Path 03</span>
+        <h3>Think it over</h3>
+        <dl class="fact"><dt>Time</dt><dd>None today</dd></dl>
+        <dl class="fact"><dt>Payment</dt><dd>No fee or commitment</dd></dl>
+        <p>We'll send a summary, FAQ, pricing, and next steps.</p>
+      </article>
+      <article class="path paper rv" style="--d:.84s">
+        <span class="tag">Path 04</span>
+        <h3>Not a fit? We'll refer you</h3>
+        <dl class="fact"><dt>Time</dt><dd>None today</dd></dl>
+        <dl class="fact"><dt>Payment</dt><dd>No fee or commitment</dd></dl>
+        <p>We'll share 2–3 recommended clinics or resources that may be a better fit.</p>
+      </article>
+    </div>
+  </div>
+</section>

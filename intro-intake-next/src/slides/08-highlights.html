@@ -1,0 +1,84 @@
+<style>
+.s-highlights .lay { position: absolute; inset: 0; padding: 104px 128px 136px; display: flex; flex-direction: column; }
+.s-highlights .head { display: flex; justify-content: space-between; align-items: flex-end; }
+.s-highlights .head .h2 { margin-top: 22px; }
+.s-highlights .head .count { padding-bottom: 14px; font-size: 25px; font-weight: 600; color: var(--quiet); letter-spacing: -0.01em; }
+.s-highlights .bento { margin-top: 44px; flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr) 252px; gap: 24px; }
+.s-highlights .tile { position: relative; overflow: hidden; border-radius: var(--r); }
+.s-highlights .t-care { grid-column: 1 / span 3; }
+.s-highlights .t-soon { grid-column: 4 / span 3; }
+.s-highlights .t-np { grid-column: 1 / span 2; }
+.s-highlights .t-time { grid-column: 3 / span 2; }
+.s-highlights .t-keep { grid-column: 5 / span 2; }
+.s-highlights .tile h3 { font-family: var(--serif); font-weight: 400; font-size: 34px; line-height: 1.1; letter-spacing: -0.025em; color: var(--ink); text-wrap: balance; }
+.s-highlights .tile p { margin-top: 10px; font-size: 24px; line-height: 1.4; color: var(--sub); text-wrap: pretty; }
+/* real photographs, each with a glass caption */
+.s-highlights .cap { position: absolute; left: 18px; bottom: 18px; z-index: 2; padding: 24px 30px 26px; border-radius: 22px; }
+.s-highlights .t-care .cap { width: 600px; }
+.s-highlights .t-soon .cap { width: 560px; }
+.s-highlights .t-care > img { object-position: 50% 62%; }
+.s-highlights .t-soon > img { object-position: 60% 30%; }
+.s-highlights .t-care .veil, .s-highlights .t-soon .veil { background: linear-gradient(0deg, rgba(10, 20, 8, 0.3) 0%, rgba(10, 20, 8, 0) 50%); }
+/* white paper with an engraved consulting room */
+.s-highlights .t-np { padding: 30px 34px; }
+.s-highlights .t-np .eng { position: absolute; right: 8px; top: 50%; width: 196px; height: 196px; margin-top: -98px; object-fit: contain; }
+.s-highlights .t-np .txt { position: relative; max-width: 300px; }
+/* bone paper with an engraved meadow along its foot */
+.s-highlights .t-time { background: var(--bone); box-shadow: 0 0 0 1px var(--line); padding: 30px 34px; }
+.s-highlights .t-time .meadow { position: absolute; left: 0; right: 0; bottom: 0; height: 52%; -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 78%); mask-image: linear-gradient(180deg, transparent 0%, #000 78%); opacity: .8; }
+.s-highlights .t-time .meadow img { position: absolute; top: 0; bottom: 0; left: -6%; width: 150%; height: 100%; object-fit: cover; object-position: 0% 100%; }
+.s-highlights .t-time .txt { position: relative; }
+/* forest: the one that matters most */
+.s-highlights .t-keep { padding: 30px 34px; }
+.s-highlights .t-keep h3 { color: var(--cream); font-size: 44px; line-height: 1.04; letter-spacing: -0.035em; }
+.s-highlights .t-keep p { margin-top: 14px; color: rgba(255, 252, 247, 0.88); }
+.s-highlights .nb { white-space: nowrap; }
+</style>
+<section class="s-highlights" data-label="Membership highlights" data-speaker-notes="Five pillars. Emphasize: joining Optimal never penalizes your existing family doctor.">
+  <div class="lay">
+    <div class="head">
+      <div>
+        <div class="over rv" style="--d:.1s">Membership highlights</div>
+        <h2 class="h2 rv" style="--d:.2s">Your Optimal Membership <em>Benefits</em>.</h2>
+      </div>
+      <div class="count rv" style="--d:.3s">5 highlights</div>
+    </div>
+
+    <div class="bento">
+      <figure class="pic tile t-care rv rv-pic" style="--d:.35s">
+        <img class="kb" style="--kb-s:1.06;--kb-o:50% 50%;--kb-t:30s" src="assets/photo/lounge-window.webp" alt="The lounge at Optimal Clinic in Barrie, with the front desk beyond">
+        <span class="veil"></span>
+        <div class="cap glass rv rv-glass" style="--d:1s">
+          <h3>Primary care (family medicine clinic care)</h3>
+          <p>Diagnosis, investigations, prescriptions, treatments, referrals, screening, and more.</p>
+        </div>
+      </figure>
+      <figure class="pic tile t-soon rv rv-pic" style="--d:.48s">
+        <img class="kb" style="--kb-s:1.06;--kb-o:60% 30%;--kb-t:30s" src="assets/photo/video-visit-home.webp" alt="A member on a video visit at home">
+        <span class="veil"></span>
+        <div class="cap glass rv rv-glass" style="--d:1.12s">
+          <h3><span class="nb">Same-day</span> or <span class="nb">next-day</span> appointments</h3>
+          <p>Get seen in-person or virtually by our care team.</p>
+        </div>
+      </figure>
+      <article class="tile t-np paper rv" style="--d:.72s">
+        <img class="eng ink" src="assets/ink/specialist.webp" alt="">
+        <div class="txt">
+          <h3>Dedicated NP &amp; a full clinical team</h3>
+          <p>You'll be assigned to a primary NP but can see other NPs as well.</p>
+        </div>
+      </article>
+      <article class="tile t-time rv" style="--d:.84s">
+        <div class="meadow ink"><img src="assets/ink/meadow.webp" alt=""></div>
+        <div class="txt">
+          <h3>Thorough, comprehensive, quality care</h3>
+          <p>Our clinicians spend more time with fewer patients so you can feel heard.</p>
+        </div>
+      </article>
+      <article class="tile t-keep forest-pane rv rv-glass" style="--d:.96s">
+        <h3>You can keep your family doctor</h3>
+        <p>No financial penalty for your family doctor if you receive care here.</p>
+      </article>
+    </div>
+  </div>
+</section>

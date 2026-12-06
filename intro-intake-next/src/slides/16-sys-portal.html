@@ -1,0 +1,43 @@
+<style>
+/* The member portal, played: home, then the care team's messages; a new
+   message arrives. Demo-mode pictures: a sample member and a placeholder NP. */
+.s-sys5 .comp { left: 0; top: 54px; }
+.s-sys5 .phone { right: -40px; bottom: 6px; }
+.s-sys5 .scr > img.b { opacity: 0; }
+.s-sys5.in-view .comp .scr > img.b { animation: rv-fade 0.9s var(--ease) 4.6s both; }
+.s-sys5.in-view .phone .scr > img.b { animation: rv-fade 0.9s var(--ease) 5.4s both; }
+.s-sys5.in-view .comp .scr > img.a { animation: sys5-glide 4s var(--ease) 1.2s both; }
+@keyframes sys5-glide { from { object-position: 50% 0; } to { object-position: 50% 60%; } }
+.s-sys5 .toast { position: absolute; left: 380px; top: 470px; width: 600px; z-index: 6; border-radius: 22px; overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(28, 49, 24, 0.1), 0 40px 60px -30px rgba(20, 32, 18, 0.55); opacity: 0; }
+.s-sys5 .toast img { width: 100%; height: auto; }
+.s-sys5.in-view .toast { animation: sys5-toast 0.9s var(--ease) 7.2s both; }
+@keyframes sys5-toast { from { opacity: 0; transform: translateY(30px) scale(0.97); } to { opacity: 1; transform: none; } }
+@media print { .s-sys5 .scr > img.b { opacity: 1 !important; } .s-sys5 .toast { opacity: 1 !important; } }
+</style>
+<section class="sys s-sys5" data-label="System · Member portal" data-speaker-notes="Step 5: results, messages with the care team and the next appointment, all in the member portal. Demo pictures: a sample member and a placeholder NP.">
+  <div class="ground"><img class="ink" src="assets/ink/meadow.webp" alt=""></div>
+  <div class="col">
+    <div class="over rv" style="--d:.05s">Step 5 of 5</div>
+    <h2 class="h2 rv" style="--d:.15s">Member <em>portal</em>.</h2>
+    <p class="body rv" style="--d:.3s">Between visits, everything lives in your member portal: your results, messages with your care team, and your next appointment.</p>
+    <ol class="steps rv" style="--d:.5s">
+      <li class="done"><i></i>Comprehensive testing</li>
+      <li class="done"><i></i>Annual longevity assessment</li>
+      <li class="done"><i></i>Personalized health plan</li>
+      <li class="done"><i></i>Quarterly body scans</li>
+      <li class="on"><i></i>Member portal</li>
+    </ol>
+  </div>
+  <div class="stage">
+    <div class="comp rv rv-glass" style="--d:.2s"><div class="scr">
+      <img class="a" src="assets/sys/portal-home.webp" alt="The member portal on a computer: a greeting, the next visit and messages from the care team">
+      <img class="b" src="assets/sys/portal-thread.webp" alt="">
+    </div></div>
+    <div class="phone rv rv-glass" style="--d:.45s"><div class="scr">
+      <img class="a" src="assets/sys/portal-home-phone.webp" alt="The member portal's home page on a phone">
+      <img class="b" src="assets/sys/portal-thread-phone.webp" alt="">
+    </div></div>
+    <div class="toast"><img src="assets/sys/portal-msg.webp" alt="A new message from the care team"></div>
+  </div>
+</section>

@@ -1,0 +1,40 @@
+<style>
+.s-supp .half { position: absolute; top: 0; bottom: 0; width: 960px; overflow: hidden; }
+.s-supp .half.lt { left: 0; background: var(--cream); }
+.s-supp .half.dk { right: 0; background:
+  radial-gradient(90% 70% at 0% 0%, rgba(255, 252, 247, 0.09), rgba(255, 252, 247, 0) 60%),
+  linear-gradient(160deg, var(--forest) 0%, var(--forest-deep) 70%, var(--forest-night) 100%); }
+.s-supp .txt { position: absolute; left: 128px; right: 96px; top: 150px; display: flex; flex-direction: column; gap: 28px; z-index: 2; }
+.s-supp .dk .txt { right: 128px; }
+.s-supp .h2 { font-size: 100px; line-height: 1.0; }
+.s-supp .lede { max-width: 660px; }
+.s-supp .dk .h2 { color: var(--cream); }
+.s-supp .dk .h2 em { color: var(--leaf); }
+.s-supp .dk .over { color: var(--leaf); }
+.s-supp .dk .lede { color: rgba(255, 252, 247, 0.9); }
+.s-supp .frame { position: absolute; left: 128px; right: 128px; top: 590px; height: 350px; border-radius: var(--r); overflow: hidden; }
+.s-supp .lt .frame { right: 128px; background: var(--paper); box-shadow: 0 0 0 1px var(--line), var(--lift-soft); }
+.s-supp .lt .frame img { position: absolute; left: 0; top: 50%; width: 100%; height: auto; transform: translateY(-46%); }
+.s-supp .dk .frame { box-shadow: 0 0 0 1px rgba(255, 252, 247, 0.12), 0 40px 70px -40px rgba(0, 0, 0, 0.7); }
+.s-supp .dk .frame > img { object-position: 50% 58%; }
+.s-supp .foot .meta { color: rgba(255, 252, 247, 0.72); }
+.s-supp .foot .pg { color: var(--cream); }
+</style>
+<section class="s-supp" data-label="Substitute or supplement" data-speaker-notes="Two kinds of members — both are fully supported.">
+  <div class="half lt">
+    <div class="txt">
+      <div class="over rv" style="--d:.1s">Have a family doctor?</div>
+      <h2 class="h2 rv" style="--d:.2s">We can <em>supplement</em> care.</h2>
+      <p class="lede rv" style="--d:.35s">Keep your family doctor — use Optimal for faster access and deeper, unhurried visits.</p>
+    </div>
+    <div class="frame rv rv-pic" style="--d:.5s"><img class="ink" src="assets/ink/specialist.webp" alt=""></div>
+  </div>
+  <div class="half dk">
+    <div class="txt">
+      <div class="over rv" style="--d:.45s">No family doctor?</div>
+      <h2 class="h2 rv" style="--d:.55s">We can <em>substitute</em> care.</h2>
+      <p class="lede rv" style="--d:.7s">Your NP becomes your long-term primary care provider.</p>
+    </div>
+    <div class="frame pic rv rv-pic" style="--d:.8s"><img class="kb" style="--kb-s:1.06;--kb-o:50% 60%;--kb-t:30s" src="assets/photo/exam.webp" alt="An exam room at Optimal Clinic in Barrie"></div>
+  </div>
+</section>

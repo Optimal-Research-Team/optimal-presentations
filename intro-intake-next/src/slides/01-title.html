@@ -1,0 +1,45 @@
+<style>
+.s-title .horizon { --h: 300px; z-index: 0; opacity: .75; }
+.s-title .lay { position: absolute; inset: 0; display: grid; grid-template-columns: minmax(0, 1fr) 700px; gap: 88px; padding: 96px 128px 150px; z-index: 1; }
+.s-title .left { display: flex; flex-direction: column; min-height: 0; }
+.s-title .mast { display: flex; align-items: center; gap: 22px; }
+.s-title .mast img { height: 40px; width: auto; }
+.s-title .mast .over { color: var(--quiet); font-weight: 500; font-size: 22px; }
+.s-title .mid { margin: auto 0 44px; display: flex; flex-direction: column; gap: 28px; }
+.s-title .h1 { font-size: 112px; }
+.s-title .lede { max-width: 860px; }
+.s-title .facts { display: flex; flex-direction: column; border-top: 1.5px solid var(--line); }
+.s-title .facts > div { display: grid; grid-template-columns: 250px 1fr; align-items: baseline; padding: 14px 0; border-bottom: 1.5px solid var(--line); }
+.s-title .facts dt { font-size: 21px; font-weight: 600; color: var(--forest); }
+.s-title .facts dd { font-family: var(--serif); font-size: 30px; letter-spacing: -0.02em; color: var(--ink); }
+.s-title .photo { position: relative; margin: -16px 0 -40px; }
+.s-title .photo .pic { position: absolute; inset: 0; border-radius: 44px; box-shadow: var(--lift); }
+.s-title .photo .pic > img { object-position: 50% 62%; }
+.s-title .chip { position: absolute; left: 34px; bottom: 34px; display: flex; align-items: center; gap: 18px; padding: 20px 28px 20px 22px; border-radius: 26px; z-index: 2; }
+.s-title .chip .sym { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--forest); }
+.s-title .chip .sym img { width: 28px; height: auto; }
+.s-title .chip b { display: block; font-family: var(--serif); font-weight: 400; font-size: 30px; letter-spacing: -0.02em; color: var(--ink); }
+.s-title .chip span { display: block; margin-top: 2px; font-size: 19px; color: var(--sub); }
+</style>
+<section class="s-title" data-label="Title" data-speaker-notes="Welcome the patient. Frame the visit: about 60 minutes, led by the admin team and an NP, ending with a membership and intake decision.">
+  <div class="horizon fade"><img class="ink" src="assets/ink/shoreline.webp" alt=""></div>
+  <div class="lay">
+    <div class="left">
+      <div class="mast rv" style="--d:.05s"><img src="assets/logos/OptimalLogo-Green.png" alt="Optimal"><span class="over">Patient orientation · Spring 2026 · Barrie, ON</span></div>
+      <div class="mid">
+        <div class="over rv" style="--d:.15s">Introductory meeting</div>
+        <h1 class="h1 rv" style="--d:.25s">Introductory meeting &amp; possible <em>intake</em>.</h1>
+        <p class="lede rv" style="--d:.4s">A members-only primary care clinic built for personalized, preventative health — with an added focus on longevity.</p>
+      </div>
+      <dl class="facts rv" style="--d:.6s">
+        <div><dt>Led by</dt><dd>Admin team &amp; Nurse Practitioner</dd></div>
+        <div><dt>Today's meeting</dt><dd>Up to ~60 minutes</dd></div>
+        <div><dt>Outcome</dt><dd>Membership &amp; intake decision</dd></div>
+      </dl>
+    </div>
+    <figure class="photo">
+      <div class="pic rv rv-pic" style="--d:.1s"><img class="kb" style="--kb-s:1.06;--kb-o:50% 70%;--kb-t:30s" src="assets/photo/lounge-tall.webp" alt="The Optimal Clinic lounge in Barrie: bonsai on a stone, green tile, wood benches"></div>
+      <div class="chip glass rv rv-glass" style="--d:.9s"><span class="sym"><img src="assets/logos/symbol-white.png" alt=""></span><b>Optimal · Barrie</b></div>
+    </figure>
+  </div>
+</section>

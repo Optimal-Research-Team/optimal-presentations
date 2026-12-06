@@ -1,0 +1,72 @@
+<style>
+/* ===== The Optimal Health system: shared by slides 11 to 16 (class .sys) =====
+   Words are the membership page's own (Dec 2026): the heading, its one-line
+   intro, and each step's title and sentence. "Step N of 5" is the deck's. */
+.sys .ground { position: absolute; left: 0; right: 0; bottom: 0; height: 560px; pointer-events: none; z-index: 0;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 42%); mask-image: linear-gradient(180deg, transparent 0%, #000 42%); }
+.sys .ground > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; opacity: 0.62; }
+
+/* step slides: words on the left, the stage on the right */
+.sys .col { position: absolute; left: 128px; top: 104px; bottom: 150px; width: 560px; z-index: 3; display: flex; flex-direction: column; }
+.sys .col .over { display: flex; align-items: center; gap: 14px; }
+.sys .col .over b { font-weight: 600; }
+.sys .col .h2 { margin-top: 26px; font-size: 82px; }
+.sys .col .body { margin-top: 28px; font-size: 30px; line-height: 1.42; color: var(--text); }
+.sys .steps { margin-top: auto; display: flex; flex-direction: column; border-top: 1.5px solid var(--line); }
+.sys .steps li { display: grid; grid-template-columns: 44px 1fr; align-items: center; padding: 12px 0; border-bottom: 1.5px solid var(--line); font-size: 23px; color: var(--quiet); }
+.sys .steps li i { width: 12px; height: 12px; border-radius: 50%; background: var(--line-2); justify-self: start; margin-left: 4px; }
+.sys .steps li.done i { background: var(--forest); opacity: 0.45; }
+.sys .steps li.on { color: var(--forest); font-weight: 600; }
+.sys .steps li.on i { background: var(--forest); box-shadow: 0 0 0 7px rgba(44, 78, 37, 0.16); }
+.sys .stage { position: absolute; left: 740px; right: 112px; top: 96px; bottom: 136px; z-index: 2; }
+
+/* a computer screen and a phone, drawn */
+.sys .comp { position: absolute; width: 1040px; height: 668px; border-radius: 28px; padding: 15px;
+  background: linear-gradient(160deg, #283024 0%, #0d110c 60%);
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.09), 0 0 0 1px rgba(0, 0, 0, 0.35), 0 70px 100px -60px rgba(15, 25, 12, 0.85), 0 30px 50px -40px rgba(15, 25, 12, 0.5); }
+.sys .comp::before { content: ""; position: absolute; left: 50%; top: 6px; width: 7px; height: 7px; margin-left: -3.5px; border-radius: 50%; background: #2c3529; }
+.sys .scr { position: relative; width: 100%; height: 100%; border-radius: 15px; overflow: hidden; background: var(--cream); isolation: isolate; }
+.sys .scr > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+.sys .scr::after { content: ""; position: absolute; inset: 0; z-index: 5; pointer-events: none;
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 32%); }
+.sys .phone { position: absolute; width: 290px; height: 628px; border-radius: 54px; padding: 11px;
+  background: linear-gradient(160deg, #2a3226, #0b0e0a 55%);
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.12), 0 0 0 1px rgba(0, 0, 0, 0.4), 0 60px 80px -40px rgba(15, 25, 12, 0.8); }
+.sys .phone .scr { border-radius: 44px; }
+.sys .phone .scr::before { content: ""; position: absolute; left: 50%; top: 11px; width: 84px; height: 24px; margin-left: -42px; border-radius: 14px; background: #0b0e0a; z-index: 6; }
+
+/* ---- 11: the overview ---- */
+.s-system .head { position: absolute; left: 0; right: 0; top: 110px; text-align: center; z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 26px; }
+.s-system .h1 { font-size: 118px; }
+.s-system .lede { font-size: 34px; }
+.s-system .geese { left: 1430px; top: 340px; --gx: -900px; --gy: -120px; --gt: 30s; width: 260px; }
+.s-system .rail { position: absolute; left: 128px; right: 128px; top: 476px; z-index: 3; display: grid; grid-template-columns: repeat(5, 1fr); gap: 28px; }
+.s-system .rail::before { content: ""; position: absolute; left: calc((100% - 112px) / 10); right: calc((100% - 112px) / 10); top: 29px; height: 2px; background: var(--forest); opacity: 0.32; transform-origin: left; transform: scaleX(0); }
+.s-system.in-view .rail::before { animation: draw 2.4s var(--ease) 0.6s forwards; }
+.s-system .tile { position: relative; display: flex; flex-direction: column; align-items: center; }
+.s-system .tile .dot-num { position: relative; z-index: 2; margin-bottom: 26px; }
+.s-system .card { flex: 1; width: 100%; padding: 16px 16px 26px; border-radius: 30px; display: flex; flex-direction: column; gap: 22px; }
+.s-system .thumb { position: relative; height: 216px; border-radius: 20px; overflow: hidden; background: var(--cream); box-shadow: 0 0 0 1px var(--line); }
+.s-system .thumb > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.s-system .card .h4 { padding: 0 12px; font-size: 34px; text-align: left; }
+</style>
+<section class="sys s-system" data-label="The Optimal Health system" data-speaker-notes="Five steps, in the order a member meets them. Each gets its own slide next.">
+  <div class="ground"><img class="ink" src="assets/ink/meadow.webp" alt=""></div>
+  <img class="geese ink" src="assets/ink/geese.webp" alt="">
+  <div class="head">
+    <h2 class="h1 rv" style="--d:.1s">The Optimal Health <em>system</em>.</h2>
+    <p class="lede rv" style="--d:.25s">A complete system for optimizing your preventive health.</p>
+  </div>
+  <ol class="rail">
+    <li class="tile rv" style="--d:.55s"><span class="dot-num lit">1</span>
+      <div class="card glass"><div class="thumb"><img src="assets/sys/ale-testing.webp" style="object-position:76% 62%;transform:scale(1.9);transform-origin:76% 66%" alt=""></div><h3 class="h4">Comprehensive testing</h3></div></li>
+    <li class="tile rv" style="--d:.75s"><span class="dot-num lit">2</span>
+      <div class="card glass"><div class="thumb"><img src="assets/sys/ale-live.webp" style="object-position:60% 40%;transform:scale(1.55);transform-origin:62% 52%" alt=""></div><h3 class="h4">Annual longevity assessment</h3></div></li>
+    <li class="tile rv" style="--d:.95s"><span class="dot-num lit">3</span>
+      <div class="card glass"><div class="thumb"><img src="assets/sys/plan-cover.webp" style="object-position:50% 70%" alt=""></div><h3 class="h4">Personalized health plan</h3></div></li>
+    <li class="tile rv" style="--d:1.15s"><span class="dot-num lit">4</span>
+      <div class="card glass"><div class="thumb" style="background:#fff"><img src="assets/sys/scan-woman.webp" style="object-position:50% 30%;transform:scale(1.25);transform-origin:50% 22%" alt=""></div><h3 class="h4">Quarterly body scans</h3></div></li>
+    <li class="tile rv" style="--d:1.35s"><span class="dot-num lit">5</span>
+      <div class="card glass"><div class="thumb"><img src="assets/sys/portal-home-phone.webp" style="object-position:50% 0" alt=""></div><h3 class="h4">Member portal</h3></div></li>
+  </ol>
+</section>

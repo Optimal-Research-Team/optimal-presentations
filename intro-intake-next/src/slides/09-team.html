@@ -1,0 +1,61 @@
+<style>
+.s-team .lay { position: absolute; inset: 0; padding: 104px 128px 132px; display: flex; flex-direction: column; }
+.s-team .head { display: flex; justify-content: space-between; align-items: flex-end; }
+.s-team .head .h2 { margin-top: 22px; }
+.s-team .head .count { padding-bottom: 14px; font-size: 25px; font-weight: 600; color: var(--quiet); letter-spacing: -0.01em; }
+.s-team .ringed { position: relative; display: inline-block; }
+.s-team .ring { position: absolute; left: -10px; top: -4px; width: calc(100% + 30px); height: calc(100% + 12px); overflow: visible; pointer-events: none; }
+.s-team .ring path { fill: none; stroke: var(--forest); stroke-opacity: .55; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.s-team.in-view .ring path { animation: s-team-ring 1.4s var(--ease) 1s forwards; }
+@keyframes s-team-ring { to { stroke-dashoffset: 0; } }
+.s-team .grid { margin-top: auto; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: auto auto auto auto; column-gap: 32px; }
+.s-team .np { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; }
+.s-team .face { position: relative; height: 300px; border-radius: 30px; box-shadow: var(--lift-soft); }
+.s-team .face > img { object-position: 50% 21%; }
+.s-team .face.santos > img { object-position: 50% 22%; transform: translate(12px, 20px) scale(1.36); transform-origin: 45% 34%; }
+.s-team .name { margin-top: 26px; white-space: nowrap; font-family: var(--serif); font-size: 30px; line-height: 1.1; letter-spacing: -0.025em; color: var(--ink); }
+.s-team .role { margin-top: 10px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 22px; font-weight: 600; letter-spacing: -0.005em; }
+.s-team .role .cred { color: var(--forest); }
+.s-team .role .where { color: var(--quiet); }
+.s-team .bio { margin-top: 16px; padding-top: 16px; border-top: 1.5px solid var(--line); font-size: 24px; line-height: 1.38; color: var(--sub); text-wrap: pretty; }
+@media (prefers-reduced-motion: reduce) { .s-team.in-view .ring path { animation-duration: 0.01s; animation-delay: 0s; } }
+@media print { .s-team .ring path { stroke-dashoffset: 0 !important; animation: none !important; } }
+</style>
+<section class="s-team" data-label="Care team" data-speaker-notes="Introduce the NPs. Members are assigned a primary NP but can see others.">
+  <div class="lay">
+    <div class="head">
+      <div>
+        <div class="over rv" style="--d:.1s">Your care team</div>
+        <h2 class="h2 rv" style="--d:.2s">Meet the <span class="ringed"><em>team</em><svg class="ring" viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M108 9C62 6 12 20 7 50c-5 30 46 44 104 42 57-2 86-22 82-46-4-25-46-38-98-36"/></svg></span>.</h2>
+      </div>
+      <div class="count rv" style="--d:.3s">4 nurse practitioners (and growing)</div>
+    </div>
+
+    <div class="grid">
+      <article class="np rv" style="--d:.4s">
+        <div class="pic face"><img src="assets/team/oostwoud.webp" alt="NP Oostwoud"></div>
+        <div class="name">NP Oostwoud, MN, PHC-NP</div>
+        <div class="role"><span class="cred">PHC-Nurse Practitioner</span><span class="where">Barrie</span></div>
+        <p class="bio">Brings years of clinical experience in ER and outpatient settings, including remote and Indigenous care.</p>
+      </article>
+      <article class="np rv" style="--d:.52s">
+        <div class="pic face"><img src="assets/team/deol.webp" alt="NP Deol"></div>
+        <div class="name">NP Deol, PHC-NP</div>
+        <div class="role"><span class="cred">PHC-Nurse Practitioner</span><span class="where">Barrie</span></div>
+        <p class="bio">NP Deol is the Clinical Director at Optimal Clinic, a professor at Seneca and adjunct lecturer at the University of Toronto, and a provider in our Longevity Membership Core program.</p>
+      </article>
+      <article class="np rv" style="--d:.64s">
+        <div class="pic face santos"><img src="assets/team/santos.webp" alt="NP Santos"></div>
+        <div class="name">NP Santos, MN, PHC-NP</div>
+        <div class="role"><span class="cred">PHC-Nurse Practitioner</span><span class="where">Barrie</span></div>
+        <p class="bio">Brings decades of healthcare experience across outpatient and inpatient settings. Her practice is in Barrie.</p>
+      </article>
+      <article class="np rv" style="--d:.76s">
+        <div class="pic face"><img src="assets/team/xu.webp" alt="NP Xu"></div>
+        <div class="name">NP Xu, MN, PHC-NP</div>
+        <div class="role"><span class="cred">PHC-Nurse Practitioner</span><span class="where">Virtual</span></div>
+        <p class="bio">Brings a wide range of clinical experience in geriatrics and primary care. She provides virtual care to members.</p>
+      </article>
+    </div>
+  </div>
+</section>
