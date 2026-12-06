@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<meta name="version" content="optimal-presentations v2.7.0">
+<meta name="version" content="optimal-presentations v2.7.1">
 <meta name="theme-color" content="#FFFCF7">
 <title>Presentations — Optimal Clinic, Barrie</title>
 <link rel="icon" href="assets/logos/symbol-green-nobg.png">
@@ -440,7 +440,7 @@
 
   // Fade the page, then hand off to the deck.
   const open = (href) => {
-    try { localStorage.setItem('optimal-presentations:last', current?.dataset.key || ''); } catch (e) {}
+    try { localStorage.setItem('optimal-presentations:last', current?.getAttribute('href') || ''); } catch (e) {}
     if (reduce) { location.href = href; return; }
     main.classList.add('leaving');
     setTimeout(() => { location.href = href; }, 200);
@@ -472,7 +472,9 @@
   // Start on the deck opened last on this screen (a per-device convenience).
   let last = null;
   try { last = localStorage.getItem('optimal-presentations:last'); } catch (e) {}
-  select(rows.find((r) => r.dataset.key === last) || rows[0]);
+  // Remembered by path, so adding or moving a row never moves the mark. (An old value was a row
+  // number, which no longer says which deck it meant: it matches nothing and the first row shows.)
+  select(rows.find((r) => r.getAttribute('href') === last) || rows[0]);
 
   // Back button restores this page from the bfcache, still faded. Bring it back.
   addEventListener('pageshow', (e) => { if (e.persisted) main.classList.remove('leaving'); });

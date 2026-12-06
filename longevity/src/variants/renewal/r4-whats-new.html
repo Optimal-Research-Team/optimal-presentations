@@ -8,7 +8,9 @@
 .s-new .asof { padding-bottom: 14px; font-size: 23px; font-weight: 600; color: var(--quiet); letter-spacing: -0.005em; }
 .s-new .cards { position: absolute; left: 128px; right: 128px; top: 286px; bottom: 132px; z-index: 2; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 26px; }
 .s-new .card { display: flex; flex-direction: column; overflow: hidden; }
-.s-new .card .pic { flex: none; height: 214px; border-radius: 0; }
+/* Four cards: the picture gives up 22px so the longest card (two-line title, five lines of words)
+   keeps clear air above its rule instead of sitting on it. */
+.s-new .card .pic { flex: none; height: 192px; border-radius: 0; }
 .s-new .card .pic > img { object-position: var(--op, 50% 50%); }
 .s-new .card .txt { flex: 1; display: flex; flex-direction: column; padding: 24px 30px 26px; min-height: 0; }
 .s-new .card .when { font-size: 21px; font-weight: 600; color: var(--quiet); }

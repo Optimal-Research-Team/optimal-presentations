@@ -767,7 +767,9 @@ deck-stage > section[data-deck-active] { z-index: 2; transition: opacity 0.55s v
 .s-new .asof { padding-bottom: 14px; font-size: 23px; font-weight: 600; color: var(--quiet); letter-spacing: -0.005em; }
 .s-new .cards { position: absolute; left: 128px; right: 128px; top: 286px; bottom: 132px; z-index: 2; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 26px; }
 .s-new .card { display: flex; flex-direction: column; overflow: hidden; }
-.s-new .card .pic { flex: none; height: 214px; border-radius: 0; }
+/* Four cards: the picture gives up 22px so the longest card (two-line title, five lines of words)
+   keeps clear air above its rule instead of sitting on it. */
+.s-new .card .pic { flex: none; height: 192px; border-radius: 0; }
 .s-new .card .pic > img { object-position: var(--op, 50% 50%); }
 .s-new .card .txt { flex: 1; display: flex; flex-direction: column; padding: 24px 30px 26px; min-height: 0; }
 .s-new .card .when { font-size: 21px; font-weight: 600; color: var(--quiet); }
@@ -1273,7 +1275,7 @@ deck-stage > section[data-deck-active] { z-index: 2; transition: opacity 0.55s v
 </section>
 
 <!-- variants/renewal/26-part2.html -->
-<section class="divider nature on-dark s-part2" data-part data-label="Part 2 divider" data-speaker-notes="Part 2: what has been added at the clinic since the member joined. Hand over from the nurse practitioner to the care coordinator here.">
+<section class="divider nature on-dark s-part2" data-part data-label="Part 2 divider" data-speaker-notes="Part 2: what has been added at the clinic since the member joined.">
   <div class="div-photo dev kb" style="--dd:1.15s;--dt:3.8s;--kb-s:1.06;--kb-o:66% 56%;--kb-t:30s">
     <img class="dev-ink" src="../assets/ink/fern.webp" alt="">
     <div class="dev-photo"><img src="../assets/ink/fern-photo.webp" alt="Fern fiddleheads uncurling on a mossy forest floor in morning light"><span class="veil"></span></div>
@@ -1287,7 +1289,7 @@ deck-stage > section[data-deck-active] { z-index: 2; transition: opacity 0.55s v
 </section>
 
 <!-- variants/renewal/r4-whats-new.html -->
-<section class="s-new" data-label="What's new" data-speaker-notes="What the clinic has added, newest first. Included with membership: VO₂ max testing, Running gait analysis. Paid for separately: IV iron infusions, Hyperbaric oxygen therapy. Every card can be booked today. Cards built December 6, 2026 from whats-new.json; each retires on its own date.">
+<section class="s-new" data-label="What's new" data-speaker-notes="What the clinic has added, newest first. Included with membership: VO₂ max testing, Running gait analysis. Paid for separately: IV iron infusions, Hyperbaric oxygen therapy. Every card can be booked today. Cards built December 6, 2026 from whats-new.json; a card leaves the slide the next time the deck is rebuilt after its retire date.">
   <div class="head">
     <div>
       <div class="over rv" style="--d:.1s">New at the clinic</div>
@@ -1324,7 +1326,7 @@ deck-stage > section[data-deck-active] { z-index: 2; transition: opacity 0.55s v
       </div>
     </article>
     <article class="card paper rv rv-glass incl" style="--d:0.87s">
-      <div class="pic"><img class="kb" style="--kb-s:1.06;--kb-t:30s;--op:50% 50%" src="../assets/new/gait.webp" alt="The Visbody Creator600 gait-analysis treadmill"></div>
+      <div class="pic"><img class="kb" style="--kb-s:1.06;--kb-t:30s;--op:50% 22%" src="../assets/new/gait.webp" alt="The Visbody Creator600 gait-analysis treadmill"></div>
       <div class="txt">
         <div class="when">New in May 2026</div>
         <h3>Running gait analysis</h3>
@@ -1377,7 +1379,7 @@ deck-stage > section[data-deck-active] { z-index: 2; transition: opacity 0.55s v
 </section>
 
 <!-- slides/22-plans.html -->
-<section class="s-plans" data-label="Membership plans" data-speaker-notes="The renewal: $1,495 for the year, charged automatically on the renewal date. Families of 2+ adults: 10% off annual, $1,345.50 per adult. To show that price here, switch Family discount on at the preparation screen (Edit name goes back to it). Fees are HSA-eligible. There is no separate renewal price.">
+<section class="s-plans" data-label="Membership plans" data-speaker-notes="The renewal: $1,495 for the year, charged automatically on the renewal date. Families of 2+ adults: 10% off annual, $1,345.50 per adult. This slide shows the family price only if Family discount was switched on at the preparation screen before the deck began; to change it now, reload the page and set the deck up again. Fees are HSA-eligible. There is no separate renewal price.">
   <div class="pic ph rv rv-fade" style="--d:0s"><img class="kb" style="--kb-s:1.06;--kb-o:30% 50%;--kb-t:30s" src="../assets/photo/price-reception.webp" alt="The Optimal Clinic reception and lounge in Barrie"><span class="veil"></span></div>
   <div class="head">
     <div class="over rv" style="--d:.1s">Your renewal</div>
@@ -1765,6 +1767,8 @@ deck-stage > section[data-deck-active] { z-index: 2; transition: opacity 0.55s v
     if (started || coverStage.hidden || coverStage.classList.contains('fade-out')) return;
     const up = !welcome.hidden && !welcome.classList.contains('fade-out');
     if (!up) return;
+    // "Edit name" has the focus: Enter or Space is that button's own click (back to preparation), not Begin.
+    if ((e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') && e.target instanceof Element && e.target.closest('#welcome-back')) return;
     if (['ArrowRight', 'Enter', ' ', 'Spacebar', 'PageDown'].includes(e.key)) { e.preventDefault(); begin(); }
     else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); backToPrep(); }
   });

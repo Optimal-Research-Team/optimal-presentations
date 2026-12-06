@@ -96,21 +96,31 @@ family plan noted beside it. On, it shows the family price, $1,345.50 a year
 per adult (the Stripe price "Longevity Membership Core - Family Discount"),
 and the family pane says it is applied. The switch is a class on the slide:
 not stored, not sent, not in the address; a reload sets it back to Off. "Edit
-name" on the welcome screen goes back to it. If the $1,495 list price ever
-changes, the renewal build stops until the family figure in `tools/build.py`
-is checked too.
+name" on the welcome screen goes back to it; once the deck has begun, only a
+reload does. Both prices are set once, as `LIST_PRICE` and `FAMILY_PRICE` at
+the top of `tools/build.py`, and feed the price slide and the switch's hint
+alike. If the list price on the shared price slide ever changes, the build
+stops (and writes none of the five decks) until both are checked.
 
 **What's new changes; the rest doesn't.** `src/variants/renewal/whats-new.json`
 is the one list of new services. Each item has a `start` and a `retire` date,
 whether it is `included` in membership, what it costs and how to book it. A
 build shows the items live that day, newest first, four at most, and stops if
-there are none. Review the list each quarter: add what launched, check each
-`retire` date, and rebuild. Only list something a member can book today.
+there are none (it also stops on a mistyped date or a missing picture, and says
+which items it left off when more than four are live). Nothing retires by
+itself: a card stays on the live deck until someone rebuilds and pushes. Review
+the list each quarter: add what launched, check each `retire` date, and
+rebuild. Only list something a member can book today.
 
 ```bash
-python3 tools/build.py --deck renewal                    # as of today
+python3 tools/build.py --deck renewal                    # as of today, into renewal/index.html
 python3 tools/build.py --deck renewal --date 2027-06-01  # preview a later date
+python3 tools/build.py --deck tour --only 05,29          # preview just those slides
 ```
+
+`--date` and `--only` are previews. They write to `preview/index.html`
+(git-ignored; open `/longevity/preview/` on the local server) and never touch a
+live deck.
 
 The card pictures in `assets/new/` are the live site's own pictures of each
 service. A deck's variant folder may also hold `deck.css`, `deck.js` and

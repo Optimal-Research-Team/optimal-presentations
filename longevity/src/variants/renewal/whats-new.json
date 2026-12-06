@@ -1,8 +1,10 @@
 {
   "_readme": [
     "What's new at Optimal: the rotating cards in the renewal deck (Part 2).",
-    "tools/build.py shows an item only from its start date until the day before its retire date,",
-    "newest first, four at most. Review every quarter. Nothing goes in here that a member cannot book today.",
+    "A build shows an item only from its start date until the day before its retire date, newest first,",
+    "four at most. Nothing changes by itself: the deck is a built page, so a card stays on screen until",
+    "someone rebuilds (python3 tools/build.py) and pushes. Review every quarter. Dates are YYYY-MM-DD; a",
+    "mistyped date or picture stops the build. Nothing goes in here that a member cannot book today.",
     "Every fact below is the live site's own (source = the page it was taken from). Check the page before changing a card.",
     "included: true means it is part of the Longevity membership; false means it is paid for separately.",
     "image: a picture in ../../../assets/new/ (the live site's own pictures). focus: object-position for the crop."
@@ -61,7 +63,7 @@
       "detail": "Ask the front desk to book yours.",
       "image": "assets/new/gait.webp",
       "alt": "The Visbody Creator600 gait-analysis treadmill",
-      "focus": "50% 50%",
+      "focus": "50% 22%",
       "source": "beoptimal.ca/services/creator-600"
     }
   ]

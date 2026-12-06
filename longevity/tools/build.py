@@ -18,10 +18,12 @@ The decks are written in pieces so they can be worked on a slide at a time:
                      <style> blocks; they are lifted into the page head.
   src/variants/<v>/  slides only one deck has, or a deck's own copy of a
                      shared slide (same file name wins). A deck may also keep
-                     here: deck.css (appended to the page's styles), deck.js
-                     (appended to the runtime), prep-extra.html (a control for
-                     the preparation screen, placed above its buttons) and
-                     whats-new.json (dated cards; see the renewal deck).
+                     here: deck.css (placed after the shared styles and BEFORE
+                     the slides' own, so a slide's rule of equal weight wins),
+                     deck.js (appended to the runtime), prep-extra.html (a
+                     control for the preparation screen, placed above its
+                     buttons) and whats-new.json (dated cards; see the renewal
+                     deck).
 
 Each deck below lists its slides in order and the wording it changes. Every
 edit must match exactly once, so a reworded source slide fails the build
@@ -29,11 +31,14 @@ instead of silently keeping the wrong words in one deck.
 
   python3 tools/build.py                          -> all five decks
   python3 tools/build.py --deck tour              -> one deck
-  python3 tools/build.py --deck tour --only 05,29 --out /tmp/x.html
-                                                  -> a review page with just those slides
+  python3 tools/build.py --deck tour --only 05,29  -> a review page with just those slides
   python3 tools/build.py --deck renewal --date 2027-06-01
                                                   -> the renewal deck as it would build that day
                                                      (which "what's new" cards are live)
+
+--only and --date are previews. They never touch a live deck: without --out
+they write to preview/index.html (git-ignored; open it at /longevity/preview/).
+Nothing is written at all unless every deck in the run builds cleanly.
 """
 import argparse
 import html
@@ -43,6 +48,7 @@ from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+PREVIEW = ROOT / "preview" / "index.html"    # same depth as a deck, so its asset paths resolve
 SRC = ROOT / "src"
 
 SHARED = ["01-title", "02-mission", "03-this-is-optimal", "05-agenda", "07-part1", "08-highlights",
@@ -78,6 +84,12 @@ def step_rows(rows):
 
 STEPS_OL = (r'(<ol class="steps">\n).*?(\n      </ol>)', True)
 AGENDA_OL = (r'<ol>\n.*?\n      </ol>', True)
+
+# The renewal deck's two prices (see its entry in DECKS).
+LIST_PRICE = "$1,495"
+FAMILY_PRICE = "$1,345.50"                       # 10% off, per adult, billed yearly
+FAMILY_DOLLARS, _, _cents = FAMILY_PRICE.partition(".")
+FAMILY_CENTS = "." + _cents if _cents else ""
 
 DECKS = {
     # ── the full first visit: the redesign's own words ──
@@ -241,6 +253,11 @@ DECKS = {
 
     # ── returning members, at the annual review: the system again, what's new, the renewal ──
     "renewal": dict(
+        # The two prices the renewal deck states, kept in ONE place: the price slide's edits and the
+        # preparation screen's switch both read them. LIST_PRICE must match the shared price slide
+        # (the edits below match on it, so a new list price stops the build); then check FAMILY_PRICE
+        # against Stripe ("Longevity Membership Core - Family Discount") before changing it here.
+        fill={"{{LIST_PRICE}}": LIST_PRICE, "{{FAMILY_PRICE}}": FAMILY_PRICE},
         title="Annual Review &amp; Renewal — Optimal Clinic",
         deck_name="Annual Review & Renewal — Optimal Clinic, Barrie",
         doc="Optimal — Annual Review — ",
@@ -270,21 +287,20 @@ DECKS = {
             ],
             "22-plans": [
                 ('data-speaker-notes="Annual $1,495. Families of 2+ adults: 10% off annual. Fees are HSA-eligible."',
-                 'data-speaker-notes="The renewal: $1,495 for the year, charged automatically on the renewal date. Families of 2+ adults: 10% off annual, $1,345.50 per adult. To show that price here, switch Family discount on at the preparation screen (Edit name goes back to it). Fees are HSA-eligible. There is no separate renewal price."'),
+                 f'data-speaker-notes="The renewal: {LIST_PRICE} for the year, charged automatically on the renewal date. Families of 2+ adults: 10% off annual, {FAMILY_PRICE} per adult. This slide shows the family price only if Family discount was switched on at the preparation screen before the deck began; to change it now, reload the page and set the deck up again. Fees are HSA-eligible. There is no separate renewal price."'),
                 ('style="--d:.1s">Pricing</div>', 'style="--d:.1s">Your renewal</div>'),
                 ("Membership <em>plans</em>.", "Your next <em>year</em>."),
-                # the family price (Stripe: Longevity Membership Core - Family Discount, $1,345.50/year), shown
-                # when the preparation screen's switch is on. These match on $1,495, so a new list price stops
-                # the build until the family figure is checked too.
+                # the family price, shown when the preparation screen's switch is on. These match on the
+                # list price, so a new one stops the build until both figures above are checked.
                 ('<div class="over">Annual billing</div>', '<div class="over">Annual billing<span class="if-fam"> · family plan</span></div>'),
-                ('<div class="amt num"><b data-count>$1,495</b><span>/year</span></div>',
-                 '<div class="amt num std-amt"><b data-count>$1,495</b><span>/year</span></div>\n'
-                 '    <div class="amt num fam-amt"><b data-count>$1,345</b><span class="tail"><span class="cents">.50</span><span class="per">/year</span></span></div>'),
+                (f'<div class="amt num"><b data-count>{LIST_PRICE}</b><span>/year</span></div>',
+                 f'<div class="amt num std-amt"><b data-count>{LIST_PRICE}</b><span>/year</span></div>\n'
+                 f'    <div class="amt num fam-amt"><b data-count>{FAMILY_DOLLARS}</b><span class="tail"><span class="cents">{FAMILY_CENTS}</span><span class="per">/year</span></span></div>'),
                 ('<p class="renew">Renews once a year.</p>', '<p class="renew"><span class="if-fam">Per adult. </span>Renews once a year.</p>'),
                 ('<div class="over">Family plan</div>', '<div class="over">Family plan<span class="if-fam"> · applied</span></div>'),
                 ("<p>For families of 2 or more adults, fees are discounted 10% on the annual plan.</p>",
                  '<p class="if-std">For families of 2 or more adults, fees are discounted 10% on the annual plan.</p>\n'
-                 '    <p class="if-fam">Applied to your renewal: $1,495 becomes $1,345.50 a year for each adult.</p>'),
+                 f'    <p class="if-fam">Applied to your renewal: {LIST_PRICE} becomes {FAMILY_PRICE} a year for each adult.</p>'),
             ],
             "23-cancellation": [
                 ("During the notice period, focus is continuity for existing concerns.\"",
@@ -310,7 +326,30 @@ def news(deck, when):
     """The "what's new" cards: items live on `when`, newest first, four at most."""
     items = json.loads((SRC / "variants" / deck / "whats-new.json").read_text())["items"]
     day = when.isoformat()
-    live = sorted((x for x in items if x["start"] <= day < x["retire"]), key=lambda x: x["start"], reverse=True)[:4]
+    need = ("id", "start", "retire", "title", "what", "included", "cost", "detail", "image", "alt")
+    for x in items:                                  # a typo here must stop the build, not hide a card
+        name = x.get("id", "?")
+        missing = [k for k in need if k not in x]
+        if missing:
+            raise SystemExit(f"whats-new.json: item {name!r} has no {', '.join(missing)}")
+        for k in ("start", "retire"):
+            if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(x[k])):
+                raise SystemExit(f"whats-new.json: item {name!r}: {k} must be a date like 2026-09-08, not {x[k]!r}")
+            try:
+                date.fromisoformat(x[k])
+            except ValueError:
+                raise SystemExit(f"whats-new.json: item {name!r}: {k} {x[k]!r} is not a real date")
+        if not x["start"] < x["retire"]:
+            raise SystemExit(f"whats-new.json: item {name!r}: retire ({x['retire']}) must be after start ({x['start']})")
+        if not isinstance(x["included"], bool):
+            raise SystemExit(f"whats-new.json: item {name!r}: included must be true or false")
+        if not (ROOT / x["image"]).is_file():
+            raise SystemExit(f"whats-new.json: item {name!r}: picture {x['image']} is not in longevity/")
+    current = sorted((x for x in items if x["start"] <= day < x["retire"]), key=lambda x: x["start"], reverse=True)
+    live, dropped = current[:4], current[4:]
+    if dropped:
+        print(f"  note: {len(current)} \"what's new\" items are live on {day}; the slide holds four. "
+              f"Left off (oldest): {', '.join(x['id'] for x in dropped)}")
     if not live:
         raise SystemExit(f"{deck}: no \"what's new\" item is live on {day}. Add one to whats-new.json, "
                          f"or take the Part 2 slides out of the deck.")
@@ -333,7 +372,7 @@ def news(deck, when):
     notes = "What the clinic has added, newest first. " \
         + (f"Included with membership: {', '.join(incl)}. " if incl else "") \
         + (f"Paid for separately: {', '.join(extra)}. " if extra else "") \
-        + f"Every card can be booked today. Cards built {when.strftime('%B %-d, %Y')} from whats-new.json; each retires on its own date."
+        + f"Every card can be booked today. Cards built {when.strftime('%B %-d, %Y')} from whats-new.json; a card leaves the slide the next time the deck is rebuilt after its retire date."
     return {"{{NEWS_CARDS}}": "\n".join(cards), "{{NEWS_N}}": str(len(live)),
             "{{NEWS_ASOF}}": f"As of {when.strftime('%B %Y')}", "{{NEWS_NOTES}}": e(notes)}
 
@@ -401,8 +440,14 @@ def build(deck, only=None, out=None, when=None):
 
     cover_edits = list(cfg["covers"])
     if (own / "prep-extra.html").exists():     # a deck's own control, above the preparation screen's buttons
-        cover_edits.append(('          <div class="prep-actions">\n',
-                            (own / "prep-extra.html").read_text() + '          <div class="prep-actions">\n'))
+        extra = (own / "prep-extra.html").read_text()
+        for mark, value in cfg.get("fill", {}).items():
+            if mark not in extra:
+                raise SystemExit(f"{deck}/prep-extra.html: expected {mark}")
+            extra = extra.replace(mark, value)
+        if "{{" in extra:
+            raise SystemExit(f"{deck}/prep-extra.html: an unfilled {{{{…}}}} mark is left")
+        cover_edits.append(('          <div class="prep-actions">\n', extra + '          <div class="prep-actions">\n'))
     covers = apply((SRC / "covers.html").read_text(), cover_edits, f"{deck}/covers")
     runtime = apply((SRC / "runtime.js").read_text(), [
         ("Runtime for the Introductory Meeting & Possible Intake deck.", f"Runtime for the {cfg['deck_name'].split(' — ')[0]} deck."),
@@ -422,22 +467,38 @@ def build(deck, only=None, out=None, when=None):
                  .replace("{{RUNTIME}}", runtime))
     page = relocate(page)
     dest = Path(out) if out else ROOT / deck / "index.html"
-    dest.parent.mkdir(parents=True, exist_ok=True)
-    dest.write_text(page)
-    print(f"{deck}: {len(slides)} slides -> {dest.relative_to(ROOT) if dest.is_relative_to(ROOT) else dest}")
+    return dest, page, len(slides)
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--deck", choices=list(DECKS), help="build one deck (default: all)")
-    ap.add_argument("--only", help="comma-separated slide-name prefixes, e.g. 05,29")
+    ap.add_argument("--only", help="a preview: comma-separated slide-name prefixes, e.g. 05,29 (needs --deck)")
     ap.add_argument("--out", help="write here instead of <deck>/index.html (needs --deck)")
-    ap.add_argument("--date", help="YYYY-MM-DD: build dated cards as of this day (default: today)")
+    ap.add_argument("--date", help="a preview: YYYY-MM-DD, build dated cards as of this day (needs --deck)")
     a = ap.parse_args()
-    if a.out and not a.deck:
-        raise SystemExit("--out needs --deck")
-    for deck in ([a.deck] if a.deck else DECKS):
-        build(deck, a.only, a.out, date.fromisoformat(a.date) if a.date else None)
+    if (a.out or a.only or a.date) and not a.deck:
+        raise SystemExit("--out, --only and --date need --deck")
+    when = None
+    if a.date:
+        try:
+            when = date.fromisoformat(a.date)
+        except ValueError:
+            raise SystemExit(f"--date must be a date like 2027-06-01, not {a.date!r}")
+        if a.date and "news" not in DECKS[a.deck]:
+            raise SystemExit(f"--date only changes a deck with dated cards; {a.deck} has none")
+    # A partial deck or another day's cards is a preview: it must never land on a live deck.
+    preview = bool(a.only or a.date)
+    out = a.out or (PREVIEW if preview else None)
+    if preview and Path(out).resolve() in {(ROOT / d / "index.html").resolve() for d in DECKS}:
+        raise SystemExit("--only and --date are previews: --out cannot be a live deck's index.html")
+    # Build everything first, write only when every deck built: one failing deck leaves the rest untouched.
+    built = [(deck, *build(deck, a.only, out, when)) for deck in ([a.deck] if a.deck else DECKS)]
+    for deck, dest, page, n in built:
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_text(page)
+        where = dest.relative_to(ROOT) if dest.is_relative_to(ROOT) else dest
+        print(f"{deck}: {n} slides -> {where}" + ("   (a preview; the live deck was not touched)" if preview else ""))
 
 
 if __name__ == "__main__":

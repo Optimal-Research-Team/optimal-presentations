@@ -304,6 +304,8 @@
     if (started || coverStage.hidden || coverStage.classList.contains('fade-out')) return;
     const up = !welcome.hidden && !welcome.classList.contains('fade-out');
     if (!up) return;
+    // "Edit name" has the focus: Enter or Space is that button's own click (back to preparation), not Begin.
+    if ((e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') && e.target instanceof Element && e.target.closest('#welcome-back')) return;
     if (['ArrowRight', 'Enter', ' ', 'Spacebar', 'PageDown'].includes(e.key)) { e.preventDefault(); begin(); }
     else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); backToPrep(); }
   });
