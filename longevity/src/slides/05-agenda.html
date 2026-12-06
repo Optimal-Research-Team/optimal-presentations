@@ -20,6 +20,10 @@
 .s-agenda .who.branch { display: inline-flex; align-items: center; gap: 14px; color: var(--forest); }
 .s-agenda .who.branch svg { width: 30px; height: 30px; flex: none; }
 .s-agenda .step.is-branch .dot-num { background: var(--sage); box-shadow: 0 0 0 1.5px rgba(44, 78, 37, 0.38); }
+/* three-part agendas (walk-in, intake): taller rows, so the list fills the column the way four rows do */
+.s-agenda .steps:has(li:first-child:nth-last-child(3)) .step { min-height: 182px; grid-template-columns: 58px minmax(0, 1fr) 220px; }
+.s-agenda .steps:has(li:first-child:nth-last-child(3)) .step h3 { font-size: 44px; }
+.s-agenda .steps:has(li:first-child:nth-last-child(3)) .spine { top: 86px; bottom: 86px; }
 </style>
 <section class="s-agenda" data-label="Agenda" data-speaker-notes="Walk the four parts. Flag the two branch points — goal alignment, and intake now or later. Payment happens at the front desk.">
   <figure class="pic desk rv rv-pic" style="--d:.05s">

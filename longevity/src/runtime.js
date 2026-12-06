@@ -61,38 +61,30 @@
   });
   window.addEventListener('beforeprint', () => counters.forEach((c) => { c.el.textContent = c.text; }));
 
-  /* Geese: each flock is drawn, not pictured. A V of birds whose wings beat,
-     each a little out of step and bobbing on the air, while kit.css carries
-     the whole flock across the sky. Replaces every img.geese in place. */
-  const NS = 'http://www.w3.org/2000/svg';
-  const WINGS = [
-    'M-16 -9 Q-8 -7.5 0 1 Q8 -7.5 16 -9',    // up
-    'M-17.5 -1 Q-8 -3.5 0 1 Q8 -3.5 17.5 -1', // through
-    'M-13.5 8 Q-7 -0.5 0 1 Q7 -0.5 13.5 8',  // down
-  ];
-  const FLOCK = [[26, 70, 1], [60, 54, 0.94], [95, 40, 0.9], [131, 27, 0.86], [167, 15, 0.82], [62, 88, 0.95], [98, 103, 0.9], [135, 117, 0.85]];
-  const flock = (img) => {
-    const svg = document.createElementNS(NS, 'svg');
-    svg.setAttribute('viewBox', '0 0 300 136');
-    svg.setAttribute('aria-hidden', 'true');
-    svg.setAttribute('class', img.getAttribute('class'));
-    if (img.getAttribute('style')) svg.setAttribute('style', img.getAttribute('style'));
-    FLOCK.forEach(([x, y, k], i) => {
-      const beat = (0.86 + ((i * 37) % 9) * 0.04).toFixed(2);
-      const g = document.createElementNS(NS, 'g');
-      g.setAttribute('transform', `translate(${x} ${y}) scale(${k})`);
-      g.innerHTML =
-        `<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -3;0 0" dur="${(2.6 + (i % 4) * 0.3).toFixed(1)}s" begin="-${(i * 0.7).toFixed(1)}s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1"/>` +
-        `<path d="${WINGS[0]}" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">` +
-        `<animate attributeName="d" values="${WINGS[0]};${WINGS[1]};${WINGS[2]};${WINGS[1]};${WINGS[0]}" keyTimes="0;0.22;0.42;0.7;1" dur="${beat}s" begin="-${((i * 0.29) % 1).toFixed(2)}s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1"/></path>` +
-        `<ellipse cx="0" cy="1.6" rx="2.6" ry="1.7" fill="currentColor"/></g>`;
-      svg.appendChild(g);
+  /* Geese: a real flock (footage keyed to paper, kit.css multiplies it in).
+     It crosses once when its screen comes up, then again every so often
+     while the screen stays up. Still and hidden for reduced motion. */
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const geese = (scope, on) => {
+    if (!scope) return;
+    scope.querySelectorAll('video.geese').forEach((v) => {
+      clearTimeout(v._fly);
+      v.onended = null;
+      if (!on || calm.matches) { v.pause(); v.classList.remove('fly'); return; }
+      const fly = () => {
+        v.classList.remove('fly');
+        try { v.currentTime = 0; } catch (e) {}
+        void v.offsetWidth;
+        v.classList.add('fly');
+        const p = v.play();
+        if (p && p.catch) p.catch(() => {});
+      };
+      v.onended = () => { v._fly = setTimeout(fly, 18000); };
+      v._fly = setTimeout(fly, Number(v.dataset.delay || 900));
     });
-    img.replaceWith(svg);
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches && svg.pauseAnimations) svg.pauseAnimations();
   };
-  document.querySelectorAll('img.geese').forEach(flock);
 
+  const NS = 'http://www.w3.org/2000/svg';
   /* Part numbers: an outline of the same numeral, laid exactly over the text
      (which keeps the layout), draws itself in and then fills (kit.css). */
   const drawNums = () => document.querySelectorAll('.divider .div-num').forEach((el) => {
@@ -165,6 +157,7 @@
       setTimeout(() => {
         if (current === prev) return;
         prev.classList.remove('in-view', 'cont');
+        geese(prev, false);
         const h = hookOf(prev);
         if (h && h.leave) h.leave(prev);
       }, 600);
@@ -175,6 +168,7 @@
     placePip(s, prev);
     replay(s);
     if (live) countUp(s);
+    geese(s, live);
     const h = hookOf(s);
     if (live && h && h.enter) h.enter(s);
   };
@@ -187,6 +181,7 @@
   };
   window.__deckStop = () => {
     live = false;
+    geese(current, false);
     const h = hookOf(current);
     if (h && h.leave) h.leave(current);
   };
@@ -275,12 +270,14 @@
     coverTimer = setTimeout(() => { prep.hidden = true; }, 640);
     requestAnimationFrame(() => requestAnimationFrame(() => {
       welcome.classList.add('is-on');
+      geese(welcome, true);
       beginBtn.focus({ preventScroll: true });
     }));
   };
   const backToPrep = () => {
     clearTimeout(coverTimer);
     welcome.classList.add('fade-out');
+    geese(welcome, false);
     prep.hidden = false;
     prep.classList.remove('fade-out');
     coverTimer = setTimeout(() => { welcome.hidden = true; welcome.classList.remove('is-on'); }, 640);
@@ -292,6 +289,7 @@
     clearTimeout(coverTimer);
     window.__deckLocked = false;
     coverStage.classList.add('fade-out');
+    geese(welcome, false);
     coverTimer = setTimeout(() => { coverStage.hidden = true; }, 640);
     if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
     exportFab.hidden = false;

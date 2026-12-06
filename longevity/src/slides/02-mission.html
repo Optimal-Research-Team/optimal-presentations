@@ -3,14 +3,14 @@
 .s-mission .dev > img { object-position: 50% 100%; }
 .s-mission .sky { position: absolute; left: 0; right: 0; top: 150px; text-align: center; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 34px; }
 .s-mission .h1 { font-size: 112px; line-height: 1.02; max-width: 1480px; }
-.s-mission .geese { left: 1330px; top: 470px; --gx: -760px; --gy: -90px; --gt: 24s; }
+.s-mission .geese { left: 760px; top: 440px; --gw: 1040px; --gx: -240px; --gy: -30px; }
 </style>
 <section class="s-mission" data-label="Mission" data-speaker-notes="Our mission in one line.">
   <div class="dev" style="--dd:1.6s;--dt:4s">
     <img class="dev-ink ink" src="assets/ink/meadow.webp" alt="">
     <img class="dev-photo" src="assets/ink/meadow-photo.webp" alt="">
   </div>
-  <img class="geese ink" src="assets/ink/geese.webp" alt="">
+  <video class="geese" muted playsinline preload="auto" aria-hidden="true" tabindex="-1"><source src="assets/ink/geese.webm" type="video/webm"><source src="assets/ink/geese.mp4" type="video/mp4"></video>
   <div class="sky">
     <div class="over rv" style="--d:.1s">Our mission</div>
     <h2 class="h1 rv" style="--d:.25s">Our mission is to help patients live better, <em>longer</em> lives.</h2>

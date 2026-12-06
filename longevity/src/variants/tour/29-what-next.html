@@ -1,0 +1,58 @@
+<style>
+.s-next .lay { position: absolute; inset: 0; padding: 104px 128px 136px; display: flex; flex-direction: column; }
+.s-next .head { display: grid; grid-template-columns: minmax(0, 1fr) 620px; gap: 80px; align-items: end; }
+.s-next .head .h2 { margin-top: 22px; }
+.s-next .head .body { padding-bottom: 12px; color: var(--sub); }
+/* four equal paths, none pushed: one grid, so the description, Time and Payment line up across all four */
+.s-next .paths { margin-top: auto; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: auto auto minmax(0, 1fr) auto auto; column-gap: 28px; }
+.s-next .path { grid-row: 1 / span 5; display: grid; grid-template-rows: subgrid; padding: 34px 36px 30px; }
+.s-next .tag { display: flex; align-items: center; gap: 14px; font-size: 23px; font-weight: 600; color: var(--quiet); letter-spacing: -0.005em; }
+.s-next .tag i { width: 10px; height: 10px; border-radius: 50%; background: var(--leaf); box-shadow: 0 0 0 5px rgba(164, 194, 157, 0.28); }
+.s-next .path h3 { margin-top: 14px; font-family: var(--serif); font-weight: 400; font-size: 42px; line-height: 1.06; letter-spacing: -0.03em; color: var(--ink); text-wrap: balance; }
+.s-next .path p { padding: 18px 0 24px; font-size: 24px; line-height: 1.42; color: var(--sub); text-wrap: pretty; }
+.s-next .fact { padding: 14px 0 16px; border-top: 1.5px solid var(--line); }
+.s-next .fact dt { font-size: 21px; font-weight: 600; color: var(--forest); letter-spacing: -0.005em; }
+.s-next .fact dd { margin-top: 6px; font-family: var(--serif); font-size: 30px; line-height: 1.08; letter-spacing: -0.02em; color: var(--ink); text-wrap: balance; }
+</style>
+<section class="s-next" data-label="What happens next" data-speaker-notes="Four paths, none highlighted: book an introductory meeting; book it with a possible same-day intake; we'll get back to you when their needs should be reviewed first; or think about it. Nothing costs anything today.">
+  <div class="lay">
+    <div class="head">
+      <div>
+        <div class="over rv" style="--d:.1s">After the meeting</div>
+        <h2 class="h2 rv" style="--d:.2s">What happens <em>next</em>?</h2>
+      </div>
+      <p class="body rv" style="--d:.32s">We onboard members after determining we're the right fit for your care needs.</p>
+    </div>
+
+    <div class="paths">
+      <article class="path paper rv" style="--d:.45s">
+        <span class="tag"><i></i>Path 01</span>
+        <h3>Book an introductory meeting</h3>
+        <p>Discuss your goals of care with a nurse practitioner. If we're the right fit, you can join and book your intake.</p>
+        <dl class="fact"><dt>Time</dt><dd>15–25 minutes</dd></dl>
+        <dl class="fact"><dt>Payment</dt><dd>No fee</dd></dl>
+      </article>
+      <article class="path paper rv" style="--d:.57s">
+        <span class="tag"><i></i>Path 02</span>
+        <h3>Book an introductory meeting + possible intake</h3>
+        <p>Meet a nurse practitioner, and if we're the right fit, complete your full intake in the same visit.</p>
+        <dl class="fact"><dt>Time</dt><dd>Up to ~60 minutes</dd></dl>
+        <dl class="fact"><dt>Payment</dt><dd>Membership, if you join</dd></dl>
+      </article>
+      <article class="path paper rv" style="--d:.69s">
+        <span class="tag"><i></i>Path 03</span>
+        <h3>We'll get back to you</h3>
+        <p>Some needs call for a closer look. We'll review what you've shared and follow up with the right next step.</p>
+        <dl class="fact"><dt>Time</dt><dd>None today</dd></dl>
+        <dl class="fact"><dt>Payment</dt><dd>No fee or commitment</dd></dl>
+      </article>
+      <article class="path paper rv" style="--d:.81s">
+        <span class="tag"><i></i>Path 04</span>
+        <h3>Think about it</h3>
+        <p>We'll send a summary, FAQ, pricing, and next steps.</p>
+        <dl class="fact"><dt>Time</dt><dd>None today</dd></dl>
+        <dl class="fact"><dt>Payment</dt><dd>No fee or commitment</dd></dl>
+      </article>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,56 @@
+<style>
+/* the five onboarding steps from the first visit, as a road: three walked, two today */
+.s-where .horizon { --h: 340px; opacity: .7; }
+.s-where .lay { position: absolute; inset: 0; padding: 104px 128px 150px; display: flex; flex-direction: column; z-index: 1; }
+.s-where .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 80px; }
+.s-where .head .h2 { margin-top: 22px; font-size: 96px; }
+.s-where .tally { display: flex; flex-direction: column; align-items: flex-end; gap: 16px; padding-bottom: 14px; }
+.s-where .tally b { font-family: var(--serif); font-weight: 400; font-size: 44px; letter-spacing: -0.03em; color: var(--forest); }
+.s-where .tally .bar { width: 340px; height: 8px; border-radius: 99px; background: var(--line); overflow: hidden; }
+.s-where .tally .bar i { display: block; width: 60%; height: 100%; border-radius: inherit; background: var(--forest); }
+
+.s-where .road { position: relative; margin: auto 0; top: 10px; }
+.s-where .stops { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+/* the line the five stops sit on: walked in forest, still to come in hairline */
+.s-where .rail, .s-where .rail-done { position: absolute; top: 47px; height: 3px; border-radius: 3px; }
+.s-where .rail { left: 10%; right: 10%; background: var(--line-2); }
+.s-where .rail-done { left: 10%; width: 60%; background: var(--forest); }
+/* today: a frosted pane behind the last two stops */
+.s-where .today { position: absolute; left: calc(60% + 14px); right: 14px; top: -40px; bottom: -40px; border-radius: 34px; z-index: 0; }
+.s-where .stop { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 18px; }
+.s-where .node { width: 96px; height: 96px; border-radius: 50%; display: grid; place-items: center; font-family: var(--serif); font-size: 36px; letter-spacing: -0.02em; }
+.s-where .done .node { background: var(--forest); color: var(--cream); box-shadow: 0 10px 22px -14px rgba(20, 32, 18, .9); }
+.s-where .done .node svg { width: 40px; height: 40px; }
+.s-where .next .node { background: var(--paper); color: var(--forest); box-shadow: inset 0 0 0 3px var(--forest), 0 10px 22px -16px rgba(20, 32, 18, .6); }
+.s-where .stop b { margin-top: 34px; font-family: var(--serif); font-weight: 400; font-size: 48px; line-height: 1.08; letter-spacing: -0.025em; color: var(--ink); text-wrap: balance; }
+.s-where .stop span { margin-top: 12px; font-size: 26px; color: var(--sub); letter-spacing: -0.01em; }
+.s-where .stop em { margin-top: 22px; font-style: normal; font-size: 23px; font-weight: 600; letter-spacing: -0.005em; color: var(--quiet); }
+.s-where .done em { color: var(--forest); }
+.s-where .next em { color: var(--forest); }
+.s-where .done b { color: var(--sub); }
+</style>
+<section class="s-where" data-label="Where you are" data-speaker-notes="The five onboarding steps from the intro meeting. Three are behind them; today finishes the last two. If clinic forms aren't done yet, sort that out before Part 2.">
+  <div class="horizon fade"><img class="ink" src="assets/ink/shoreline.webp" alt=""></div>
+  <div class="lay">
+    <div class="head">
+      <div>
+        <div class="over rv" style="--d:.1s">Patient onboarding</div>
+        <h2 class="h2 rv" style="--d:.2s">Here's where you <em>are</em>.</h2>
+      </div>
+      <div class="tally rv" style="--d:.35s"><b>3 of 5 done</b><span class="bar"><i class="draw" style="--d:.9s;--dt:1.4s"></i></span></div>
+    </div>
+
+    <div class="road">
+      <span class="rail rv rv-fade" style="--d:.4s" aria-hidden="true"></span>
+      <span class="rail-done draw" style="--d:.7s;--dt:1.6s" aria-hidden="true"></span>
+      <span class="today glass rv rv-glass" style="--d:1.5s" aria-hidden="true"></span>
+      <ol class="stops">
+      <li class="stop done rv" style="--d:.5s"><span class="node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>Pay</b><span>At the front desk</span><em>Done</em></li>
+      <li class="stop done rv" style="--d:.75s"><span class="node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>Schedule intake</b><span>For a later date</span><em>Done</em></li>
+      <li class="stop done rv" style="--d:1s"><span class="node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b>Clinic forms</b><span>Read and review</span><em>Done</em></li>
+      <li class="stop next rv" style="--d:1.6s"><span class="node">04</span><b>Questions?</b><span>Discuss at intake</span><em>Today</em></li>
+      <li class="stop next rv" style="--d:1.75s"><span class="node">05</span><b>Complete intake</b><span>In-person</span><em>Today</em></li>
+      </ol>
+    </div>
+  </div>
+</section>

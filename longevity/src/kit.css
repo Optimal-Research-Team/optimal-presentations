@@ -148,14 +148,20 @@ deck-stage img { display: block; }
 .in-view .dev > .dev-photo { animation: develop var(--dt, 3.4s) var(--ease) var(--dd, 1.1s) both; }
 @keyframes develop { from { -webkit-mask-position: 100% 0; mask-position: 100% 0; } to { -webkit-mask-position: 0 0; mask-position: 0 0; } }
 
-/* geese crossing an engraved sky */
-.geese { position: absolute; width: 300px; height: auto; opacity: 0; pointer-events: none; color: #26361f; overflow: visible; }
-.in-view .geese { animation: geese var(--gt, 22s) linear var(--gd, 0.8s) both; }
+/* geese crossing an engraved sky: real footage (assets/ink/geese.*), keyed to
+   white and inked forest, so multiply leaves only the birds. runtime.js flies them. */
+.geese {
+  position: absolute; width: var(--gw, 900px); height: auto; opacity: 0; pointer-events: none;
+  mix-blend-mode: multiply; filter: brightness(1.01);   /* video white decodes at 253: lift it to paper */
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 16%, #000 80%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 16%, #000 80%, transparent 100%);
+}
+.geese.fly { animation: geese var(--gt, 10.6s) linear both; }
 @keyframes geese {
   0% { opacity: 0; transform: translate(0, 0); }
-  8% { opacity: 0.85; }
-  85% { opacity: 0.85; }
-  100% { opacity: 0; transform: translate(var(--gx, -520px), var(--gy, -40px)); }
+  8% { opacity: var(--go, 0.82); }
+  86% { opacity: var(--go, 0.82); }
+  100% { opacity: 0; transform: translate(var(--gx, -160px), var(--gy, -20px)); }
 }
 
 /* a round sticker, turned a little, by a price or a fact */

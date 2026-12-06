@@ -12,11 +12,21 @@ today's visit and that presentation opens on its own preparation screen
 | 1 | Menopause Foundation | [`menopause-foundation/`](menopause-foundation/) | Nurse practitioner |
 | 2 | Ongoing Care (menopause graduation) | [`menopause-foundation/graduation-ongoing-care/`](menopause-foundation/graduation-ongoing-care/) | Nurse practitioner |
 | 3 | Cycle & Hormone Care – Foundation Program | [`cycle-hormone-care/`](cycle-hormone-care/) | Nurse practitioner |
-| 4 | Longevity Membership — tour only (walk-in) | [`tour/`](tour/) | Care coordinator |
-| 5 | Longevity Membership — intro only | [`intro/`](intro/) | Admin team + NP |
-| 6 | Longevity Membership — intro + possible intake | [`intro-intake/`](intro-intake/) | Admin team + NP |
-| 7 | Longevity Membership — intake only | [`intake/`](intake/) | Admin team + NP |
+| 4 | Longevity Membership — tour only (walk-in) | [`longevity/tour/`](longevity/tour/) | Care coordinator |
+| 5 | Longevity Membership — intro only | [`longevity/intro/`](longevity/intro/) | Admin team + NP |
+| 6 | Longevity Membership — intro + possible intake | [`longevity/intro-intake/`](longevity/intro-intake/) | Admin team + NP |
+| 7 | Longevity Membership — intake only | [`longevity/intake/`](longevity/intake/) | Admin team + NP |
 | 8 | Hyperbaric oxygen therapy (HBOT) | [`hbot/`](hbot/) | Physician (MD) at the partner facility; Optimal coordinates |
+
+Since Dec 6, 2026 the four Longevity decks are built from one source in
+[`longevity/`](longevity/) (the membership-page redesign; see its README). The
+older `tour/`, `intro/`, `intro-intake/` and `intake/` folders are no longer on
+the launcher but stay online: old bookmarks still open, and the `hbot/` and
+`talks/` builders copy their page chrome from `intro/index.html`.
+
+**Last updated.** Each launcher row shows the day its deck last changed. Before
+committing a deck change, run `python3 tools/stamp_updated.py`: it reads `git log`
+per deck folder (uncommitted changes count as today) and rewrites the tags.
 
 ## Educational talks
 

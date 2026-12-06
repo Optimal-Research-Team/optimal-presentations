@@ -57,8 +57,7 @@
 #welcome-screen .dev > img { object-position: 50% 100%; }
 #welcome-screen .dev > .dev-photo { opacity: 1; }
 #welcome-screen.is-on .dev > .dev-photo { animation: develop 4.2s var(--ease) 1.4s both; }
-#welcome-screen .geese { left: 1560px; top: 110px; width: 300px; }   /* high, right of the logo: never across the name */
-#welcome-screen.is-on .geese { animation: geese 26s linear 1s both; --gx: -420px; --gy: -50px; }
+#welcome-screen .geese { left: 1090px; top: 30px; --gw: 830px; --gx: -150px; --gy: -18px; }   /* high, above the logo line: never across the name */
 .welcome-inner { position: absolute; left: 0; right: 0; top: 168px; text-align: center; z-index: 3; }
 .welcome-logo { height: 46px; width: auto; margin: 0 auto 54px; }
 .welcome-title { margin: 0; font-family: var(--serif); font-weight: 400; font-size: 150px; line-height: 1; letter-spacing: -0.05em; color: var(--ink); }

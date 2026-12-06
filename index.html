@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<meta name="version" content="optimal-presentations v2.4.0">
+<meta name="version" content="optimal-presentations v2.5.0">
 <meta name="theme-color" content="#FFFCF7">
 <title>Presentations — Optimal Clinic, Barrie</title>
 <link rel="icon" href="assets/logos/symbol-green-nobg.png">
@@ -96,6 +96,13 @@
   }
   .name em { font-style: italic; color: var(--forest-700); }
   .meta { display: block; margin-top: 5px; font-size: 15px; line-height: 1.4; color: var(--muted); }
+  /* When the deck last changed (tools/stamp_updated.py). Fresh = the last 14 days. */
+  .upd { display: inline-flex; align-items: center; gap: 7px; margin-left: 9px; white-space: nowrap; font-size: .9em; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .upd::before { content: ""; width: 3px; height: 3px; border-radius: 50%; background: currentColor; opacity: .55; }
+  .upd.fresh::before { width: 6px; height: 6px; margin: 0 1px; background: #7FA874; opacity: 1; box-shadow: 0 0 0 3px rgba(127,168,116,.2); }
+  .pv-upd { display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 13px; color: rgba(255,252,247,.62); font-variant-numeric: tabular-nums; }
+  .pv-upd.fresh { color: var(--sage-100); }
+  .pv-upd.fresh::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #A4C29D; box-shadow: 0 0 0 3px rgba(164,194,157,.22); }
   .arrow { width: 22px; height: 22px; color: var(--forest-700); opacity: 0; transform: translateX(-8px); transition: opacity .25s var(--ease), transform .3s var(--ease); }
   .mthumb { display: none; }
 
@@ -262,16 +269,16 @@
       <section class="group" aria-labelledby="g-menopause">
         <h2 id="g-menopause" class="rv" style="--i:3">Menopause &amp; Perimenopause Care</h2>
         <ul class="rows">
-          <li class="rv" style="--i:4"><a class="row" data-key="1" href="menopause-foundation/">
+          <li class="rv" style="--i:4"><a class="row" data-key="1" href="menopause-foundation/" data-updated="2026-12-06">
             <span class="num">01</span>
             <img class="mthumb" src="assets/thumbs/menopause-foundation.webp" alt="" loading="lazy" decoding="async">
-            <span class="txt"><span class="name">Menopause <em>Foundation</em></span><span class="meta">Nurse practitioner · first consult</span></span>
+            <span class="txt"><span class="name">Menopause <em>Foundation</em></span><span class="meta">Nurse practitioner · first consult<time class="upd" datetime="2026-12-06">Updated Dec 6</time></span></span>
             <svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
           </a></li>
-          <li class="rv" style="--i:5"><a class="row" data-key="2" href="menopause-foundation/graduation-ongoing-care/">
+          <li class="rv" style="--i:5"><a class="row" data-key="2" href="menopause-foundation/graduation-ongoing-care/" data-updated="2026-12-06">
             <span class="num">02</span>
             <img class="mthumb" src="assets/thumbs/ongoing-care.webp" alt="" loading="lazy" decoding="async">
-            <span class="txt"><span class="name">Ongoing <em>Care</em></span><span class="meta">Graduation visit · end of Foundation</span></span>
+            <span class="txt"><span class="name">Ongoing <em>Care</em></span><span class="meta">Graduation visit · end of Foundation<time class="upd" datetime="2026-12-06">Updated Dec 6</time></span></span>
             <svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
           </a></li>
         </ul>
@@ -280,10 +287,10 @@
       <section class="group" aria-labelledby="g-cycle">
         <h2 id="g-cycle" class="rv" style="--i:6">Cycle &amp; Hormone Care</h2>
         <ul class="rows">
-          <li class="rv" style="--i:7"><a class="row" data-key="3" href="cycle-hormone-care/">
+          <li class="rv" style="--i:7"><a class="row" data-key="3" href="cycle-hormone-care/" data-updated="2026-12-06">
             <span class="num">03</span>
             <img class="mthumb" src="assets/thumbs/cycle-hormone.webp" alt="" loading="lazy" decoding="async">
-            <span class="txt"><span class="name">Foundation <em>Program</em></span><span class="meta">Nurse practitioner · orientation visit</span></span>
+            <span class="txt"><span class="name">Foundation <em>Program</em></span><span class="meta">Nurse practitioner · orientation visit<time class="upd" datetime="2026-12-06">Updated Dec 6</time></span></span>
             <svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
           </a></li>
         </ul>
@@ -292,28 +299,28 @@
       <section class="group" aria-labelledby="g-longevity">
         <h2 id="g-longevity" class="rv" style="--i:8">Longevity Membership · Core</h2>
         <ul class="rows">
-          <li class="rv" style="--i:9"><a class="row" data-key="4" href="tour/">
+          <li class="rv" style="--i:9"><a class="row" data-key="4" href="longevity/tour/" data-updated="2026-12-06">
             <span class="num">04</span>
             <img class="mthumb" src="assets/thumbs/walk-in.webp" alt="" loading="lazy" decoding="async">
-            <span class="txt"><span class="name">Tour <em>only</em></span><span class="meta">Walk-in · care coordinator · about 15 min</span></span>
+            <span class="txt"><span class="name">Tour <em>only</em></span><span class="meta">Walk-in · care coordinator · about 15 min<time class="upd" datetime="2026-12-06">Updated Dec 6</time></span></span>
             <svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
           </a></li>
-          <li class="rv" style="--i:10"><a class="row" data-key="5" href="intro/">
+          <li class="rv" style="--i:10"><a class="row" data-key="5" href="longevity/intro/" data-updated="2026-12-06">
             <span class="num">05</span>
             <img class="mthumb" src="assets/thumbs/intro-only.webp" alt="" loading="lazy" decoding="async">
-            <span class="txt"><span class="name">Intro <em>only</em></span><span class="meta">15–25 min · intake booked for later</span></span>
+            <span class="txt"><span class="name">Intro <em>only</em></span><span class="meta">15–25 min · intake booked for later<time class="upd" datetime="2026-12-06">Updated Dec 6</time></span></span>
             <svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
           </a></li>
-          <li class="rv" style="--i:11"><a class="row" data-key="6" href="intro-intake/">
+          <li class="rv" style="--i:11"><a class="row" data-key="6" href="longevity/intro-intake/" data-updated="2026-12-06">
             <span class="num">06</span>
             <img class="mthumb" src="assets/thumbs/intro-intake.webp" alt="" loading="lazy" decoding="async">
-            <span class="txt"><span class="name">Intro + possible <em>intake</em></span><span class="meta">Up to ~60 min · intake can be same day</span></span>
+            <span class="txt"><span class="name">Intro + possible <em>intake</em></span><span class="meta">Up to ~60 min · intake can be same day<time class="upd" datetime="2026-12-06">Updated Dec 6</time></span></span>
             <svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
           </a></li>
-          <li class="rv" style="--i:12"><a class="row" data-key="7" href="intake/">
+          <li class="rv" style="--i:12"><a class="row" data-key="7" href="longevity/intake/" data-updated="2026-12-06">
             <span class="num">07</span>
             <img class="mthumb" src="assets/thumbs/intake-only.webp" alt="" loading="lazy" decoding="async">
-            <span class="txt"><span class="name">Intake <em>only</em></span><span class="meta">Already had the intro · full medical intake</span></span>
+            <span class="txt"><span class="name">Intake <em>only</em></span><span class="meta">Already had the intro · full medical intake<time class="upd" datetime="2026-12-06">Updated Dec 6</time></span></span>
             <svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
           </a></li>
         </ul>
@@ -322,10 +329,10 @@
       <section class="group" aria-labelledby="g-wellness">
         <h2 id="g-wellness" class="rv" style="--i:13">Longevity &amp; wellness services</h2>
         <ul class="rows">
-          <li class="rv" style="--i:14"><a class="row" data-key="8" href="hbot/">
+          <li class="rv" style="--i:14"><a class="row" data-key="8" href="hbot/" data-updated="2026-12-06">
             <span class="num">08</span>
             <img class="mthumb" src="assets/thumbs/hbot.webp" alt="" loading="lazy" decoding="async">
-            <span class="txt"><span class="name">Hyperbaric oxygen <em>therapy</em></span><span class="meta">HBOT briefing · physician-supervised program</span></span>
+            <span class="txt"><span class="name">Hyperbaric oxygen <em>therapy</em></span><span class="meta">HBOT briefing · physician-supervised program<time class="upd" datetime="2026-12-06">Updated Dec 6</time></span></span>
             <svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
           </a></li>
         </ul>
@@ -337,6 +344,7 @@
       <div class="pv-body">
         <div class="pv-ctx" id="pv-ctx">Menopause &amp; Perimenopause Care</div>
         <h2 class="pv-name" id="pv-name">Menopause <em>Foundation</em></h2>
+        <time class="pv-upd" id="pv-upd"></time>
         <dl class="pv-facts" id="pv-facts">
           <div><dt>Led by</dt><dd>Nurse Practitioner</dd></div>
           <div><dt>Initial visit</dt><dd>60-min consultation</dd></div>
@@ -383,6 +391,7 @@
     a: document.getElementById('pv-a'), b: document.getElementById('pv-b'),
     ctx: document.getElementById('pv-ctx'), name: document.getElementById('pv-name'),
     facts: document.getElementById('pv-facts'), open: document.getElementById('pv-open'),
+    upd: document.getElementById('pv-upd'),
     v: document.getElementById('pv-v'), script: document.getElementById('pv-script'),
   };
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -390,6 +399,10 @@
 
   // Preload every preview so switching never shows a blank frame.
   Object.values(DECKS).forEach((d) => { const i = new Image(); i.src = `assets/thumbs/${d.thumb}.webp`; });
+
+  // A deck changed in the last 14 days gets a leaf dot by its date.
+  const isFresh = (day) => (Date.now() - new Date(day + 'T12:00').getTime()) / 864e5 <= 14;
+  document.querySelectorAll('.upd').forEach((t) => t.classList.toggle('fresh', isFresh(t.getAttribute('datetime'))));
 
   let current = null;
   const select = (row) => {
@@ -405,6 +418,13 @@
     pv.name.innerHTML = row.querySelector('.name').innerHTML;
     pv.facts.innerHTML = d.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
     pv.open.href = row.getAttribute('href');
+    const day = row.dataset.updated;
+    pv.upd.hidden = !day;
+    if (day) {
+      pv.upd.dateTime = day;
+      pv.upd.textContent = 'Last updated ' + new Date(day + 'T12:00').toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric' });
+      pv.upd.classList.toggle('fresh', isFresh(day));
+    }
     // The loop, if the deck has one (never under reduced motion: the still stays), and its speaker script.
     if (d.video && !reduce) {
       if (!pv.v.getAttribute('src')?.endsWith(d.video)) { pv.v.classList.remove('on'); pv.v.src = d.video; }
