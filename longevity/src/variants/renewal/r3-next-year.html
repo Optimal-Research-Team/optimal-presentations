@@ -1,8 +1,8 @@
 <style>
 /* The year ahead: a footpath through the same country, out to the lake. The
-   engraving develops into the photograph while the goals arrive. Goals are
-   typed on the preparation screen; with none typed, the pane shows what the
-   coming year holds for every member. */
+   engraving develops into the photograph while the pane arrives. The pane
+   shows what the coming year holds for every member; the member's own goals
+   are agreed in the room and written into their plan. */
 .s-ahead .dev { top: auto; height: 960px; --hp: 50% 100%;
   -webkit-mask-image: linear-gradient(180deg, transparent 8%, #000 34%); mask-image: linear-gradient(180deg, transparent 8%, #000 34%); }
 .s-ahead .mist { position: absolute; left: 0; right: 0; bottom: 0; height: 170px; z-index: 1; pointer-events: none;
@@ -14,12 +14,9 @@
 .s-ahead .goals li { display: grid; grid-template-columns: 58px minmax(0, 1fr); column-gap: 28px; align-items: center; padding: 15px 0; border-top: 1.5px solid rgba(28, 49, 24, 0.14); }
 .s-ahead .goals ol { margin-top: 18px; }
 .s-ahead .goals p { font-family: var(--serif); font-size: 36px; line-height: 1.16; letter-spacing: -0.025em; color: var(--ink); text-wrap: balance; overflow-wrap: anywhere; }
-.s-ahead .goals .gen p small { display: block; margin-top: 6px; font-family: var(--sans); font-size: 23px; line-height: 1.35; letter-spacing: -0.01em; color: var(--sub); }
-.s-ahead .goals .typed, .s-ahead.has-goals .goals .gen { display: none; }
-.s-ahead.has-goals .goals .typed { display: block; }
-.s-ahead .goals .typed li[hidden] { display: none; }
+.s-ahead .goals p small { display: block; margin-top: 6px; font-family: var(--sans); font-size: 23px; line-height: 1.35; letter-spacing: -0.01em; color: var(--sub); }
 </style>
-<section class="s-ahead" data-label="The year ahead" data-speaker-notes="Led by the nurse practitioner. Two or three things to work toward over the next twelve months, typed on the preparation screen. They go into the member's refreshed 12-month plan. With none typed, the pane shows what the coming year holds for every member.">
+<section class="s-ahead" data-label="The year ahead" data-speaker-notes="Led by the nurse practitioner. Agree two or three things to work toward over the next twelve months; they go into the member's refreshed 12-month plan. The pane shows what the coming year holds for every member.">
   <div class="dev" style="--dd:1s;--dt:4.8s">
     <img class="dev-ink ink" src="assets/ink/trail.webp" alt="">
     <img class="dev-photo" src="assets/ink/trail-photo.webp" alt="A footpath through a meadow toward white pines and a lake">
@@ -31,13 +28,8 @@
     <p class="lede rv" style="--d:.35s">Two or three things to work toward, written into your refreshed plan.</p>
   </div>
   <div class="goals glass rv rv-glass" style="--d:1.5s">
-    <div class="over" data-fill="goals-over">What the year holds</div>
-    <ol class="typed">
-      <li data-goal="1"><span class="dot-num lit">01</span><p data-fill="g1"></p></li>
-      <li data-goal="2"><span class="dot-num lit">02</span><p data-fill="g2"></p></li>
-      <li data-goal="3"><span class="dot-num lit">03</span><p data-fill="g3"></p></li>
-    </ol>
-    <ol class="gen">
+    <div class="over">What the year holds</div>
+    <ol>
       <li><span class="dot-num lit">01</span><p>A refreshed 12-month plan<small>Built from this year's results and your goals.</small></p></li>
       <li><span class="dot-num lit">02</span><p>Quarterly body scans<small>InBody body composition, four times a year.</small></p></li>
       <li><span class="dot-num lit">03</span><p>Your care team, all year<small>Unlimited visits and secure messaging.</small></p></li>

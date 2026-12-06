@@ -77,21 +77,20 @@ care coordinator the other two.
 | 1 | Title | A birch engraving develops into its photograph. |
 | 2 | Agenda | Three parts. |
 | 3 | Part 1 · Your year in review | Tree rings. |
-| 4 | Your year at Optimal | One landscape through four seasons; four tiles. |
-| 5 | Your numbers, then and now | Up to three markers, last year and this. |
-| 6 | The year ahead | Up to three goals, over a trail. |
+| 4 | Your year at Optimal | One landscape through four seasons; four tiles for what the year included. |
+| 5 | Your numbers, then and now | The three areas the NP compares. The numbers stay in the member's own results. |
+| 6 | The year ahead | What the coming year holds, over a trail. Goals are agreed in the room. |
 | 7 | Part 2 · What's new at Optimal | A fern unfurling. |
 | 8 | What's new since you joined | Up to four cards, from `whats-new.json`. |
 | 9 | Part 3 · Your renewal | First light over a lake. |
 | 10–12 | What's included, the price, the fine print | The shared slides. |
 | 13 | Next steps | Until the next review. |
 
-**Make it theirs (optional).** The preparation screen has a second column:
-years as a member, renewal date, four counts for the year, three then-and-now
-markers and three goals. Each field left blank falls back to a general line, so
-the deck works with only a name. Type only counts the admin tracks. Like the
-name, none of it is stored, sent or put in the address; it lives in the page
-until the tab closes, and prints into the chart PDF.
+**Only the name is typed.** The preparation screen is the same as every other
+deck's: the member's name, and the date (filled in with today). No counts,
+results, goals or renewal dates are entered or shown; the NP speaks to the
+member's own numbers from their dashboard. (A first version had optional
+fields for these; they were cut on Dec 6.)
 
 **What's new changes; the rest doesn't.** `src/variants/renewal/whats-new.json`
 is the one list of new services. Each item has a `start` and a `retire` date,
@@ -106,8 +105,8 @@ python3 tools/build.py --deck renewal --date 2027-06-01  # preview a later date
 ```
 
 The card pictures in `assets/new/` are the live site's own pictures of each
-service. A deck's variant folder may also hold `deck.css`, `deck.js` and
-`prep-extra.html`; the build adds them to that deck only.
+service. A deck's variant folder may also hold a `deck.css`; the build adds
+it to that deck only.
 
 **The nature pictures** (`assets/ink/birch`, `rings`, `seasons`, `trail`,
 `fern`, `dawn`) are generated photographs, each with an engraved twin traced

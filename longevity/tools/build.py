@@ -18,10 +18,8 @@ The decks are written in pieces so they can be worked on a slide at a time:
                      <style> blocks; they are lifted into the page head.
   src/variants/<v>/  slides only one deck has, or a deck's own copy of a
                      shared slide (same file name wins). A deck may also keep
-                     here: deck.css (appended to the page's styles), deck.js
-                     (appended to the runtime), prep-extra.html (extra fields
-                     on the preparation screen) and whats-new.json (dated
-                     cards; see the renewal deck).
+                     here: deck.css (appended to the page's styles) and
+                     whats-new.json (dated cards; see the renewal deck).
 
 Each deck below lists its slides in order and the wording it changes. Every
 edit must match exactly once, so a reworded source slide fails the build
@@ -270,10 +268,9 @@ DECKS = {
             ],
             "22-plans": [
                 ('data-speaker-notes="Annual $1,495. Families of 2+ adults: 10% off annual. Fees are HSA-eligible."',
-                 'data-speaker-notes="The renewal: $1,495 for the year, charged automatically on the renewal date (it shows here if it was typed on the preparation screen). Families of 2+ adults: 10% off annual. Fees are HSA-eligible. There is no separate renewal price."'),
+                 'data-speaker-notes="The renewal: $1,495 for the year, charged automatically on the renewal date. Families of 2+ adults: 10% off annual. Fees are HSA-eligible. There is no separate renewal price."'),
                 ('style="--d:.1s">Pricing</div>', 'style="--d:.1s">Your renewal</div>'),
                 ("Membership <em>plans</em>.", "Your next <em>year</em>."),
-                ('<p class="renew">Renews once a year.</p>', '<p class="renew" data-fill="renew-line">Renews once a year.</p>'),
             ],
             "23-cancellation": [
                 ("During the notice period, focus is continuity for existing concerns.\"",
@@ -287,7 +284,6 @@ DECKS = {
                 (STEPS_OL, r"\g<1>" + step_rows([("Results visit", "With your NP"), ("Plan refresh", "Your next 12 months"),
                                                  ("Body scans", "Every quarter"), ("Your renewal", "On your anniversary"),
                                                  ("Questions?", "Message us any time")]) + r"\g<2>"),
-                ("<b>Your renewal</b><span>On your anniversary</span>", '<b>Your renewal</b><span data-fill="renew-step">On your anniversary</span>'),
                 ("We're happy to talk anything through — today or after you've thought it over.",
                  "We're happy to talk anything through — today, or any time as a member."),
             ],
@@ -389,19 +385,13 @@ def build(deck, only=None, out=None, when=None):
     if unused:
         raise SystemExit(f"{deck}: edits for slides it does not show: {sorted(unused)}")
 
-    cover_edits = list(cfg["covers"])
-    if (own / "prep-extra.html").exists():     # extra fields beside the standard ones
-        cover_edits += [('<div class="prep-card paper">', '<div class="prep-card paper has-extra">'),
-                        ('        </form>\n      </div>\n', '        </form>\n' + (own / "prep-extra.html").read_text() + '      </div>\n')]
-    covers = apply((SRC / "covers.html").read_text(), cover_edits, f"{deck}/covers")
+    covers = apply((SRC / "covers.html").read_text(), cfg["covers"], f"{deck}/covers")
     runtime = apply((SRC / "runtime.js").read_text(), [
         ("Runtime for the Introductory Meeting & Possible Intake deck.", f"Runtime for the {cfg['deck_name'].split(' — ')[0]} deck."),
         ("const DECK_NAME = 'Introductory Meeting & Possible Intake — Optimal Clinic, Barrie';", f"const DECK_NAME = '{cfg['deck_name']}';"),
         ("document.title = 'Optimal — Introductory Meeting — ' + (getName() || 'Patient')",
          f"document.title = '{cfg['doc']}' + (getName() || '{cfg.get('who', 'Patient')}')"),
     ], f"{deck}/runtime")
-    if (own / "deck.js").exists():
-        runtime += "\n" + (own / "deck.js").read_text()
     shell = apply((SRC / "shell.html").read_text(), [
         ("<title>Introductory Meeting &amp; Possible Intake — Optimal Clinic</title>", f"<title>{cfg['title']}</title>"),
     ], f"{deck}/shell")

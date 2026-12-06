@@ -466,39 +466,6 @@ deck-stage > section[data-deck-active] { z-index: 2; transition: opacity 0.55s v
 /* ---- Welcome back: a longer line than "Welcome," ---- */
 .welcome-title { font-size: 132px; }
 
-/* ---- Preparation: the optional column ---- */
-.prep-card.has-extra {
-  width: 1664px; top: 104px; padding: 50px 60px 48px;
-  display: grid; grid-template-columns: minmax(0, 1fr) 700px; grid-template-rows: auto auto 1fr; column-gap: 60px; row-gap: 34px;
-}
-.prep-card.has-extra > * { grid-column: 1; }
-.prep-card.has-extra .prep-title { font-size: 70px; }
-.prep-card.has-extra .prep-actions { flex-wrap: wrap; }
-.prep-card.has-extra .prep-form { align-self: stretch; grid-template-rows: auto 1fr; }
-.prep-card.has-extra .prep-actions { align-self: end; margin-top: 0; }
-#prep-screen:has(.has-extra) .all-decks { top: 32px; }
-#prep-screen:has(.has-extra) .prep-note { bottom: 30px; }
-.prep-extra {
-  grid-column: 2 !important; grid-row: 1 / -1; padding-left: 60px; border-left: 1.5px solid var(--line);
-  display: flex; flex-direction: column; gap: 22px;
-}
-.prep-extra .px-head p { margin: 8px 0 0; font-size: 21px; line-height: 1.4; color: var(--sub); }
-.prep-extra .px-group { display: flex; flex-direction: column; gap: 9px; }
-.prep-extra .field-label i { margin-left: 10px; font-style: normal; font-weight: 400; color: var(--quiet); }
-.prep-extra .px-row { display: grid; gap: 10px; }
-.prep-extra .px-row.two { grid-template-columns: 1fr 1fr; gap: 16px; }
-.prep-extra .px-row.four { grid-template-columns: repeat(4, 1fr); }
-.prep-extra .px-row.three { grid-template-columns: 1.5fr 1fr 1fr; }
-.prep-extra input {
-  box-sizing: border-box; font: inherit; font-size: 22px; letter-spacing: -0.01em; color: var(--ink); width: 100%; min-width: 0;
-  padding: 12px 16px; border-radius: 13px; border: 0; background: var(--bone);
-  box-shadow: inset 0 0 0 1.5px var(--line); outline: none;
-}
-.prep-extra input:focus { box-shadow: inset 0 0 0 2px var(--forest); background: #fff; }
-.prep-extra input::placeholder { color: #8b9387; }
-.prep-extra .field.s { gap: 7px; }
-.prep-extra .under { font-size: 18px; color: var(--sub); }
-
 /* ── 01-title.html ── */
 /* Renewal: the title is the shared title's layout, with a birch stand in the
    frame. It arrives as an engraving and develops into its photograph. */
@@ -522,8 +489,6 @@ deck-stage > section[data-deck-active] { z-index: 2; transition: opacity 0.55s v
 .s-title .chip .sym { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--forest); flex: none; }
 .s-title .chip .sym img { width: 28px; height: auto; }
 .s-title .chip b { display: block; font-family: var(--serif); font-weight: 400; font-size: 30px; letter-spacing: -0.02em; color: var(--ink); }
-.s-title .chip span > span { display: block; margin-top: 2px; font-size: 21px; color: var(--sub); }
-.s-title .chip span > span:empty { display: none; }
 
 /* ── 05-agenda.html ── */
 .s-agenda .desk { position: absolute; left: 128px; top: 104px; width: 540px; bottom: 136px; border-radius: var(--r); }
@@ -560,8 +525,8 @@ deck-stage > section[data-deck-active] { z-index: 2; transition: opacity 0.55s v
 /* ── r1-your-year.html ── */
 /* One meadow through four seasons. The engraving develops into the photograph
    left to right, so the year passes across the slide: spring, summer, autumn,
-   winter. Four glass tiles land in its wake. The figures are typed on the
-   preparation screen; a tile left blank says what the year included instead. */
+   winter. Four glass tiles land in its wake, one for each thing the year
+   included. */
 .s-year .dev { top: auto; height: 900px; --hp: 50% 100%;
   -webkit-mask-image: linear-gradient(180deg, transparent 4%, #000 28%); mask-image: linear-gradient(180deg, transparent 4%, #000 28%); }
 .s-year .mist { position: absolute; left: 0; right: 0; bottom: 0; height: 190px; z-index: 1; pointer-events: none;
@@ -576,52 +541,31 @@ deck-stage > section[data-deck-active] { z-index: 2; transition: opacity 0.55s v
 .s-year .tiles { position: absolute; left: 128px; right: 128px; bottom: 136px; z-index: 3; display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px; }
 .s-year .tile { min-height: 212px; padding: 26px 34px 28px; border-radius: 30px; display: flex; flex-direction: column; justify-content: space-between; }
 .s-year .tile b { font-family: var(--serif); font-weight: 400; font-size: 60px; line-height: 1; letter-spacing: -0.035em; color: var(--forest); font-variant-numeric: lining-nums tabular-nums; }
-.s-year .tile.has-n b { font-size: 108px; line-height: 0.86; letter-spacing: -0.05em; }
 .s-year .tile span { margin-top: 14px; font-size: 25px; line-height: 1.3; color: var(--text); text-wrap: balance; }
 @media print { .s-year .seasons span::after { transform: none !important; animation: none !important; } }
 
 /* ── r2-then-now.html ── */
-/* Then and now: up to three markers typed on the preparation screen, last
-   year's value beside this year's. With none typed, the sheet says what the
-   nurse practitioner compares instead. Nothing here is a sample number. */
+/* Then and now: the three areas the nurse practitioner compares. The numbers
+   themselves are the member's own and stay in their dashboard; none are shown
+   here. */
 .s-then .horizon { --h: 420px; --hp: 50% 100%; opacity: .8; }
 .s-then .head { position: absolute; left: 128px; top: 104px; width: 620px; z-index: 2; display: flex; flex-direction: column; gap: 22px; }
 .s-then .h2 { font-size: 88px; }
 .s-then .lede { margin-top: 10px; font-size: 31px; }
 .s-then .keep { position: absolute; left: 128px; bottom: 190px; width: 560px; z-index: 2; padding-top: 22px; border-top: 1.5px solid var(--line-2); }
 .s-then .sheet { position: absolute; left: 820px; right: 128px; top: 112px; bottom: 190px; z-index: 2; padding: 18px 60px 22px; }
-.s-then .sheet > div { height: 100%; flex-direction: column; }
-.s-then .sheet .row { flex: 1; }
-.s-then .cols, .s-then .row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 112px minmax(0, 1fr); column-gap: 22px; align-items: center; }
-.s-then .cols { padding: 22px 0 18px; border-bottom: 1.5px solid var(--line-2); font-size: 22px; font-weight: 600; color: var(--forest); }
-.s-then .row { min-height: 150px; max-height: 250px; border-bottom: 1.5px solid var(--line); }
+.s-then .areas { display: flex; flex-direction: column; height: 100%; }
+.s-then .row { flex: 1; display: grid; grid-template-columns: 58px minmax(0, 0.9fr) minmax(0, 1.25fr); column-gap: 30px; align-items: center;
+  min-height: 150px; max-height: 250px; border-bottom: 1.5px solid var(--line); }
 .s-then .row:last-child { border-bottom: 0; }
-.s-then .row .m { font-size: 30px; line-height: 1.25; font-weight: 500; color: var(--ink); text-wrap: balance; overflow-wrap: anywhere; }
-.s-then .row b { font-family: var(--serif); font-weight: 400; font-size: 62px; line-height: 1; letter-spacing: -0.04em; white-space: nowrap; font-variant-numeric: lining-nums; }
-.s-then .row b.long { font-size: 42px; line-height: 1.06; letter-spacing: -0.03em; white-space: normal; }
-.s-then .row .a { color: var(--quiet); }
-.s-then .row .b { color: var(--forest); }
-.s-then .row svg { width: 112px; height: 22px; color: var(--forest); overflow: visible; }
-.s-then .row svg path { stroke-dasharray: 1; stroke-dashoffset: 1; }
-.s-then.in-view .row svg path { animation: then-arrow 1.1s var(--ease) calc(var(--d, 0s) + 0.5s) forwards; }
-@keyframes then-arrow { to { stroke-dashoffset: 0; } }
-.s-then.in-view .row .b.rv { animation-delay: calc(var(--d, 0s) + 0.95s); }
-/* the general sheet: what gets compared, when no values were typed */
-.s-then .gen .row { grid-template-columns: 58px minmax(0, 0.9fr) minmax(0, 1.25fr); column-gap: 30px; }
-.s-then .gen h3 { font-family: var(--serif); font-weight: 400; font-size: 40px; line-height: 1.12; letter-spacing: -0.025em; color: var(--ink); text-wrap: balance; }
-.s-then .gen p { font-size: 25px; line-height: 1.42; color: var(--sub); text-wrap: pretty; }
-.s-then .gen { display: flex; }
-.s-then .typed, .s-then.has-rows .gen { display: none; }
-.s-then.has-rows .typed { display: flex; }
-.s-then .typed .row[hidden] { display: none; }
-@media print { .s-then .row svg path { stroke-dashoffset: 0 !important; animation: none !important; } }
-@media (prefers-reduced-motion: reduce) { .s-then .row svg path { stroke-dashoffset: 0 !important; animation: none !important; } }
+.s-then .row h3 { font-family: var(--serif); font-weight: 400; font-size: 40px; line-height: 1.12; letter-spacing: -0.025em; color: var(--ink); text-wrap: balance; }
+.s-then .row p { font-size: 25px; line-height: 1.42; color: var(--sub); text-wrap: pretty; }
 
 /* ── r3-next-year.html ── */
 /* The year ahead: a footpath through the same country, out to the lake. The
-   engraving develops into the photograph while the goals arrive. Goals are
-   typed on the preparation screen; with none typed, the pane shows what the
-   coming year holds for every member. */
+   engraving develops into the photograph while the pane arrives. The pane
+   shows what the coming year holds for every member; the member's own goals
+   are agreed in the room and written into their plan. */
 .s-ahead .dev { top: auto; height: 960px; --hp: 50% 100%;
   -webkit-mask-image: linear-gradient(180deg, transparent 8%, #000 34%); mask-image: linear-gradient(180deg, transparent 8%, #000 34%); }
 .s-ahead .mist { position: absolute; left: 0; right: 0; bottom: 0; height: 170px; z-index: 1; pointer-events: none;
@@ -633,10 +577,7 @@ deck-stage > section[data-deck-active] { z-index: 2; transition: opacity 0.55s v
 .s-ahead .goals li { display: grid; grid-template-columns: 58px minmax(0, 1fr); column-gap: 28px; align-items: center; padding: 15px 0; border-top: 1.5px solid rgba(28, 49, 24, 0.14); }
 .s-ahead .goals ol { margin-top: 18px; }
 .s-ahead .goals p { font-family: var(--serif); font-size: 36px; line-height: 1.16; letter-spacing: -0.025em; color: var(--ink); text-wrap: balance; overflow-wrap: anywhere; }
-.s-ahead .goals .gen p small { display: block; margin-top: 6px; font-family: var(--sans); font-size: 23px; line-height: 1.35; letter-spacing: -0.01em; color: var(--sub); }
-.s-ahead .goals .typed, .s-ahead.has-goals .goals .gen { display: none; }
-.s-ahead.has-goals .goals .typed { display: block; }
-.s-ahead .goals .typed li[hidden] { display: none; }
+.s-ahead .goals p small { display: block; margin-top: 6px; font-family: var(--sans); font-size: 23px; line-height: 1.35; letter-spacing: -0.01em; color: var(--sub); }
 
 /* ── 26-part2.html ── */
 .s-part2 .dev { --hp: 62% 60%; }
@@ -783,7 +724,7 @@ deck-stage > section[data-deck-active] { z-index: 2; transition: opacity 0.55s v
     <div id="prep-screen">
       <div class="horizon fade"><img class="ink" src="../assets/ink/shoreline.webp" alt=""></div>
       <a class="all-decks" href="../../"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 10H4M9 5l-5 5 5 5"/></svg>All presentations</a>
-      <div class="prep-card paper has-extra">
+      <div class="prep-card paper">
         <img class="logo" src="../assets/logos/OptimalLogo-Green.png" alt="Optimal">
         <div>
           <div class="over">Annual Review &amp; Renewal · Preparation</div>
@@ -810,39 +751,6 @@ deck-stage > section[data-deck-active] { z-index: 2; transition: opacity 0.55s v
               Export PDF for records</button>
           </div>
         </form>
-        <!-- Renewal only: optional details that make the review the member's own.
-             Typed here, shown on the slides, never saved and never put in the address. -->
-        <div class="prep-extra">
-          <div class="px-head">
-            <div class="over">Make it theirs · optional</div>
-            <p>Anything left blank simply doesn't show.</p>
-          </div>
-          <div class="px-row two">
-            <label class="field s"><span class="field-label">Years as a member</span><input id="rn-years" form="prep-form" type="number" min="1" max="40" step="1" inputmode="numeric" placeholder="e.g. 1"></label>
-            <label class="field s"><span class="field-label">Renewal date</span><input id="rn-renew" form="prep-form" type="date"></label>
-          </div>
-          <div class="px-group">
-            <span class="field-label">Their year, in numbers</span>
-            <div class="px-row four">
-              <label class="field s"><input id="rn-visits" form="prep-form" type="number" min="0" max="999" inputmode="numeric" placeholder="–"><span class="under">Visits</span></label>
-              <label class="field s"><input id="rn-results" form="prep-form" type="number" min="0" max="999" inputmode="numeric" placeholder="–"><span class="under">Results reviewed</span></label>
-              <label class="field s"><input id="rn-scans" form="prep-form" type="number" min="0" max="999" inputmode="numeric" placeholder="–"><span class="under">Body scans</span></label>
-              <label class="field s"><input id="rn-messages" form="prep-form" type="number" min="0" max="9999" inputmode="numeric" placeholder="–"><span class="under">Messages</span></label>
-            </div>
-          </div>
-          <div class="px-group">
-            <span class="field-label">Then and now <i>up to three markers, short values</i></span>
-            <div class="px-row three"><input id="rn-m1" form="prep-form" type="text" placeholder="Marker, e.g. ApoB" aria-label="Marker 1" maxlength="34" autocomplete="off" spellcheck="false"><input id="rn-a1" form="prep-form" type="text" placeholder="Last year" aria-label="Marker 1, last year" maxlength="12" autocomplete="off" spellcheck="false"><input id="rn-b1" form="prep-form" type="text" placeholder="This year" aria-label="Marker 1, this year" maxlength="12" autocomplete="off" spellcheck="false"></div>
-            <div class="px-row three"><input id="rn-m2" form="prep-form" type="text" placeholder="Marker" aria-label="Marker 2" maxlength="34" autocomplete="off" spellcheck="false"><input id="rn-a2" form="prep-form" type="text" placeholder="Last year" aria-label="Marker 2, last year" maxlength="12" autocomplete="off" spellcheck="false"><input id="rn-b2" form="prep-form" type="text" placeholder="This year" aria-label="Marker 2, this year" maxlength="12" autocomplete="off" spellcheck="false"></div>
-            <div class="px-row three"><input id="rn-m3" form="prep-form" type="text" placeholder="Marker" aria-label="Marker 3" maxlength="34" autocomplete="off" spellcheck="false"><input id="rn-a3" form="prep-form" type="text" placeholder="Last year" aria-label="Marker 3, last year" maxlength="12" autocomplete="off" spellcheck="false"><input id="rn-b3" form="prep-form" type="text" placeholder="This year" aria-label="Marker 3, this year" maxlength="12" autocomplete="off" spellcheck="false"></div>
-          </div>
-          <div class="px-group">
-            <span class="field-label">Goals for the year ahead <i>up to three</i></span>
-            <input id="rn-g1" form="prep-form" type="text" placeholder="e.g. Bring ApoB under 0.80" aria-label="Goal 1" maxlength="64" autocomplete="off">
-            <input id="rn-g2" form="prep-form" type="text" placeholder="Goal" aria-label="Goal 2" maxlength="64" autocomplete="off">
-            <input id="rn-g3" form="prep-form" type="text" placeholder="Goal" aria-label="Goal 3" maxlength="64" autocomplete="off">
-          </div>
-        </div>
       </div>
       <p class="prep-note">Nothing typed here is saved or sent anywhere.</p>
     </div>
@@ -895,7 +803,7 @@ deck-stage > section[data-deck-active] { z-index: 2; transition: opacity 0.55s v
       <dl class="facts rv" style="--d:.6s">
         <div><dt>Led by</dt><dd>Nurse Practitioner &amp; care coordinator</dd></div>
         <div><dt>Today's visit</dt><dd>About 20 minutes</dd></div>
-        <div><dt>Your renewal</dt><dd data-fill="renew-fact">On your anniversary date</dd></div>
+        <div><dt>Your renewal</dt><dd>On your anniversary date</dd></div>
       </dl>
     </div>
     <figure class="photo">
@@ -905,7 +813,7 @@ deck-stage > section[data-deck-active] { z-index: 2; transition: opacity 0.55s v
           <img class="dev-photo" src="../assets/ink/birch-photo.webp" alt="Three birches in new spring leaf beside a misty lake">
         </div>
       </div>
-      <div class="chip glass rv rv-glass" style="--d:2.4s"><span class="sym"><img src="../assets/logos/symbol-white.png" alt=""></span><span><b data-fill="chip-b">Optimal · Barrie</b><span data-fill="chip-s"></span></span></div>
+      <div class="chip glass rv rv-glass" style="--d:2.4s"><span class="sym"><img src="../assets/logos/symbol-white.png" alt=""></span><b>Optimal · Barrie</b></div>
     </figure>
   </div>
 </section>
@@ -963,7 +871,7 @@ deck-stage > section[data-deck-active] { z-index: 2; transition: opacity 0.55s v
 </section>
 
 <!-- variants/renewal/r1-your-year.html -->
-<section class="s-year" data-hook="year" data-label="Your year at Optimal" data-speaker-notes="The year at a glance. If counts were typed on the preparation screen they show here (visits, results reviewed, body scans, messages); a blank one shows what the membership included instead. Only use counts you can see in the admin.">
+<section class="s-year" data-label="Your year at Optimal" data-speaker-notes="The year at a glance: what twelve months of membership included. Say what this member used most, from what you know of their year.">
   <div class="dev" style="--dd:1s;--dt:5.6s">
     <img class="dev-ink ink" src="../assets/ink/seasons.webp" alt="">
     <img class="dev-photo" src="../assets/ink/seasons-photo.webp" alt="One meadow and creek through spring, summer, autumn and winter">
@@ -980,15 +888,15 @@ deck-stage > section[data-deck-active] { z-index: 2; transition: opacity 0.55s v
     <span class="rv" style="--d:3.2s">Winter</span>
   </div>
   <ul class="tiles">
-    <li class="tile glass rv rv-glass" style="--d:1.5s" data-stat="visits" data-n-label="visits with your care team"><b>Unlimited</b><span>in-person &amp; virtual visits</span></li>
-    <li class="tile glass rv rv-glass" style="--d:2.05s" data-stat="results" data-n-label="results reviewed with you"><b>Annual</b><span>Longevity Assessment + advanced biomarkers</span></li>
-    <li class="tile glass rv rv-glass" style="--d:2.7s" data-stat="scans" data-n-label="InBody body scans"><b>Quarterly</b><span>InBody body composition</span></li>
-    <li class="tile glass rv rv-glass" style="--d:3.5s" data-stat="messages" data-n-label="messages answered by your care team"><b>Secure</b><span>messaging with your care team</span></li>
+    <li class="tile glass rv rv-glass" style="--d:1.5s"><b>Unlimited</b><span>in-person &amp; virtual visits</span></li>
+    <li class="tile glass rv rv-glass" style="--d:2.05s"><b>Annual</b><span>Longevity Assessment + advanced biomarkers</span></li>
+    <li class="tile glass rv rv-glass" style="--d:2.7s"><b>Quarterly</b><span>InBody body composition</span></li>
+    <li class="tile glass rv rv-glass" style="--d:3.5s"><b>Secure</b><span>messaging with your care team</span></li>
   </ul>
 </section>
 
 <!-- variants/renewal/r2-then-now.html -->
-<section class="s-then" data-label="Then and now" data-speaker-notes="Led by the nurse practitioner. If markers were typed on the preparation screen, last year's value sits beside this year's: say what moved, what held and what to adjust. If none were typed, open the member's own results and walk the three areas on screen. These are the member's own numbers; the deck stores nothing.">
+<section class="s-then" data-label="Then and now" data-speaker-notes="Led by the nurse practitioner. Open the member's own results and walk the three areas on screen: say what moved, what held and what to adjust. The numbers stay in their dashboard and chart; none are shown in the deck.">
   <div class="horizon fade"><img class="ink" src="../assets/ink/shoreline.webp" alt=""></div>
   <div class="head">
     <div class="over rv" style="--d:.1s">With your nurse practitioner</div>
@@ -997,13 +905,7 @@ deck-stage > section[data-deck-active] { z-index: 2; transition: opacity 0.55s v
   </div>
   <p class="keep small rv" style="--d:1.2s">Your full results stay in your dashboard and your chart.</p>
   <div class="sheet paper rv rv-glass" style="--d:.4s">
-    <div class="typed">
-      <div class="cols"><span>Marker</span><span>Last year</span><span></span><span>This year</span></div>
-      <div class="row" data-row="1" style="--d:.7s"><span class="m rv" style="--d:.7s" data-fill="m1"></span><b class="a rv" style="--d:.8s" data-fill="a1"></b><svg viewBox="0 0 132 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M2 13h126M116 3l12 10-12 10"/></svg><b class="b rv" style="--d:.8s" data-fill="b1"></b></div>
-      <div class="row" data-row="2" style="--d:1s"><span class="m rv" style="--d:1s" data-fill="m2"></span><b class="a rv" style="--d:1.1s" data-fill="a2"></b><svg viewBox="0 0 132 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M2 13h126M116 3l12 10-12 10"/></svg><b class="b rv" style="--d:1.1s" data-fill="b2"></b></div>
-      <div class="row" data-row="3" style="--d:1.3s"><span class="m rv" style="--d:1.3s" data-fill="m3"></span><b class="a rv" style="--d:1.4s" data-fill="a3"></b><svg viewBox="0 0 132 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M2 13h126M116 3l12 10-12 10"/></svg><b class="b rv" style="--d:1.4s" data-fill="b3"></b></div>
-    </div>
-    <div class="gen">
+    <div class="areas">
       <div class="row rv" style="--d:.7s"><span class="dot-num">01</span><h3>Advanced biomarkers</h3><p>This year's panel, side by side with last year's.</p></div>
       <div class="row rv" style="--d:.85s"><span class="dot-num">02</span><h3>Body composition</h3><p>Muscle, fat and body water across your InBody scans.</p></div>
       <div class="row rv" style="--d:1s"><span class="dot-num">03</span><h3>Your plan's targets</h3><p>Where you set out to be, and where you are today.</p></div>
@@ -1012,7 +914,7 @@ deck-stage > section[data-deck-active] { z-index: 2; transition: opacity 0.55s v
 </section>
 
 <!-- variants/renewal/r3-next-year.html -->
-<section class="s-ahead" data-label="The year ahead" data-speaker-notes="Led by the nurse practitioner. Two or three things to work toward over the next twelve months, typed on the preparation screen. They go into the member's refreshed 12-month plan. With none typed, the pane shows what the coming year holds for every member.">
+<section class="s-ahead" data-label="The year ahead" data-speaker-notes="Led by the nurse practitioner. Agree two or three things to work toward over the next twelve months; they go into the member's refreshed 12-month plan. The pane shows what the coming year holds for every member.">
   <div class="dev" style="--dd:1s;--dt:4.8s">
     <img class="dev-ink ink" src="../assets/ink/trail.webp" alt="">
     <img class="dev-photo" src="../assets/ink/trail-photo.webp" alt="A footpath through a meadow toward white pines and a lake">
@@ -1024,13 +926,8 @@ deck-stage > section[data-deck-active] { z-index: 2; transition: opacity 0.55s v
     <p class="lede rv" style="--d:.35s">Two or three things to work toward, written into your refreshed plan.</p>
   </div>
   <div class="goals glass rv rv-glass" style="--d:1.5s">
-    <div class="over" data-fill="goals-over">What the year holds</div>
-    <ol class="typed">
-      <li data-goal="1"><span class="dot-num lit">01</span><p data-fill="g1"></p></li>
-      <li data-goal="2"><span class="dot-num lit">02</span><p data-fill="g2"></p></li>
-      <li data-goal="3"><span class="dot-num lit">03</span><p data-fill="g3"></p></li>
-    </ol>
-    <ol class="gen">
+    <div class="over">What the year holds</div>
+    <ol>
       <li><span class="dot-num lit">01</span><p>A refreshed 12-month plan<small>Built from this year's results and your goals.</small></p></li>
       <li><span class="dot-num lit">02</span><p>Quarterly body scans<small>InBody body composition, four times a year.</small></p></li>
       <li><span class="dot-num lit">03</span><p>Your care team, all year<small>Unlimited visits and secure messaging.</small></p></li>
@@ -1143,7 +1040,7 @@ deck-stage > section[data-deck-active] { z-index: 2; transition: opacity 0.55s v
 </section>
 
 <!-- slides/22-plans.html -->
-<section class="s-plans" data-label="Membership plans" data-speaker-notes="The renewal: $1,495 for the year, charged automatically on the renewal date (it shows here if it was typed on the preparation screen). Families of 2+ adults: 10% off annual. Fees are HSA-eligible. There is no separate renewal price.">
+<section class="s-plans" data-label="Membership plans" data-speaker-notes="The renewal: $1,495 for the year, charged automatically on the renewal date. Families of 2+ adults: 10% off annual. Fees are HSA-eligible. There is no separate renewal price.">
   <div class="pic ph rv rv-fade" style="--d:0s"><img class="kb" style="--kb-s:1.06;--kb-o:30% 50%;--kb-t:30s" src="../assets/photo/price-reception.webp" alt="The Optimal Clinic reception and lounge in Barrie"><span class="veil"></span></div>
   <div class="head">
     <div class="over rv" style="--d:.1s">Your renewal</div>
@@ -1152,7 +1049,7 @@ deck-stage > section[data-deck-active] { z-index: 2; transition: opacity 0.55s v
   <div class="price forest-pane rv rv-glass" style="--d:.4s">
     <div class="over">Annual billing</div>
     <div class="amt num"><b data-count>$1,495</b><span>/year</span></div>
-    <p class="renew" data-fill="renew-line">Renews once a year.</p>
+    <p class="renew">Renews once a year.</p>
     <div class="auto">Membership payment auto-renews</div>
     <div class="fine">HST not included&nbsp;&nbsp;·&nbsp;&nbsp;HSA-eligible</div>
   </div>
@@ -1200,7 +1097,7 @@ deck-stage > section[data-deck-active] { z-index: 2; transition: opacity 0.55s v
         <li class="rv" style="--d:0.4s"><span class="n">01</span><b>Results visit</b><span>With your NP</span></li>
         <li class="rv" style="--d:0.5s"><span class="n">02</span><b>Plan refresh</b><span>Your next 12 months</span></li>
         <li class="rv" style="--d:0.6s"><span class="n">03</span><b>Body scans</b><span>Every quarter</span></li>
-        <li class="rv" style="--d:0.7s"><span class="n">04</span><b>Your renewal</b><span data-fill="renew-step">On your anniversary</span></li>
+        <li class="rv" style="--d:0.7s"><span class="n">04</span><b>Your renewal</b><span>On your anniversary</span></li>
         <li class="rv" style="--d:0.8s"><span class="n">05</span><b>Questions?</b><span>Message us any time</span></li>
       </ol>
       <dl class="reach rv" style="--d:1.05s">
@@ -1586,111 +1483,6 @@ deck-stage > section[data-deck-active] { z-index: 2; transition: opacity 0.55s v
   } else {
     requestAnimationFrame(() => nameInput.focus({ preventScroll: true }));
   }
-})();
-
-/* ==========================================================================
-   Renewal deck: the optional "make it theirs" fields.
-   Typed on the preparation screen, shown on the slides, never stored and
-   never read from or written to the address. Everything is optional: a
-   blank field leaves the slide's general wording in place.
-   ========================================================================== */
-(() => {
-  const $ = (id) => document.getElementById(id);
-  const val = (id) => (($(id) && $(id).value) || '').trim();
-  const fills = [...document.querySelectorAll('deck-stage [data-fill]')];
-  fills.forEach((el) => { el.dataset.was = el.textContent; });
-  const fill = (key, text) => fills.forEach((el) => { if (el.dataset.fill === key) el.textContent = text || el.dataset.was; });
-  const ORD = ['', 'first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth',
-    'eleventh', 'twelfth', 'thirteenth', 'fourteenth', 'fifteenth', 'sixteenth', 'seventeenth', 'eighteenth', 'nineteenth', 'twentieth'];
-  const longDate = (s) => {
-    const [y, m, d] = (s || '').split('-').map(Number);
-    return y ? new Date(y, m - 1, d).toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric' }) : '';
-  };
-  const whole = (id) => { const v = val(id); return /^\d{1,4}$/.test(v) ? +v : null; };
-
-  const year = document.querySelector('.s-year');
-  const then = document.querySelector('.s-then');
-  const ahead = document.querySelector('.s-ahead');
-  const tiles = year ? [...year.querySelectorAll('.tile')].map((li) => ({
-    li, b: li.querySelector('b'), span: li.querySelector('span'), word: li.querySelector('b').textContent, label: li.querySelector('span').textContent, n: null,
-  })) : [];
-
-  const sync = () => {
-    // the coming year, and when it starts
-    const done = whole('rn-years');
-    const next = done && done >= 1 ? done + 1 : 0;
-    const renew = longDate(val('rn-renew'));
-    fill('chip-b', next ? 'Your ' + (ORD[next] || next + 'th') + ' year' : '');
-    fill('chip-s', next ? (renew ? 'begins ' + renew : 'as an Optimal member') : (renew ? 'Renews ' + renew : ''));
-    fill('renew-fact', renew);
-    fill('renew-line', renew ? 'Renews on ' + renew + '.' : '');
-    fill('renew-step', renew ? 'On ' + renew : '');
-
-    // the year in numbers: a typed count replaces the tile's general wording
-    tiles.forEach((t) => {
-      t.n = whole('rn-' + t.li.dataset.stat);
-      const has = t.n !== null;
-      t.li.classList.toggle('has-n', has);
-      t.b.textContent = has ? String(t.n) : t.word;
-      t.span.textContent = has ? t.li.dataset.nLabel : t.label;
-    });
-
-    // then and now: a row shows when it has a marker and at least one value
-    if (then) {
-      let rows = 0;
-      [1, 2, 3].forEach((i) => {
-        const m = val('rn-m' + i), a = val('rn-a' + i), b = val('rn-b' + i);
-        const on = !!m && (!!a || !!b);
-        const row = then.querySelector('[data-row="' + i + '"]');
-        row.hidden = !on;
-        if (on) {
-          rows++; fill('m' + i, m); fill('a' + i, a || '–'); fill('b' + i, b || '–');
-          row.querySelectorAll('b').forEach((el) => el.classList.toggle('long', el.textContent.length > 7));
-        }
-      });
-      then.classList.toggle('has-rows', rows > 0);
-    }
-
-    // goals for the year ahead
-    if (ahead) {
-      let goals = 0;
-      [1, 2, 3].forEach((i) => {
-        const g = val('rn-g' + i);
-        const li = ahead.querySelector('[data-goal="' + i + '"]');
-        li.hidden = !g;
-        if (g) { goals++; li.querySelector('.dot-num').textContent = String(goals).padStart(2, '0'); fill('g' + i, g); }
-      });
-      ahead.classList.toggle('has-goals', goals > 0);
-      fill('goals-over', goals ? "What we're working toward" : '');
-    }
-  };
-  document.querySelectorAll('.prep-extra input').forEach((i) => i.addEventListener('input', sync));
-  window.addEventListener('beforeprint', sync);
-  sync();
-
-  /* The year slide: each typed count runs up as its tile lands. */
-  let rafs = [];
-  const settle = () => { rafs.forEach(cancelAnimationFrame); rafs = []; tiles.forEach((t) => { if (t.n !== null) t.b.textContent = String(t.n); }); };
-  (window.DeckHooks = window.DeckHooks || {}).year = {
-    enter() {
-      settle();
-      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      tiles.forEach((t) => {
-        if (t.n === null || t.n < 2) return;
-        const delay = (parseFloat(t.li.style.getPropertyValue('--d')) || 0) * 1000 + 250;
-        const t0 = performance.now() + delay, dur = 1300;
-        t.b.textContent = '0';
-        const tick = (now) => {
-          const p = Math.min(1, Math.max(0, (now - t0) / dur));
-          t.b.textContent = String(Math.round(t.n * (1 - Math.pow(1 - p, 3))));
-          if (p < 1) rafs.push(requestAnimationFrame(tick));
-        };
-        rafs.push(requestAnimationFrame(tick));
-      });
-    },
-    leave: settle,
-  };
-  window.addEventListener('beforeprint', settle);
 })();
 
 </script>
